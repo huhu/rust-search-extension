@@ -1,0 +1,99 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0617",
+      "package": "sqz",
+      "title": "Improper quoting of command arguments in hints enables command injection",
+      "description": "`sq` emits hints, which can include a suggested command that the user can run.\nSome hints are derived from the input and thus can partially be influenced by an\nattacker.  Because the quoting was not careful enough, it was possible to craft\na user ID that would be used in the command and when the hint is copy and pasted\nwould execute arbitrary commands.  Consider the user ID `$(touch /tmp/pwned)`.\nIf the corresponding certificate is not considered authenticated and the user\nruns `sq verify` on a message signed by that certificate, `sq` would show:\n\n```\nHint: After checking that FINGERPRINT belongs to $(touch /tmp/pwned),\n      you can mark it as authenticated using:\n\n$ sq pki link add --cert=FINGERPRINT --userid=\"$(touch /tmp/pwned)\"\n```\n\nIf the user copy and pasted the command, then most shells would create the file\n`/tmp/pwned`.\n\nThis was fixed by improving the argument quoting.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121479"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.2.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0618",
+      "package": "sqz",
+      "title": "Argon2 string-to-key parameters are not limited by StandardPolicy",
+      "description": "An attacker can trigger a denial of service using Argon2.  This is fixed in\nsequoia-openpgp, but requires users to switch to use\n`SKESK::decrypt_with_policy`instead of SKESK::decrypt.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115837"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.2.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0616",
+      "package": "sqz",
+      "title": "Unescaped control characters in user IDs enable terminal output spoofing",
+      "description": "We were not always careful to ensure that control characters in e.g. user IDs,\nwere escaped.  For instance, `sq verify` did not correctly sanitize the signer's\nuser ID.  An attacker could use this to embed ANSI cursor movement sequences in\na user ID to overwrite a verification warning with fake \"Fully authenticated\"\ntext thereby spoofing the signature verification result.\n\nNote: this attack can be used to modify the human readable output; it cannot be\nused to influence the control plane, like in the sigspoof attacks.\n\n<https://en.wikipedia.org/wiki/SigSpoof>\n\nThis has been fixed by upgrading to the latest version of `sequoia-openpgp`,\nwhose implementations of `Display` and `Debug` for `UserID` (as well as other\ndata structures) escape any control characters.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121478"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.2.0"
+      ],
+      "unaffected": []
+    }
+  }
+]
