@@ -1,6 +1,54 @@
 [
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0405",
+      "package": "zstd-safe",
+      "title": "Out-of-bounds read with an out-of-range `InBuffer::pos`",
+      "description": "`InBuffer`'s fields are public, so safe code can set `pos` past the end of\n`src`. The position was passed to the C library unchecked, and\n`ZSTD_seekable_compressStream`, unlike the other streaming functions, does\nnot validate it: it read past the end of the input slice, by up to the\nframe size, and compressed that memory into the output.\n\nThe flaw was corrected by checking the position before every call into the\nC library.",
+      "date": "2026-10-16",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-exposure"
+      ],
+      "keywords": [
+        "seekable",
+        "out-of-bounds"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [
+        "https://github.com/gyscos/zstd-rs/pull/384"
+      ],
+      "source": null,
+      "url": "https://github.com/gyscos/zstd-rs/commit/20d397c0d68d8b4300c5493875ebfa10e355fcdd",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "zstd_safe::seekable::SeekableCStream::compress_stream": [
+          ">=7.2.2, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        "^7.4.0",
+        ">=8.2.0"
+      ],
+      "unaffected": [
+        "<7.2.2"
+      ]
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0398",
       "package": "zstd-safe",
       "title": "`Seekable::decompress` sets a `Vec` length beyond its capacity for offsets past the end",
@@ -101,74 +149,10 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0396",
+      "id": "RUSTSEC-2026-0400",
       "package": "zstd-safe",
-      "title": "`Seekable` reads a NULL or out-of-bounds seek table",
-      "description": "`Seekable` did not record whether it was initialized. On a fresh `Seekable`,\nor one whose `init_buff()` failed, `decompress`, `offset_to_frame_index` and\n`frame_decompressed_size` made the C library read a NULL seek table. After a\nfailed re-initialization, `decompress` returned data from the refused buffer\nusing the previous seek table.\n\nSeparately, `frame_decompressed_size(num_frames())`, on `Seekable` and\n`SeekTable`, read one entry past the end of the seek table.\n\nThe flaw was corrected by refusing to use a `Seekable` until an\ninitialization succeeded, and by checking the frame index.",
-      "date": "2026-10-16",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "memory-corruption"
-      ],
-      "keywords": [
-        "seekable",
-        "null-pointer"
-      ],
-      "cvss": null,
-      "informational": "unsound",
-      "references": [
-        "https://github.com/gyscos/zstd-rs/pull/384"
-      ],
-      "source": null,
-      "url": "https://github.com/gyscos/zstd-rs/commit/a9626069d6f2e90b782b8f627f57a361cfe8ef85",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "zstd_safe::seekable::SeekTable::frame_decompressed_size": [
-          ">=7.2.2, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ],
-        "zstd_safe::seekable::Seekable::decompress": [
-          ">=7.2.2, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ],
-        "zstd_safe::seekable::Seekable::decompress_frame": [
-          ">=7.2.2, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ],
-        "zstd_safe::seekable::Seekable::frame_decompressed_size": [
-          ">=7.2.2, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ],
-        "zstd_safe::seekable::Seekable::offset_to_frame_index": [
-          ">=7.2.2, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        "^7.4.0",
-        ">=8.2.0"
-      ],
-      "unaffected": [
-        "<7.2.2"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0405",
-      "package": "zstd-safe",
-      "title": "Out-of-bounds read with an out-of-range `InBuffer::pos`",
-      "description": "`InBuffer`'s fields are public, so safe code can set `pos` past the end of\n`src`. The position was passed to the C library unchecked, and\n`ZSTD_seekable_compressStream`, unlike the other streaming functions, does\nnot validate it: it read past the end of the input slice, by up to the\nframe size, and compressed that memory into the output.\n\nThe flaw was corrected by checking the position before every call into the\nC library.",
+      "title": "Use-after-free of a dictionary after a one-shot call on a context with an open stream",
+      "description": "The one-shot `DCtx` and `CCtx` methods assumed the C library resets the\ncontext, but it leaves an open stream as it is. When a stream was left\nunfinished on a context, a one-shot call such as `decompress_using_dict`\ncould leave the context pointing at the dictionary borrowed for that call,\nand the next streaming call resumed the stream against it after it was\nfreed: decompressed output then contained freed heap memory. On the\ncompression side, the stream resumed against the one-shot call's buffers.\n\nThis requires an application to use one context for both streaming and\none-shot calls without a reset in between. The flaw was corrected by\nresetting the session after one-shot calls whenever a stream may be open.",
       "date": "2026-10-16",
       "aliases": [],
       "related": [],
@@ -177,8 +161,8 @@
         "memory-exposure"
       ],
       "keywords": [
-        "seekable",
-        "out-of-bounds"
+        "use-after-free",
+        "dictionary"
       ],
       "cvss": null,
       "informational": "unsound",
@@ -186,7 +170,7 @@
         "https://github.com/gyscos/zstd-rs/pull/384"
       ],
       "source": null,
-      "url": "https://github.com/gyscos/zstd-rs/commit/20d397c0d68d8b4300c5493875ebfa10e355fcdd",
+      "url": "https://github.com/gyscos/zstd-rs/commit/d34502a0ed07f80ab2aa4c65059578e0466f2467",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -195,8 +179,16 @@
       "arch": [],
       "os": [],
       "functions": {
-        "zstd_safe::seekable::SeekableCStream::compress_stream": [
-          ">=7.2.2, <7.4.0",
+        "zstd_safe::DCtx::decompress": [
+          ">=3.0.1, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ],
+        "zstd_safe::DCtx::decompress_using_ddict": [
+          ">=3.0.1, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ],
+        "zstd_safe::DCtx::decompress_using_dict": [
+          ">=3.0.1, <7.4.0",
           ">=8.0.0, <8.2.0"
         ]
       }
@@ -207,7 +199,7 @@
         ">=8.2.0"
       ],
       "unaffected": [
-        "<7.2.2"
+        "<3.0.1"
       ]
     }
   },
@@ -262,10 +254,10 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0402",
+      "id": "RUSTSEC-2026-0404",
       "package": "zstd-safe",
-      "title": "Heap buffer overflow in `CCtx::try_clone` on a multithreaded context",
-      "description": "`CCtx::try_clone` (`experimental` feature, deprecated) copies tables sized\nfrom the context's applied parameters. Starting a multithreaded frame\n(`zstdmt` feature) replaces those parameters with the workers' without\nresizing the context's own tables, so after an abandoned single-threaded\nframe, the copy wrote up to 512 KiB past a heap allocation, or read past\none. This became reachable with the bundled zstd 1.5.6.\n\nThe flaw was corrected by refusing `try_clone` (and the unsafe\n`compress_block`) once `NbWorkers` was set on the context.",
+      "title": "Double free in `DCtx::try_clone`",
+      "description": "`DCtx::try_clone` (`experimental` feature, deprecated) is a plain copy of the\nC context. A context owning a dictionary (from `load_dictionary`,\n`ref_prefix` or `init_using_dict`) or a dictionary table (`ref_ddict` with\n`RefMultipleDDicts`) ended up with both copies freeing it. A context cloned\nmid-frame resumed on uninitialized stream state. The clone also silently lost\nthe `WindowLogMax` limit.\n\nThe flaw was corrected by refusing to clone such contexts, and by carrying\nover the parameters the copy leaves out.",
       "date": "2026-10-16",
       "aliases": [],
       "related": [],
@@ -274,9 +266,8 @@
         "memory-corruption"
       ],
       "keywords": [
-        "buffer-overflow",
-        "experimental",
-        "zstdmt"
+        "double-free",
+        "experimental"
       ],
       "cvss": null,
       "informational": "unsound",
@@ -284,7 +275,7 @@
         "https://github.com/gyscos/zstd-rs/pull/384"
       ],
       "source": null,
-      "url": "https://github.com/gyscos/zstd-rs/commit/682b8b2967cf4aba5cfe2d940d1e381a3e23211a",
+      "url": "https://github.com/gyscos/zstd-rs/commit/cee6529b553ec600a8e152aaca15a91598820ecf",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -293,7 +284,7 @@
       "arch": [],
       "os": [],
       "functions": {
-        "zstd_safe::CCtx::try_clone": [
+        "zstd_safe::DCtx::try_clone": [
           ">=4.1.4, <7.4.0",
           ">=8.0.0, <8.2.0"
         ]
@@ -358,102 +349,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0395",
-      "package": "zstd-safe",
-      "title": "Use-after-free with `CParameter::StableInBuffer`",
-      "description": "With `CParameter::StableInBuffer(true)` (`experimental` feature), the C\nlibrary keeps a pointer to the input of one streaming call and reads from it\nin later calls, including `flush_stream` and `end_stream`, which take no\ninput. An `InBuffer` only borrows its slice for one call, so safe code could\nfree it in between, and freed memory was compressed into the frame. The C\nlibrary behaves this way since zstd 1.5.4, whether bundled or linked from the\nsystem.\n\nThe flaw was corrected by refusing to enable the parameter.",
-      "date": "2026-10-16",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "memory-exposure"
-      ],
-      "keywords": [
-        "use-after-free",
-        "experimental"
-      ],
-      "cvss": null,
-      "informational": "unsound",
-      "references": [
-        "https://github.com/gyscos/zstd-rs/pull/384"
-      ],
-      "source": null,
-      "url": "https://github.com/gyscos/zstd-rs/commit/53a8a290d8cfb52ff5b29fb6e04a40b5a174cc65",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "zstd_safe::CCtx::set_parameter": [
-          ">=4.1.0, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        "^7.4.0",
-        ">=8.2.0"
-      ],
-      "unaffected": [
-        "<4.1.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0404",
-      "package": "zstd-safe",
-      "title": "Double free in `DCtx::try_clone`",
-      "description": "`DCtx::try_clone` (`experimental` feature, deprecated) is a plain copy of the\nC context. A context owning a dictionary (from `load_dictionary`,\n`ref_prefix` or `init_using_dict`) or a dictionary table (`ref_ddict` with\n`RefMultipleDDicts`) ended up with both copies freeing it. A context cloned\nmid-frame resumed on uninitialized stream state. The clone also silently lost\nthe `WindowLogMax` limit.\n\nThe flaw was corrected by refusing to clone such contexts, and by carrying\nover the parameters the copy leaves out.",
-      "date": "2026-10-16",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "memory-corruption"
-      ],
-      "keywords": [
-        "double-free",
-        "experimental"
-      ],
-      "cvss": null,
-      "informational": "unsound",
-      "references": [
-        "https://github.com/gyscos/zstd-rs/pull/384"
-      ],
-      "source": null,
-      "url": "https://github.com/gyscos/zstd-rs/commit/cee6529b553ec600a8e152aaca15a91598820ecf",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "zstd_safe::DCtx::try_clone": [
-          ">=4.1.4, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        "^7.4.0",
-        ">=8.2.0"
-      ],
-      "unaffected": [
-        "<4.1.4"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0399",
       "package": "zstd-safe",
       "title": "Use-after-free through `init_using_cdict` and `init_using_ddict`",
@@ -507,20 +402,21 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0400",
+      "id": "RUSTSEC-2026-0402",
       "package": "zstd-safe",
-      "title": "Use-after-free of a dictionary after a one-shot call on a context with an open stream",
-      "description": "The one-shot `DCtx` and `CCtx` methods assumed the C library resets the\ncontext, but it leaves an open stream as it is. When a stream was left\nunfinished on a context, a one-shot call such as `decompress_using_dict`\ncould leave the context pointing at the dictionary borrowed for that call,\nand the next streaming call resumed the stream against it after it was\nfreed: decompressed output then contained freed heap memory. On the\ncompression side, the stream resumed against the one-shot call's buffers.\n\nThis requires an application to use one context for both streaming and\none-shot calls without a reset in between. The flaw was corrected by\nresetting the session after one-shot calls whenever a stream may be open.",
+      "title": "Heap buffer overflow in `CCtx::try_clone` on a multithreaded context",
+      "description": "`CCtx::try_clone` (`experimental` feature, deprecated) copies tables sized\nfrom the context's applied parameters. Starting a multithreaded frame\n(`zstdmt` feature) replaces those parameters with the workers' without\nresizing the context's own tables, so after an abandoned single-threaded\nframe, the copy wrote up to 512 KiB past a heap allocation, or read past\none. This became reachable with the bundled zstd 1.5.6.\n\nThe flaw was corrected by refusing `try_clone` (and the unsafe\n`compress_block`) once `NbWorkers` was set on the context.",
       "date": "2026-10-16",
       "aliases": [],
       "related": [],
       "collection": "crates",
       "categories": [
-        "memory-exposure"
+        "memory-corruption"
       ],
       "keywords": [
-        "use-after-free",
-        "dictionary"
+        "buffer-overflow",
+        "experimental",
+        "zstdmt"
       ],
       "cvss": null,
       "informational": "unsound",
@@ -528,7 +424,7 @@
         "https://github.com/gyscos/zstd-rs/pull/384"
       ],
       "source": null,
-      "url": "https://github.com/gyscos/zstd-rs/commit/d34502a0ed07f80ab2aa4c65059578e0466f2467",
+      "url": "https://github.com/gyscos/zstd-rs/commit/682b8b2967cf4aba5cfe2d940d1e381a3e23211a",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -537,16 +433,8 @@
       "arch": [],
       "os": [],
       "functions": {
-        "zstd_safe::DCtx::decompress": [
-          ">=3.0.1, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ],
-        "zstd_safe::DCtx::decompress_using_ddict": [
-          ">=3.0.1, <7.4.0",
-          ">=8.0.0, <8.2.0"
-        ],
-        "zstd_safe::DCtx::decompress_using_dict": [
-          ">=3.0.1, <7.4.0",
+        "zstd_safe::CCtx::try_clone": [
+          ">=4.1.4, <7.4.0",
           ">=8.0.0, <8.2.0"
         ]
       }
@@ -557,7 +445,7 @@
         ">=8.2.0"
       ],
       "unaffected": [
-        "<3.0.1"
+        "<4.1.4"
       ]
     }
   },
@@ -630,6 +518,118 @@
         ">=8.2.0"
       ],
       "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0395",
+      "package": "zstd-safe",
+      "title": "Use-after-free with `CParameter::StableInBuffer`",
+      "description": "With `CParameter::StableInBuffer(true)` (`experimental` feature), the C\nlibrary keeps a pointer to the input of one streaming call and reads from it\nin later calls, including `flush_stream` and `end_stream`, which take no\ninput. An `InBuffer` only borrows its slice for one call, so safe code could\nfree it in between, and freed memory was compressed into the frame. The C\nlibrary behaves this way since zstd 1.5.4, whether bundled or linked from the\nsystem.\n\nThe flaw was corrected by refusing to enable the parameter.",
+      "date": "2026-10-16",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-exposure"
+      ],
+      "keywords": [
+        "use-after-free",
+        "experimental"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [
+        "https://github.com/gyscos/zstd-rs/pull/384"
+      ],
+      "source": null,
+      "url": "https://github.com/gyscos/zstd-rs/commit/53a8a290d8cfb52ff5b29fb6e04a40b5a174cc65",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "zstd_safe::CCtx::set_parameter": [
+          ">=4.1.0, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        "^7.4.0",
+        ">=8.2.0"
+      ],
+      "unaffected": [
+        "<4.1.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0396",
+      "package": "zstd-safe",
+      "title": "`Seekable` reads a NULL or out-of-bounds seek table",
+      "description": "`Seekable` did not record whether it was initialized. On a fresh `Seekable`,\nor one whose `init_buff()` failed, `decompress`, `offset_to_frame_index` and\n`frame_decompressed_size` made the C library read a NULL seek table. After a\nfailed re-initialization, `decompress` returned data from the refused buffer\nusing the previous seek table.\n\nSeparately, `frame_decompressed_size(num_frames())`, on `Seekable` and\n`SeekTable`, read one entry past the end of the seek table.\n\nThe flaw was corrected by refusing to use a `Seekable` until an\ninitialization succeeded, and by checking the frame index.",
+      "date": "2026-10-16",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [
+        "seekable",
+        "null-pointer"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [
+        "https://github.com/gyscos/zstd-rs/pull/384"
+      ],
+      "source": null,
+      "url": "https://github.com/gyscos/zstd-rs/commit/a9626069d6f2e90b782b8f627f57a361cfe8ef85",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "zstd_safe::seekable::SeekTable::frame_decompressed_size": [
+          ">=7.2.2, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ],
+        "zstd_safe::seekable::Seekable::decompress": [
+          ">=7.2.2, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ],
+        "zstd_safe::seekable::Seekable::decompress_frame": [
+          ">=7.2.2, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ],
+        "zstd_safe::seekable::Seekable::frame_decompressed_size": [
+          ">=7.2.2, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ],
+        "zstd_safe::seekable::Seekable::offset_to_frame_index": [
+          ">=7.2.2, <7.4.0",
+          ">=8.0.0, <8.2.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        "^7.4.0",
+        ">=8.2.0"
+      ],
+      "unaffected": [
+        "<7.2.2"
+      ]
     }
   }
 ]

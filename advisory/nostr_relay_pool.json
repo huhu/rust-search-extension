@@ -30,43 +30,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0231",
-      "package": "nostr-relay-pool",
-      "title": "Relay authentication challenges can exhaust memory",
-      "description": "The SDK forwarded every NIP-42 `AUTH` challenge received from a relay through an\nunbounded command queue. Challenge handling can wait for an asynchronous signer or\nuser interaction, so receiving challenges was substantially faster than completing\nthe corresponding authentication work.\n\nA malicious relay could continuously send new challenges without authenticating or\ndelivering valid events. Every value remained queued, causing memory use and pending\nsigner operations to grow without a fixed limit until the client became unavailable.\nThe issue does not allow the relay to forge a signature or learn the client's private\nkey.\n\nThe SDK now coalesces pending challenges through a latest-value channel. NIP-42 makes\nan earlier challenge invalid when the relay sends a new one, so replacing pending\nwork preserves the only challenge that can still be answered while keeping memory\nuse bounded.",
-      "date": "2026-08-01",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [
-        "nostr",
-        "authentication",
-        "relay"
-      ],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "informational": null,
-      "references": [
-        "https://github.com/nostrdevkit/nostr/commit/6eb8766caa25f03803f178861be054f3bca718d7"
-      ],
-      "source": null,
-      "url": null,
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.44.3"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0224",
       "package": "nostr-relay-pool",
       "title": "Verification cache poisoning allows forged Nostr events to bypass signature validation",
@@ -123,6 +86,43 @@
       "informational": null,
       "references": [
         "https://github.com/nostrdevkit/nostr/commit/4b67f9b45909d2e35f34c30c084c0ab66e599a9f"
+      ],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.44.3"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0231",
+      "package": "nostr-relay-pool",
+      "title": "Relay authentication challenges can exhaust memory",
+      "description": "The SDK forwarded every NIP-42 `AUTH` challenge received from a relay through an\nunbounded command queue. Challenge handling can wait for an asynchronous signer or\nuser interaction, so receiving challenges was substantially faster than completing\nthe corresponding authentication work.\n\nA malicious relay could continuously send new challenges without authenticating or\ndelivering valid events. Every value remained queued, causing memory use and pending\nsigner operations to grow without a fixed limit until the client became unavailable.\nThe issue does not allow the relay to forge a signature or learn the client's private\nkey.\n\nThe SDK now coalesces pending challenges through a latest-value channel. NIP-42 makes\nan earlier challenge invalid when the relay sends a new one, so replacing pending\nwork preserves the only challenge that can still be answered while keeping memory\nuse bounded.",
+      "date": "2026-08-01",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "nostr",
+        "authentication",
+        "relay"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/nostrdevkit/nostr/commit/6eb8766caa25f03803f178861be054f3bca718d7"
       ],
       "source": null,
       "url": null,

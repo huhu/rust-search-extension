@@ -1,37 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0611",
-      "package": "sequoia-openpgp",
-      "title": "Tolerant ASCII armor parsing can select a different block than a strict parser",
-      "description": "The ASCII armor parser has a new mode, `ReaderMode::Strict`, which only\nconsiders compliant ASCII-armor blocks.  This should be used when it is\nessential that a message be understood in the same way by different\nimplementations.  For instance, an attacker could leverage the current tolerant\nmode to create a message that is interpreted one way by Sequoia and another way\nby a different implementation.  Imagine a file that contains an out-of-spec\nASCII-armor block that only Sequoia understands followed by a fully valid\nASCII-armor block.  Sequoia will parse the first block and the other\nimplementation will parse the second one. This can lead to two people who have\nthe message assuming that the same thing has been parsed, when in fact they got\ndifferent things.\n\nTo prevent this attack, users must explicitly select `ReaderMode::Strict`.",
-      "date": "2026-11-27",
-      "aliases": [
-        "CVE-2026-115836"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=2.5.0"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0613",
       "package": "sequoia-openpgp",
       "title": "Argon2 string-to-key parameters are not limited by StandardPolicy",
@@ -44,105 +13,6 @@
       "collection": "crates",
       "categories": [
         "denial-of-service"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=2.5.0"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0610",
-      "package": "sequoia-openpgp",
-      "title": "ASCII armor parsing buffers a line without a length limit",
-      "description": "The ASCII-armor reader did not limit the length of a line, parsing an armored\nmessage with a very long line could exhaust memory in the process.  Memory use\nfollows the input size, with a small constant factor, and is not a classic\namplification.\n\nA 4096 byte line length of ASCII-armor input is now enforced to prevent a\npotentially unbounded memory allocation.",
-      "date": "2026-11-27",
-      "aliases": [
-        "CVE-2026-115835"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=2.5.0"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0612",
-      "package": "sequoia-openpgp",
-      "title": "RSA public keys with exponent 1 are accepted on the Nettle and OpenSSL backends",
-      "description": "These are now detected and rejected.",
-      "date": "2026-11-27",
-      "aliases": [
-        "CVE-2026-115839"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "crypto-failure"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=2.5.0"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0615",
-      "package": "sequoia-openpgp",
-      "title": "Ed25519 identity and other low-order public keys are accepted for signature verification",
-      "description": "These are now detected and rejected.",
-      "date": "2026-11-27",
-      "aliases": [
-        "CVE-2026-115838"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "crypto-failure"
       ],
       "keywords": [],
       "cvss": null,
@@ -197,6 +67,39 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0612",
+      "package": "sequoia-openpgp",
+      "title": "RSA public keys with exponent 1 are accepted on the Nettle and OpenSSL backends",
+      "description": "These are now detected and rejected.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115839"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0609",
       "package": "sequoia-openpgp",
       "title": "Degenerate DSA keys are accepted on the Nettle and OpenSSL backends",
@@ -212,6 +115,103 @@
       ],
       "keywords": [],
       "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0610",
+      "package": "sequoia-openpgp",
+      "title": "ASCII armor parsing buffers a line without a length limit",
+      "description": "The ASCII-armor reader did not limit the length of a line, parsing an armored\nmessage with a very long line could exhaust memory in the process.  Memory use\nfollows the input size, with a small constant factor, and is not a classic\namplification.\n\nA 4096 byte line length of ASCII-armor input is now enforced to prevent a\npotentially unbounded memory allocation.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115835"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0615",
+      "package": "sequoia-openpgp",
+      "title": "Ed25519 identity and other low-order public keys are accepted for signature verification",
+      "description": "These are now detected and rejected.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115838"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0611",
+      "package": "sequoia-openpgp",
+      "title": "Tolerant ASCII armor parsing can select a different block than a strict parser",
+      "description": "The ASCII armor parser has a new mode, `ReaderMode::Strict`, which only\nconsiders compliant ASCII-armor blocks.  This should be used when it is\nessential that a message be understood in the same way by different\nimplementations.  For instance, an attacker could leverage the current tolerant\nmode to create a message that is interpreted one way by Sequoia and another way\nby a different implementation.  Imagine a file that contains an out-of-spec\nASCII-armor block that only Sequoia understands followed by a fully valid\nASCII-armor block.  Sequoia will parse the first block and the other\nimplementation will parse the second one. This can lead to two people who have\nthe message assuming that the same thing has been parsed, when in fact they got\ndifferent things.\n\nTo prevent this attack, users must explicitly select `ReaderMode::Strict`.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115836"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
       "informational": null,
       "references": [],
       "source": null,

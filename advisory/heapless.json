@@ -1,25 +1,23 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0575",
+      "id": "RUSTSEC-2026-0578",
       "package": "heapless",
-      "title": "`Spsc::peek` used `Relaxed` ordering where it should have use `Acquire`",
-      "description": "This could lead to UB through a race condition.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+      "title": "`SortedLinkedList::zeroize` lead to an inconsistent state",
+      "description": "The `Zeroize` implementation of `SortedLinkedList` did not properly re-initialize the linked list, leading to broken invariants and memorry corruption.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
       "date": "2026-11-18",
       "aliases": [],
       "related": [],
       "collection": "crates",
       "categories": [
-        "thread-safety"
+        "memory-corruption"
       ],
-      "keywords": [
-        "race-condition"
-      ],
+      "keywords": [],
       "cvss": null,
       "informational": "unsound",
       "references": [],
       "source": null,
-      "url": "https://github.com/rust-embedded/heapless/pull/703",
+      "url": "https://github.com/rust-embedded/heapless/pull/709",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -28,7 +26,7 @@
       "arch": [],
       "os": [],
       "functions": {
-        "heapless::spsc::Spsc::peek": [
+        "heapless::sorted_linked_list::SortedLinkedList::zeroize": [
           "<0.9.4"
         ]
       }
@@ -81,6 +79,57 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0580",
+      "package": "heapless",
+      "title": "The treiber stack implementation in heapless had a race condition",
+      "description": "In the affected versions, it was possible for two threads or execution contexts running concurrently to race, causing one to read out of a pointer that had been invalidated by another execution context.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+      "date": "2026-11-18",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption",
+        "thread-safety"
+      ],
+      "keywords": [
+        "race-condition"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rust-embedded/heapless/pull/704",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "heapless::arc_pool": [
+          "<0.9.4"
+        ],
+        "heapless::box_pool": [
+          "<0.9.4"
+        ],
+        "heapless::object_pool": [
+          "<0.9.4"
+        ],
+        "heapless::pool": [
+          "<0.8.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.9.4"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0579",
       "package": "heapless",
       "title": "The `Deque` implementation from `TryFrom` was wrong when the `Deque` ended up full",
@@ -110,6 +159,45 @@
       "functions": {
         "heapless::Deque::try_from": [
           ">=0.9.2, <0.9.4"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.9.4"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0576",
+      "package": "heapless",
+      "title": "`IndexMap::truncate` could lead to an inconsistent state",
+      "description": "`IndexMap::truncate` was not rebuilding indices when it should, leading to an inconsistent state and memory corruption.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+      "date": "2026-11-18",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rust-embedded/heapless/issues/674",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "heapless::index_map::IndexMap::truncate": [
+          "<0.9.4"
         ]
       }
     },
@@ -183,55 +271,15 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0576",
+      "id": "RUSTSEC-2026-0575",
       "package": "heapless",
-      "title": "`IndexMap::truncate` could lead to an inconsistent state",
-      "description": "`IndexMap::truncate` was not rebuilding indices when it should, leading to an inconsistent state and memory corruption.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
+      "title": "`Spsc::peek` used `Relaxed` ordering where it should have use `Acquire`",
+      "description": "This could lead to UB through a race condition.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
       "date": "2026-11-18",
       "aliases": [],
       "related": [],
       "collection": "crates",
       "categories": [
-        "memory-corruption"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": "unsound",
-      "references": [],
-      "source": null,
-      "url": "https://github.com/rust-embedded/heapless/issues/674",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "heapless::index_map::IndexMap::truncate": [
-          "<0.9.4"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        ">=0.9.4"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0580",
-      "package": "heapless",
-      "title": "The treiber stack implementation in heapless had a race condition",
-      "description": "In the affected versions, it was possible for two threads or execution contexts running concurrently to race, causing one to read out of a pointer that had been invalidated by another execution context.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
-      "date": "2026-11-18",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "memory-corruption",
         "thread-safety"
       ],
       "keywords": [
@@ -241,7 +289,7 @@
       "informational": "unsound",
       "references": [],
       "source": null,
-      "url": "https://github.com/rust-embedded/heapless/pull/704",
+      "url": "https://github.com/rust-embedded/heapless/pull/703",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -250,17 +298,8 @@
       "arch": [],
       "os": [],
       "functions": {
-        "heapless::arc_pool": [
+        "heapless::spsc::Spsc::peek": [
           "<0.9.4"
-        ],
-        "heapless::box_pool": [
-          "<0.9.4"
-        ],
-        "heapless::object_pool": [
-          "<0.9.4"
-        ],
-        "heapless::pool": [
-          "<0.8.0"
         ]
       }
     },
@@ -342,45 +381,6 @@
       "os": [],
       "functions": {
         "heapless::sorted_linked_list::FindMutView::pop": [
-          "<0.9.4"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        ">=0.9.4"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0578",
-      "package": "heapless",
-      "title": "`SortedLinkedList::zeroize` lead to an inconsistent state",
-      "description": "The `Zeroize` implementation of `SortedLinkedList` did not properly re-initialize the linked list, leading to broken invariants and memorry corruption.\n\nReported by [Jacob Finkelman](https://github.com/Eh2406).",
-      "date": "2026-11-18",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "memory-corruption"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": "unsound",
-      "references": [],
-      "source": null,
-      "url": "https://github.com/rust-embedded/heapless/pull/709",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "heapless::sorted_linked_list::SortedLinkedList::zeroize": [
           "<0.9.4"
         ]
       }
