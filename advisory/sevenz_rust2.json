@@ -1,0 +1,36 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0624",
+      "package": "sevenz-rust2",
+      "title": "Extraction could write files outside the destination directory",
+      "description": "Applications that extracted untrusted 7z archives with the built-in extraction functions\ncould create or overwrite files outside the directory selected by the caller. Version\n0.21.1 adds validation of archive entry paths during extraction.",
+      "date": "2026-06-30",
+      "aliases": [
+        "CVE-2026-61725",
+        "GHSA-qh76-45cr-8xrc"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:L",
+      "informational": null,
+      "references": [
+        "https://github.com/hasenbanck/sevenz-rust2/security/advisories/GHSA-qh76-45cr-8xrc"
+      ],
+      "source": null,
+      "url": "https://github.com/hasenbanck/sevenz-rust2/commit/ef760b61f3535ac8b93006212aef41bfebc237eb",
+      "withdrawn": null,
+      "license": "CC-BY-4.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.21.1"
+      ],
+      "unaffected": []
+    }
+  }
+]

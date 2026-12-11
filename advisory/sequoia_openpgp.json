@@ -1,0 +1,359 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0611",
+      "package": "sequoia-openpgp",
+      "title": "Tolerant ASCII armor parsing can select a different block than a strict parser",
+      "description": "The ASCII armor parser has a new mode, `ReaderMode::Strict`, which only\nconsiders compliant ASCII-armor blocks.  This should be used when it is\nessential that a message be understood in the same way by different\nimplementations.  For instance, an attacker could leverage the current tolerant\nmode to create a message that is interpreted one way by Sequoia and another way\nby a different implementation.  Imagine a file that contains an out-of-spec\nASCII-armor block that only Sequoia understands followed by a fully valid\nASCII-armor block.  Sequoia will parse the first block and the other\nimplementation will parse the second one. This can lead to two people who have\nthe message assuming that the same thing has been parsed, when in fact they got\ndifferent things.\n\nTo prevent this attack, users must explicitly select `ReaderMode::Strict`.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115836"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0613",
+      "package": "sequoia-openpgp",
+      "title": "Argon2 string-to-key parameters are not limited by StandardPolicy",
+      "description": "An attacker can trigger a denial of service using Argon2.  Protect against this\nby extending the Policy trait to check S2K objects.  Change the StandardPolicy\nto reject unreasonable Argon parameter sets by default.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115837"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0610",
+      "package": "sequoia-openpgp",
+      "title": "ASCII armor parsing buffers a line without a length limit",
+      "description": "The ASCII-armor reader did not limit the length of a line, parsing an armored\nmessage with a very long line could exhaust memory in the process.  Memory use\nfollows the input size, with a small constant factor, and is not a classic\namplification.\n\nA 4096 byte line length of ASCII-armor input is now enforced to prevent a\npotentially unbounded memory allocation.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115835"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.6.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0612",
+      "package": "sequoia-openpgp",
+      "title": "RSA public keys with exponent 1 are accepted on the Nettle and OpenSSL backends",
+      "description": "These are now detected and rejected.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115839"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0615",
+      "package": "sequoia-openpgp",
+      "title": "Ed25519 identity and other low-order public keys are accepted for signature verification",
+      "description": "These are now detected and rejected.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115838"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0614",
+      "package": "sequoia-openpgp",
+      "title": "User IDs and notation data are displayed without escaping control characters",
+      "description": "Users of the library often display attacker-controlled user IDs and notation\ndata.  If these contain control characters, this can cause problems.  For\ninstance, if a user ID contains an embedded NUL character, libraries that use C\nstrings may display a truncated version.  If the data is displayed in a\nterminal, an attacker can inject newlines to perform a sigspoof-style attack, or\nthey can control the user's terminal by injecting ANSI escape sequences.\n\nUnfortunately, it is easy to forgot to sanitize these values.  To mitigate this\nrisk, the display and debug implementations of UserID and NotationData now\nescape control characters.  The display of these values does not change for\nlegitimate users, who do use control characters for user IDs or notations.\n\nGoing forward, users who used `String::from_utf8_lossy(userid.value())` to\ndisplay a user ID should just display `userid` directly.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115834"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:L/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0609",
+      "package": "sequoia-openpgp",
+      "title": "Degenerate DSA keys are accepted on the Nettle and OpenSSL backends",
+      "description": "DSA signature verification did not reject a public key with generator 1 and\npublic value 1 before calling the cryptographic backend.  The Nettle and OpenSSL\nbackends, including the default Nettle build, accepted this key.  Under that\nkey, a signature can verify for every message.  Ordinary DSA keys are not\naffected.  An application is exposed when that degenerate certificate is\naccepted as authoritative.\n\nThese keys are now detected and rejected.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-115841"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/openpgp/v2.5.0/openpgp/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.5.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2025-0136",
+      "package": "sequoia-openpgp",
+      "title": "Underflow in aes_key_unwrap function",
+      "description": "The `aes_key_unwrap` function would panic if passed a ciphertext\nthat was too short.  In a debug build, it would panic due to a\nsubtraction underflow.  In a release build, it would use the\nsmall negative quantity to allocate a vector.  Since the\nallocator expects an unsigned quantity, the negative value would\nbe interpreted as a huge allocation.  The allocator would then\nfail to allocate the memory and panic.\n\nAn attacker could trigger this panic by sending a victim an\nencrypted message whose PKESK or SKESK packet has been specially\nmodified.  When the victim decrypts the message, the program\nwould crash.",
+      "date": "2025-11-07",
+      "aliases": [
+        "CVE-2025-67897",
+        "GHSA-v6x3-9r38-r27q"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/b59886e5e7bdf7169ed330f309a6633d131776e5/openpgp/NEWS#L7-L26",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "sequoia_openpgp::crypto::ecdh::aes_key_unwrap": [
+          "<2.1.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=2.1.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2024-0345",
+      "package": "sequoia-openpgp",
+      "title": "Low severity (DoS) vulnerability in sequoia-openpgp",
+      "description": "There is a denial-of-service vulnerability in sequoia-openpgp, our\ncrate providing a low-level interface to our OpenPGP implementation.\nWhen triggered, the process will enter an infinite loop.\n\nMany thanks to Andrew Gallagher for disclosing the issue to us.\n\n## Impact\n\nAny software directly or indirectly using the interface\n`sequoia_openpgp::cert::raw::RawCertParser`.  Notably, this includes all\nsoftware using the `sequoia_cert_store` crate.\n\n## Details\n\nThe `RawCertParser` does not advance the input stream when\nencountering unsupported cert (primary key) versions, resulting in an\ninfinite loop.\n\nThe fix introduces a new raw-cert-specific\n`cert::raw::Error::UnuspportedCert`.\n\n## Affected software\n\n- sequoia-openpgp 1.13.0\n- sequoia-openpgp 1.14.0\n- sequoia-openpgp 1.15.0\n- sequoia-openpgp 1.16.0\n- sequoia-openpgp 1.17.0\n- sequoia-openpgp 1.18.0\n- sequoia-openpgp 1.19.0\n- sequoia-openpgp 1.20.0\n- Any software built against a vulnerable version of sequoia-openpgp\n  which is directly or indirectly using the interface\n  `sequoia_openpgp::cert::raw::RawCertParser`.  Notably, this includes\n  all software using the `sequoia_cert_store` crate.",
+      "date": "2024-06-26",
+      "aliases": [
+        "CVE-2024-58261",
+        "GHSA-9344-p847-qm5c"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "infinite-loop"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/issues/1106",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "sequoia_openpgp::cert::raw::RawCertParser": [
+          ">=1.13.0, <1.21.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=1.21.0"
+      ],
+      "unaffected": [
+        "<1.13.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2023-0038",
+      "package": "sequoia-openpgp",
+      "title": "Out-of-bounds array access leads to panic",
+      "description": "Affected versions of the crate have several bugs where\nattacker-controlled input can result in the use of an out-of-bound\narray index.  Rust detects the use of the out-of-bound index and\ncauses the application to panic.  An attacker may be able to use this\nto cause a denial-of-service.  However, it is not possible for an\nattacker to read from or write to the application's address space.",
+      "date": "2023-05-16",
+      "aliases": [
+        "CVE-2023-53160",
+        "GHSA-25mx-8f3v-8wh7"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "panic"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [
+        "https://gitlab.com/sequoia-pgp/sequoia/-/tags/openpgp%2Fv1.16.0"
+      ],
+      "source": null,
+      "url": "https://lists.sequoia-pgp.org/hyperkitty/list/announce@lists.sequoia-pgp.org/thread/SN2E3QRT4DMQ5JNEK6VIN6DJ5SH766DI/",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=1.1.1, <1.2.0",
+        ">=1.8.1, <1.9.0",
+        ">=1.16.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

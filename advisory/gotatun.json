@@ -1,0 +1,44 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0663",
+      "package": "gotatun",
+      "title": "gotatun: oversized UDP datagram stops inbound processing on Windows",
+      "description": "`gotatun` is the WireGuard tunnel implementation used by Mullvad. On Windows,\nthe default transport feeds incoming datagrams into a 4096-byte packet buffer.\n\nWhen a datagram exceeds that buffer, Windows reports `WSAEMSGSIZE`. The receive\nworker propagates this error instead of dropping the datagram, so the producer\ntask exits. After queued packets drain, the closed channel becomes a consumer\nerror, and the device receive loop ends successfully before the offending\ninput reaches packet verification. That exit bypasses fatal-error handling and\ndoes not restart reception.\n\nThe result is that an unauthenticated sender able to deliver one oversized UDP\ndatagram can stop inbound processing for every peer on the device. Reception\nonly resumes when the application rebuilds the connection. The optional\n`windows-gro` path uses a larger batch buffer and is not affected; Linux uses\na different receive implementation. Network filtering that blocks oversized\ndatagrams prevents delivery.",
+      "date": "2026-12-04",
+      "aliases": [
+        "CVE-2026-144412"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "udp",
+        "wireguard",
+        "windows",
+        "datagram",
+        "dos"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/mullvad/gotatun/pull/200",
+        "https://github.com/mullvad/gotatun/commit/891e2137bb4b42e50b6af59dfffe51de6494f55c"
+      ],
+      "source": null,
+      "url": "https://github.com/mullvad/gotatun/security/advisories/GHSA-fc57-wfhg-7c2w",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.10.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

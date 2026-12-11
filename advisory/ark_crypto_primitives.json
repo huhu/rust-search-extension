@@ -1,0 +1,51 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0664",
+      "package": "ark-crypto-primitives",
+      "title": "`MultiPath::verify` accepts Merkle multi-proofs in which only the first opening is valid",
+      "description": "`ark_crypto_primitives::merkle_tree::MultiPath::verify` checks several Merkle\nopenings at once. To avoid recomputing the part of an authentication path that\nis shared with a previous path, it keeps a lookup table of the inner-node hashes\nit has already computed.\n\nWhen the lookup table already contained an entry for a node, `verify` used the\ncached hash and never compared it with the hash derived from the current leaf\nand its siblings. All paths of a multi-proof share at least the root node, so\nonce the first opening had been verified, every later opening in the same\n`MultiPath` was accepted regardless of the leaf it claimed.\n\nAs a result, an attacker who knows a single valid opening can build a\n`MultiPath` that makes the verifier accept arbitrary leaves at arbitrary other\nindexes. This breaks the soundness of Merkle multi-proofs.\n\nOnly `MultiPath::verify` is affected. Single-path proofs (`Path::verify`) and\nthe R1CS gadgets are not affected.\n\nThe issue is fixed in versions 0.5.1 and 0.6.1. Users who cannot upgrade should\nverify each opening separately with `Path::verify`.\n\nThis issue was found by [@tremblaythibaultl](https://github.com/tremblaythibaultl).",
+      "date": "2026-12-09",
+      "aliases": [
+        "GHSA-h586-79f8-86p4"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "merkle-tree",
+        "multi-proof",
+        "forgery"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/arkworks-rs/crypto-primitives/pull/185",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "ark_crypto_primitives::merkle_tree::MultiPath::verify": [
+          ">=0.5.0-alpha.0, <0.5.1",
+          ">=0.6.0, <0.6.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        "^0.5.1",
+        ">=0.6.1"
+      ],
+      "unaffected": [
+        "<0.5.0-alpha.0"
+      ]
+    }
+  }
+]

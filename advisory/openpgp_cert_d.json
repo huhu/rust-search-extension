@@ -1,0 +1,95 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0606",
+      "package": "openpgp-cert-d",
+      "title": "Following symbolic links when updating certificates enables arbitrary file modification",
+      "description": "When updating a certificate, we open and write to the certificate's file.  If\nthe file happened to be a symbolic link, then we open the target of the symbolic\nlink and write to that.\n\nMost users will not be affected by this as certificate directories are not\nshared between users.\n\nThis issue has been fixed by checking that files and directories in the\ncertificate directory are not symbolic links.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121476"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.3.5"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0608",
+      "package": "openpgp-cert-d",
+      "title": "Following symbolic links when reading certificates enables information disclosure",
+      "description": "When reading a certificate, we open and read the certificate's file.  If the\nfile happened to be a symbolic link, then we open the target of the symbolic\nlink and read that.\n\nMost users will not be affected by this as certificate directories are not\nshared between users.\n\nThis issue has been fixed by checking that files and directories in the\ncertificate directory are not symbolic links.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121477"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.3.5"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0607",
+      "package": "openpgp-cert-d",
+      "title": "Following a symbolic-linked write lock file enables arbitrary file truncation",
+      "description": "When getting the write lock, we open and truncate the write lock file.  If the\nwrite lock file happened to be a symbolic link, then we open the target of the\nsymbolic link and truncate that.\n\nMost users will not be affected by this as certificate directories are not\nshared between users.\n\nThis issue has been fixed by checking that the write lock is not a symbolic\nlink.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121475"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/pgp-cert-d/-/blob/v0.3.5/openpgp-cert-d/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.3.5"
+      ],
+      "unaffected": []
+    }
+  }
+]
