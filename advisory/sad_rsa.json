@@ -1,6 +1,52 @@
 [
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0621",
+      "package": "sad-rsa",
+      "title": "Panic in RSASSA-PSS verification with automatic salt length on small public keys",
+      "description": "RSASSA-PSS signature verification can panic when the salt length is detected from the signature\nand the public key is too small for the hash function.\n\nThis affects verification through `pss::VerifyingKey::new_with_auto_salt_len`, and through\n`RsaPublicKey::verify` with a `Pss` whose `salt_len` is `None`. Verification with a fixed salt\nlength is not affected. PKCS#1 v1.5 signatures, encryption and decryption are not affected.\n\nThe panic happens when the modulus is at most `8 * hLen + 9` bits, where `hLen` is the output\nsize of the hash in bytes: 521 bits with SHA-512, 393 bits with SHA-384, 265 bits with SHA-256.\nThe attacker needs to supply the public key and a signature whose encoded message ends in the\nbyte `0xBC`. No private key is needed.\n\nAn application that verifies PSS signatures with automatic salt length against public keys it\ndoes not control, and that does not enforce a minimum key size, can lose a worker, or the whole\nprocess when built with `panic = \"abort\"`.\n\nFixed in 0.10.6, where verification returns an error when the encoded message is too short to\nhold the hash.\n\nIf you cannot upgrade, reject public keys with a modulus below 1024 bits before verifying, or\nverify with a fixed salt length, or wrap verification in `catch_unwind` when panics unwind.",
+      "date": "2026-11-28",
+      "aliases": [
+        "GHSA-pm66-mrhh-2gmp"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "rsa",
+        "panic",
+        "pss",
+        "signature-verification"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/sadco-io/sad-rsa/pull/77",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "sad_rsa::pss::VerifyingKey::new_with_auto_salt_len": [
+          "<0.10.6"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.6"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0622",
       "package": "sad-rsa",
       "title": "Timing side channel in RSA decryption: time depends on the leading zero bytes of the decrypted value",
@@ -39,52 +85,6 @@
           "<0.10.6"
         ],
         "sad_rsa::RsaPrivateKey::decrypt_blinded": [
-          "<0.10.6"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        ">=0.10.6"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0621",
-      "package": "sad-rsa",
-      "title": "Panic in RSASSA-PSS verification with automatic salt length on small public keys",
-      "description": "RSASSA-PSS signature verification can panic when the salt length is detected from the signature\nand the public key is too small for the hash function.\n\nThis affects verification through `pss::VerifyingKey::new_with_auto_salt_len`, and through\n`RsaPublicKey::verify` with a `Pss` whose `salt_len` is `None`. Verification with a fixed salt\nlength is not affected. PKCS#1 v1.5 signatures, encryption and decryption are not affected.\n\nThe panic happens when the modulus is at most `8 * hLen + 9` bits, where `hLen` is the output\nsize of the hash in bytes: 521 bits with SHA-512, 393 bits with SHA-384, 265 bits with SHA-256.\nThe attacker needs to supply the public key and a signature whose encoded message ends in the\nbyte `0xBC`. No private key is needed.\n\nAn application that verifies PSS signatures with automatic salt length against public keys it\ndoes not control, and that does not enforce a minimum key size, can lose a worker, or the whole\nprocess when built with `panic = \"abort\"`.\n\nFixed in 0.10.6, where verification returns an error when the encoded message is too short to\nhold the hash.\n\nIf you cannot upgrade, reject public keys with a modulus below 1024 bits before verifying, or\nverify with a fixed salt length, or wrap verification in `catch_unwind` when panics unwind.",
-      "date": "2026-11-28",
-      "aliases": [
-        "GHSA-pm66-mrhh-2gmp"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [
-        "rsa",
-        "panic",
-        "pss",
-        "signature-verification"
-      ],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/sadco-io/sad-rsa/pull/77",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "sad_rsa::pss::VerifyingKey::new_with_auto_salt_len": [
           "<0.10.6"
         ]
       }

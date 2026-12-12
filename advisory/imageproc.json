@@ -1,56 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0115",
-      "package": "imageproc",
-      "title": "Fragile bounds check when sampling from image",
-      "description": "A read of pixels was coded as modifying coordinates to lie within the image\nbounds. It would calculate a coordinate by adding a constant to an input and\ntaking the minimum of the resulting coordinate and 'dimension - 1'. This would\nnot protect against malicious inputs that could overflow the addition. .\nSubsequently to the tricked bounds check the image could then be sampled at\nmultiple, differently calculated coordinates exceeding the bounds.",
-      "date": "2026-05-01",
-      "aliases": [
-        "GHSA-5qv7-j6w5-fr4m"
-      ],
-      "related": [
-        "https://github.com/image-rs/imageproc/pull/778"
-      ],
-      "collection": "crates",
-      "categories": [
-        "memory-exposure"
-      ],
-      "keywords": [
-        "out-of-bounds read",
-        "memory-safety"
-      ],
-      "cvss": null,
-      "informational": "unsound",
-      "references": [],
-      "source": null,
-      "url": null,
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "imageproc::binary_descriptors::brief": [
-          ">=0.24.0"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        ">=0.24.1, <0.25.0",
-        ">=0.25.1, <0.26.0",
-        ">=0.26.2"
-      ],
-      "unaffected": [
-        "<0.24"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0116",
       "package": "imageproc",
       "title": "Improper check of an invariant resulting in incorrect bounds checks",
@@ -142,6 +92,56 @@
         ">=0.26.2"
       ],
       "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0115",
+      "package": "imageproc",
+      "title": "Fragile bounds check when sampling from image",
+      "description": "A read of pixels was coded as modifying coordinates to lie within the image\nbounds. It would calculate a coordinate by adding a constant to an input and\ntaking the minimum of the resulting coordinate and 'dimension - 1'. This would\nnot protect against malicious inputs that could overflow the addition. .\nSubsequently to the tricked bounds check the image could then be sampled at\nmultiple, differently calculated coordinates exceeding the bounds.",
+      "date": "2026-05-01",
+      "aliases": [
+        "GHSA-5qv7-j6w5-fr4m"
+      ],
+      "related": [
+        "https://github.com/image-rs/imageproc/pull/778"
+      ],
+      "collection": "crates",
+      "categories": [
+        "memory-exposure"
+      ],
+      "keywords": [
+        "out-of-bounds read",
+        "memory-safety"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "imageproc::binary_descriptors::brief": [
+          ">=0.24.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.24.1, <0.25.0",
+        ">=0.25.1, <0.26.0",
+        ">=0.26.2"
+      ],
+      "unaffected": [
+        "<0.24"
+      ]
     }
   }
 ]

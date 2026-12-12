@@ -1,41 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0654",
-      "package": "starship",
-      "title": "Starship renders terminal controls from untrusted prompt text",
-      "description": "When Starship rendered the prompt or emitted certain diagnostics, text from a directory name or project metadata could reach the terminal with embedded control characters. A terminal could interpret those characters as commands. The resulting effects depend on the terminal and its settings and can include clipboard modification.\n\nStarship 1.28.0 sanitizes untrusted text before displaying it. The earliest published beta already rendered directory names and package versions without this protection.\n\nReported by [knutmj](https://github.com/knutmj) and [TemppVariable](https://github.com/TemppVariable). Fix developed by [philocalyst](https://github.com/philocalyst) and [davidkna](https://github.com/davidkna).",
-      "date": "2026-12-06",
-      "aliases": [
-        "GHSA-xx2g-fvcw-25r5"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
-      "informational": null,
-      "references": [
-        "https://github.com/starship/starship/security/advisories/GHSA-xx2g-fvcw-25r5"
-      ],
-      "source": null,
-      "url": "https://github.com/starship/starship/commit/34258e45f7e76d4080ddda0fbf7d393918fea67e",
-      "withdrawn": null,
-      "license": "CC-BY-4.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=1.28.0"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0656",
       "package": "starship",
       "title": "Starship Rust module can execute a compiler path controlled by a project",
@@ -110,27 +75,27 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0653",
+      "id": "RUSTSEC-2026-0654",
       "package": "starship",
-      "title": "Starship Git commands bypass repository ownership checks",
-      "description": "Starship passed an explicit Git directory to external Git commands while rendering the prompt. This bypassed Git's repository ownership check and could allow commands configured in a repository owned by another user to run with the prompt user's privileges.\n\nThe `git_metrics` path was present from 1.1.0 and requires enabling that module. The shared `exec_git` path expanded exposure in 1.17.0, including through `git_status`. Starship 1.27.0 gates sensitive Git operations on repository trust. Upgrade to 1.28.0 or later for the separate lazy-fetch issue, GHSA-pm3v-fg6w-qmc6.\n\nReported by [GeorgeFlerovsky](https://github.com/GeorgeFlerovsky). Fix developed by [Byron](https://github.com/Byron).",
-      "date": "2026-10-17",
+      "title": "Starship renders terminal controls from untrusted prompt text",
+      "description": "When Starship rendered the prompt or emitted certain diagnostics, text from a directory name or project metadata could reach the terminal with embedded control characters. A terminal could interpret those characters as commands. The resulting effects depend on the terminal and its settings and can include clipboard modification.\n\nStarship 1.28.0 sanitizes untrusted text before displaying it. The earliest published beta already rendered directory names and package versions without this protection.\n\nReported by [knutmj](https://github.com/knutmj) and [TemppVariable](https://github.com/TemppVariable). Fix developed by [philocalyst](https://github.com/philocalyst) and [davidkna](https://github.com/davidkna).",
+      "date": "2026-12-06",
       "aliases": [
-        "GHSA-679r-jwc5-r5m3"
+        "GHSA-xx2g-fvcw-25r5"
       ],
       "related": [],
       "collection": "crates",
       "categories": [
-        "code-execution"
+        "format-injection"
       ],
       "keywords": [],
-      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:L/A:N",
       "informational": null,
       "references": [
-        "https://github.com/starship/starship/security/advisories/GHSA-679r-jwc5-r5m3"
+        "https://github.com/starship/starship/security/advisories/GHSA-xx2g-fvcw-25r5"
       ],
       "source": null,
-      "url": "https://github.com/starship/starship/commit/db847dd5915bd8804eee96af30c2fd851a238ca8",
+      "url": "https://github.com/starship/starship/commit/34258e45f7e76d4080ddda0fbf7d393918fea67e",
       "withdrawn": null,
       "license": "CC-BY-4.0",
       "expect-deleted": false
@@ -138,11 +103,9 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=1.27.0"
+        ">=1.28.0"
       ],
-      "unaffected": [
-        "<1.1.0"
-      ]
+      "unaffected": []
     }
   },
   {
@@ -178,6 +141,43 @@
         ">=1.27.0"
       ],
       "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0653",
+      "package": "starship",
+      "title": "Starship Git commands bypass repository ownership checks",
+      "description": "Starship passed an explicit Git directory to external Git commands while rendering the prompt. This bypassed Git's repository ownership check and could allow commands configured in a repository owned by another user to run with the prompt user's privileges.\n\nThe `git_metrics` path was present from 1.1.0 and requires enabling that module. The shared `exec_git` path expanded exposure in 1.17.0, including through `git_status`. Starship 1.27.0 gates sensitive Git operations on repository trust. Upgrade to 1.28.0 or later for the separate lazy-fetch issue, GHSA-pm3v-fg6w-qmc6.\n\nReported by [GeorgeFlerovsky](https://github.com/GeorgeFlerovsky). Fix developed by [Byron](https://github.com/Byron).",
+      "date": "2026-10-17",
+      "aliases": [
+        "GHSA-679r-jwc5-r5m3"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "code-execution"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:R/S:U/C:H/I:H/A:N",
+      "informational": null,
+      "references": [
+        "https://github.com/starship/starship/security/advisories/GHSA-679r-jwc5-r5m3"
+      ],
+      "source": null,
+      "url": "https://github.com/starship/starship/commit/db847dd5915bd8804eee96af30c2fd851a238ca8",
+      "withdrawn": null,
+      "license": "CC-BY-4.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=1.27.0"
+      ],
+      "unaffected": [
+        "<1.1.0"
+      ]
     }
   },
   {

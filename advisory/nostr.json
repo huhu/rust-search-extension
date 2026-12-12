@@ -1,6 +1,82 @@
 [
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0225",
+      "package": "nostr",
+      "title": "Debug output exposes NIP-46 and NIP-60 credentials",
+      "description": "Several NIP-46 and NIP-60 types used derived `Debug` implementations even though\ntheir fields contained credentials or decrypted application data. Formatting these\nvalues exposed NIP-46 connection secrets and request parameters, as well as NIP-60\nprivate keys, Cashu bearer proofs, and quote capability identifiers.\n\nApplications commonly include `Debug` output in diagnostic logs, tracing spans, or\nerror reports. Anyone able to read those outputs could recover the disclosed\ncredentials and, depending on the value, impersonate a signer connection or spend\nwallet tokens. The issue does not expose data unless an affected value is formatted\nand the resulting output is made accessible.\n\nThe affected types now use custom `Debug` implementations that preserve variant and\nnon-sensitive structural information while replacing credentials, bearer values,\nand plaintext fields with redaction markers. Serialization and protocol behavior are\nunchanged.",
+      "date": "2026-08-01",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "file-disclosure"
+      ],
+      "keywords": [
+        "nostr",
+        "nip46",
+        "nip60",
+        "credentials"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
+      "informational": null,
+      "references": [
+        "https://github.com/nostrdevkit/nostr/commit/2bc5fa2c270bb87b397d381909053f12ee734d44",
+        "https://github.com/nostrdevkit/nostr/commit/778af7e4930449dcdd7a070774da7b71b282d171"
+      ],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.44.7"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0230",
+      "package": "nostr",
+      "title": "Empty NIP-50 search filters can panic",
+      "description": "The NIP-50 event-matching path searched event content with\n`slice::windows(search.len())`. An empty search string therefore called\n`slice::windows(0)`, which always panics instead of returning a match result.\n\nA remote client able to submit filters to an application using this matcher could\ntrigger the panic with an empty NIP-50 search value. This includes clients querying an\nSDK local relay. Depending on the application's panic configuration and task\nisolation, the crafted filter could terminate request processing, a runtime worker, or\nthe entire process, causing denial of service. No confidentiality or integrity impact\nis known.\n\nEmpty searches are now handled before the substring search, so the matcher returns a\ndefined result without constructing a zero-sized window or panicking.",
+      "date": "2026-08-01",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "nostr",
+        "nip50",
+        "panic"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/nostrdevkit/nostr/commit/29182657bc54ac18564597e4414f08c3e4e9aa0a"
+      ],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.44.7"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0229",
       "package": "nostr",
       "title": "NIP-98 authorization parsing permits resource exhaustion",
@@ -21,43 +97,6 @@
       "informational": null,
       "references": [
         "https://github.com/nostrdevkit/nostr/commit/fd69825a3aa83c4a99f0d620fafba66c765db96b"
-      ],
-      "source": null,
-      "url": null,
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.44.7"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0228",
-      "package": "nostr",
-      "title": "NIP-04 parsing amplifies malformed ciphertext memory use",
-      "description": "The NIP-04 decryption parser split attacker-controlled content on every `?iv=`\nseparator and collected all resulting segments before checking that the message had\nthe expected two parts. It also Base64-decoded the complete IV text before checking\nthat it represented the required 16-byte AES-CBC IV.\n\nA malicious sender could include a large number of separators or an oversized IV in\nan encrypted direct message. Applications that attempted to decrypt the message\nperformed avoidable allocations proportional to the malformed input, with additional\nallocation amplification from the segment vector and Base64 output. This can consume\nmemory and CPU in clients processing messages received through a relay. It does not\nweaken NIP-04 encryption or reveal plaintext or key material.\n\nThe parser now uses a single bounded split, rejects additional separators, and\nvalidates the 24-byte encoded IV length before Base64 decoding. Malformed inputs are\nreturned as errors without allocating for every separator or decoding an arbitrarily\nlarge IV.",
-      "date": "2026-08-01",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [
-        "nostr",
-        "nip04",
-        "decryption"
-      ],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
-      "informational": null,
-      "references": [
-        "https://github.com/nostrdevkit/nostr/commit/25e4e9ce66a533d9d7f5071f6c1dae992476cf83"
       ],
       "source": null,
       "url": null,
@@ -114,10 +153,10 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0230",
+      "id": "RUSTSEC-2026-0228",
       "package": "nostr",
-      "title": "Empty NIP-50 search filters can panic",
-      "description": "The NIP-50 event-matching path searched event content with\n`slice::windows(search.len())`. An empty search string therefore called\n`slice::windows(0)`, which always panics instead of returning a match result.\n\nA remote client able to submit filters to an application using this matcher could\ntrigger the panic with an empty NIP-50 search value. This includes clients querying an\nSDK local relay. Depending on the application's panic configuration and task\nisolation, the crafted filter could terminate request processing, a runtime worker, or\nthe entire process, causing denial of service. No confidentiality or integrity impact\nis known.\n\nEmpty searches are now handled before the substring search, so the matcher returns a\ndefined result without constructing a zero-sized window or panicking.",
+      "title": "NIP-04 parsing amplifies malformed ciphertext memory use",
+      "description": "The NIP-04 decryption parser split attacker-controlled content on every `?iv=`\nseparator and collected all resulting segments before checking that the message had\nthe expected two parts. It also Base64-decoded the complete IV text before checking\nthat it represented the required 16-byte AES-CBC IV.\n\nA malicious sender could include a large number of separators or an oversized IV in\nan encrypted direct message. Applications that attempted to decrypt the message\nperformed avoidable allocations proportional to the malformed input, with additional\nallocation amplification from the segment vector and Base64 output. This can consume\nmemory and CPU in clients processing messages received through a relay. It does not\nweaken NIP-04 encryption or reveal plaintext or key material.\n\nThe parser now uses a single bounded split, rejects additional separators, and\nvalidates the 24-byte encoded IV length before Base64 decoding. Malformed inputs are\nreturned as errors without allocating for every separator or decoding an arbitrarily\nlarge IV.",
       "date": "2026-08-01",
       "aliases": [],
       "related": [],
@@ -127,52 +166,13 @@
       ],
       "keywords": [
         "nostr",
-        "nip50",
-        "panic"
+        "nip04",
+        "decryption"
       ],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
       "informational": null,
       "references": [
-        "https://github.com/nostrdevkit/nostr/commit/29182657bc54ac18564597e4414f08c3e4e9aa0a"
-      ],
-      "source": null,
-      "url": null,
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.44.7"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0225",
-      "package": "nostr",
-      "title": "Debug output exposes NIP-46 and NIP-60 credentials",
-      "description": "Several NIP-46 and NIP-60 types used derived `Debug` implementations even though\ntheir fields contained credentials or decrypted application data. Formatting these\nvalues exposed NIP-46 connection secrets and request parameters, as well as NIP-60\nprivate keys, Cashu bearer proofs, and quote capability identifiers.\n\nApplications commonly include `Debug` output in diagnostic logs, tracing spans, or\nerror reports. Anyone able to read those outputs could recover the disclosed\ncredentials and, depending on the value, impersonate a signer connection or spend\nwallet tokens. The issue does not expose data unless an affected value is formatted\nand the resulting output is made accessible.\n\nThe affected types now use custom `Debug` implementations that preserve variant and\nnon-sensitive structural information while replacing credentials, bearer values,\nand plaintext fields with redaction markers. Serialization and protocol behavior are\nunchanged.",
-      "date": "2026-08-01",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "file-disclosure"
-      ],
-      "keywords": [
-        "nostr",
-        "nip46",
-        "nip60",
-        "credentials"
-      ],
-      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N",
-      "informational": null,
-      "references": [
-        "https://github.com/nostrdevkit/nostr/commit/2bc5fa2c270bb87b397d381909053f12ee734d44",
-        "https://github.com/nostrdevkit/nostr/commit/778af7e4930449dcdd7a070774da7b71b282d171"
+        "https://github.com/nostrdevkit/nostr/commit/25e4e9ce66a533d9d7f5071f6c1dae992476cf83"
       ],
       "source": null,
       "url": null,

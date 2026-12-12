@@ -1,40 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0669",
-      "package": "lettre",
-      "title": "Line breaks in SMTP command arguments allow SMTP command injection",
-      "description": "An attacker who controls text that an application passes to an SMTP command,\nlike the argument of `VRFY`, `EXPN` or `HELP`, the `hello_name` of a transport\nor the keyword of a custom `MAIL FROM` or `RCPT TO` parameter, can end the\ncommand with a line break. What follows is read by the server as SMTP commands,\nwhich can be used to send other messages over the same connection.\n\nApplications that don't pass untrusted text to these are not exposed.",
-      "date": "2026-12-09",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [
-        "smtp",
-        "injection"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.11.26"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0666",
       "package": "lettre",
       "title": "Quadratic conversion of line endings allows denial of service",
@@ -57,6 +23,45 @@
       "references": [],
       "source": null,
       "url": "https://github.com/lettre/lettre/commit/77556cb3c355b15e0b85bc34a5dd257540aed738",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.26"
+      ],
+      "unaffected": [
+        "<0.10.0-beta.4"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0668",
+      "package": "lettre",
+      "title": "CR and LF in custom header names allow header injection",
+      "description": "`HeaderName::new_from_ascii` accepts a name with a CR or LF in it. An attacker\nwho can choose the name of a header can have its value sent under another header\nof their choice, or end the headers there and put text of their own at the start\nof the body.\n\nApplications that don't take header names from untrusted input are not\nexposed.",
+      "date": "2026-12-09",
+      "aliases": [
+        "GHSA-78ph-rwjq-v9cp"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "email",
+        "header",
+        "injection"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/lettre/lettre/commit/5d9518476d5e8eb78bda82db7fad71302562d1eb",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -109,45 +114,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0668",
-      "package": "lettre",
-      "title": "CR and LF in custom header names allow header injection",
-      "description": "`HeaderName::new_from_ascii` accepts a name with a CR or LF in it. An attacker\nwho can choose the name of a header can have its value sent under another header\nof their choice, or end the headers there and put text of their own at the start\nof the body.\n\nApplications that don't take header names from untrusted input are not\nexposed.",
-      "date": "2026-12-09",
-      "aliases": [
-        "GHSA-78ph-rwjq-v9cp"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [
-        "email",
-        "header",
-        "injection"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/lettre/lettre/commit/5d9518476d5e8eb78bda82db7fad71302562d1eb",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.11.26"
-      ],
-      "unaffected": [
-        "<0.10.0-beta.4"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0667",
       "package": "lettre",
       "title": "Predictable MIME boundaries on `wasm32-unknown-unknown` allow MIME part injection",
@@ -183,6 +149,77 @@
       "unaffected": [
         "<0.11.0"
       ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0669",
+      "package": "lettre",
+      "title": "Line breaks in SMTP command arguments allow SMTP command injection",
+      "description": "An attacker who controls text that an application passes to an SMTP command,\nlike the argument of `VRFY`, `EXPN` or `HELP`, the `hello_name` of a transport\nor the keyword of a custom `MAIL FROM` or `RCPT TO` parameter, can end the\ncommand with a line break. What follows is read by the server as SMTP commands,\nwhich can be used to send other messages over the same connection.\n\nApplications that don't pass untrusted text to these are not exposed.",
+      "date": "2026-12-09",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "smtp",
+        "injection"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.26"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0561",
+      "package": "lettre",
+      "title": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
+      "description": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
+      "date": "2026-11-17",
+      "aliases": [],
+      "related": [
+        "RUSTSEC-2021-0069"
+      ],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "smtp",
+        "smuggling",
+        "injection"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.24"
+      ],
+      "unaffected": []
     }
   },
   {
@@ -224,29 +261,27 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0561",
+      "id": "RUSTSEC-2026-0564",
       "package": "lettre",
-      "title": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
-      "description": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
+      "title": "Panic on a mailbox display name containing CR or LF allows denial of service",
+      "description": "A `Mailbox` whose display name contains a CR or LF panics when it is formatted\nor put in a header such as `From` or `To`. Someone who can choose a display\nname, for example the name of a user a message is sent to, can crash the\nthread or task building the message.\n\nApplications that take display names only from trusted input are not exposed.",
       "date": "2026-11-17",
       "aliases": [],
-      "related": [
-        "RUSTSEC-2021-0069"
-      ],
+      "related": [],
       "collection": "crates",
       "categories": [
-        "format-injection"
+        "denial-of-service"
       ],
       "keywords": [
-        "smtp",
-        "smuggling",
-        "injection"
+        "email",
+        "header",
+        "panic"
       ],
       "cvss": null,
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d",
+      "url": "https://github.com/lettre/lettre/commit/0ad883cdb20c256ab29c9d002fd4cc55c5d8abfe",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -256,7 +291,9 @@
       "patched": [
         ">=0.11.24"
       ],
-      "unaffected": []
+      "unaffected": [
+        "<0.10.0-rc.5"
+      ]
     }
   },
   {
@@ -308,27 +345,29 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0564",
+      "id": "RUSTSEC-2026-0563",
       "package": "lettre",
-      "title": "Panic on a mailbox display name containing CR or LF allows denial of service",
-      "description": "A `Mailbox` whose display name contains a CR or LF panics when it is formatted\nor put in a header such as `From` or `To`. Someone who can choose a display\nname, for example the name of a user a message is sent to, can crash the\nthread or task building the message.\n\nApplications that take display names only from trusted input are not exposed.",
+      "title": "Messages for an address with a quoted local part are sent to a different address",
+      "description": "A message whose sender or recipient has a quoted local part is sent with a\ndifferent address in its envelope than the one the application was given:\n`\"d \"@example.com` becomes `d@example.com`. Someone who can choose such an\naddress can have a message delivered to another mailbox than the one the\napplication validated.\n\nAddresses without a quoted local part are not affected.",
       "date": "2026-11-17",
-      "aliases": [],
+      "aliases": [
+        "GHSA-62w5-58xq-p27j"
+      ],
       "related": [],
       "collection": "crates",
       "categories": [
-        "denial-of-service"
+        "privilege-escalation"
       ],
       "keywords": [
         "email",
-        "header",
-        "panic"
+        "address",
+        "parser"
       ],
       "cvss": null,
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/lettre/lettre/commit/0ad883cdb20c256ab29c9d002fd4cc55c5d8abfe",
+      "url": "https://github.com/lettre/lettre/commit/f4d5abc67072c5f35c5cccac6370e94a842cb26c",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -339,7 +378,7 @@
         ">=0.11.24"
       ],
       "unaffected": [
-        "<0.10.0-rc.5"
+        "<0.11.0"
       ]
     }
   },
@@ -379,45 +418,6 @@
         ">=0.11.24"
       ],
       "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0563",
-      "package": "lettre",
-      "title": "Messages for an address with a quoted local part are sent to a different address",
-      "description": "A message whose sender or recipient has a quoted local part is sent with a\ndifferent address in its envelope than the one the application was given:\n`\"d \"@example.com` becomes `d@example.com`. Someone who can choose such an\naddress can have a message delivered to another mailbox than the one the\napplication validated.\n\nAddresses without a quoted local part are not affected.",
-      "date": "2026-11-17",
-      "aliases": [
-        "GHSA-62w5-58xq-p27j"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "privilege-escalation"
-      ],
-      "keywords": [
-        "email",
-        "address",
-        "parser"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/lettre/lettre/commit/f4d5abc67072c5f35c5cccac6370e94a842cb26c",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.11.24"
-      ],
-      "unaffected": [
-        "<0.11.0"
-      ]
     }
   },
   {

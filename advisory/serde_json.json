@@ -1,23 +1,23 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0650",
+      "id": "RUSTSEC-2026-0659",
       "package": "serde_json",
-      "title": "Parsing Value from untrusted input can overflow stack",
-      "description": "Ordinarily, serde\\_json's deserializer enforces a maximum nesting depth of 128\nto protect from denial-of-service by stack overflow. But a maliciously crafted\ninput involving \"$serde_json::private::RawValue\" caused excessive stack usage\nbypassing this limit.\n\n```rust\nfn payload(layers: usize) -> String {\n    let mut nested = \"1\".to_string();\n    for _ in 0..layers {\n        let text = format!(\"{}{nested}{}\", \"[\".repeat(120), \"]\".repeat(120))\n            .replace('\\\\', \"\\\\u005c\")\n            .replace('\"', \"\\\\u0022\");\n        nested = format!(r#\"{{\"$serde_json::private::RawValue\":\"{text}\"}}\"#);\n    }\n    nested\n}\n\nfn main() {\n    println!(\"{}\", payload(2));\n    println!(\"{:?}\", serde_json::from_str::<serde_json::Value>(&payload(2)));\n    let _stack_overflow = serde_json::from_str::<serde_json::Value>(&payload(400));\n}\n```",
+      "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message",
+      "description": "Code that deserializes directly from JSON text into a strongly typed Rust map\nwith a boolean key type (such as `HashMap<bool, ...>`) will perform undefined\nbehavior if one of the JSON object keys in the input data begins with a\nnon-ASCII character.\n\n```rust\nfn main() {\n    let json = \"{\\\"éx\\\":1}\";\n    let err = serde_json::from_str::<std::collections::HashMap<bool, i32>>(json).unwrap_err().to_string();\n    println!(\"valid_utf8={}\", std::str::from_utf8(err.as_bytes()).is_ok());\n    println!(\"{}\", String::from_utf8_lossy(err.as_bytes()));\n}\n```\n\nDeserializing the same input first into `serde_json::Value` and then from that\ninto `Map<bool, ...>` is not affected by this bug.",
       "date": "2026-12-06",
       "aliases": [],
       "related": [],
       "collection": "crates",
-      "categories": [
-        "denial-of-service"
+      "categories": [],
+      "keywords": [
+        "undefined-behavior"
       ],
-      "keywords": [],
       "cvss": null,
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/serde-rs/json/issues/1383",
+      "url": "https://github.com/serde-rs/json/issues/1364",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -25,10 +25,10 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=1.0.157"
+        ">=1.0.156"
       ],
       "unaffected": [
-        "<1.0.29"
+        "<1.0.105"
       ]
     }
   },
@@ -65,23 +65,23 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0659",
+      "id": "RUSTSEC-2026-0650",
       "package": "serde_json",
-      "title": "Deserialization of `bool` in a map key can produce non-UTF-8 error message",
-      "description": "Code that deserializes directly from JSON text into a strongly typed Rust map\nwith a boolean key type (such as `HashMap<bool, ...>`) will perform undefined\nbehavior if one of the JSON object keys in the input data begins with a\nnon-ASCII character.\n\n```rust\nfn main() {\n    let json = \"{\\\"éx\\\":1}\";\n    let err = serde_json::from_str::<std::collections::HashMap<bool, i32>>(json).unwrap_err().to_string();\n    println!(\"valid_utf8={}\", std::str::from_utf8(err.as_bytes()).is_ok());\n    println!(\"{}\", String::from_utf8_lossy(err.as_bytes()));\n}\n```\n\nDeserializing the same input first into `serde_json::Value` and then from that\ninto `Map<bool, ...>` is not affected by this bug.",
+      "title": "Parsing Value from untrusted input can overflow stack",
+      "description": "Ordinarily, serde\\_json's deserializer enforces a maximum nesting depth of 128\nto protect from denial-of-service by stack overflow. But a maliciously crafted\ninput involving \"$serde_json::private::RawValue\" caused excessive stack usage\nbypassing this limit.\n\n```rust\nfn payload(layers: usize) -> String {\n    let mut nested = \"1\".to_string();\n    for _ in 0..layers {\n        let text = format!(\"{}{nested}{}\", \"[\".repeat(120), \"]\".repeat(120))\n            .replace('\\\\', \"\\\\u005c\")\n            .replace('\"', \"\\\\u0022\");\n        nested = format!(r#\"{{\"$serde_json::private::RawValue\":\"{text}\"}}\"#);\n    }\n    nested\n}\n\nfn main() {\n    println!(\"{}\", payload(2));\n    println!(\"{:?}\", serde_json::from_str::<serde_json::Value>(&payload(2)));\n    let _stack_overflow = serde_json::from_str::<serde_json::Value>(&payload(400));\n}\n```",
       "date": "2026-12-06",
       "aliases": [],
       "related": [],
       "collection": "crates",
-      "categories": [],
-      "keywords": [
-        "undefined-behavior"
+      "categories": [
+        "denial-of-service"
       ],
+      "keywords": [],
       "cvss": null,
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/serde-rs/json/issues/1364",
+      "url": "https://github.com/serde-rs/json/issues/1383",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -89,10 +89,10 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=1.0.156"
+        ">=1.0.157"
       ],
       "unaffected": [
-        "<1.0.105"
+        "<1.0.29"
       ]
     }
   }
