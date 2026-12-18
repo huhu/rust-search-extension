@@ -1,0 +1,158 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0622",
+      "package": "sad-rsa",
+      "title": "Timing side channel in RSA decryption: time depends on the leading zero bytes of the decrypted value",
+      "description": "After the RSA private-key operation, decryption converted the result to bytes by skipping its\nleading zero bytes and copying the rest into a buffer of the modulus size. The number of bytes\ncopied, and the offset they were copied to, depended on how many leading zero bytes the decrypted\nvalue had. That value is secret.\n\nThis affects OAEP and PKCS#1 v1.5 decryption, with and without blinding. Blinding does not help,\nbecause the conversion happens after the result is unblinded. Signing and signature verification\nare not affected.\n\nWhether the decrypted value starts with zero bytes is the information that Manger's attack on\nOAEP and Bleichenbacher-style attacks on PKCS#1 v1.5, including the Marvin attack, are built on.\n\nThe difference is measurable. With the Marvin toolkit at 200 million repetitions per class\n(RSA-2048, measured inside the decrypting process), 0.10.5 takes about 11 ns longer, on a 1.09 ms\noperation, to decrypt a ciphertext whose decrypted value starts with 208 zero bytes than any\nother class tested. No exploit is known, and the difference has not been demonstrated over a\nnetwork. Classes with one leading zero byte and with none did not differ from each other in the\nsame run.\n\nFixed in 0.10.6, where the conversion always copies the same number of bytes from the same\noffset. There is no workaround in the library; limiting how many decryptions a peer can request\nwith one key reduces the number of measurements an attacker can take.",
+      "date": "2026-11-28",
+      "aliases": [
+        "GHSA-7p29-gw5p-v3h6"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "rsa",
+        "timing",
+        "side-channel",
+        "decryption",
+        "oaep",
+        "pkcs1"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/sadco-io/sad-rsa/pull/77",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "sad_rsa::RsaPrivateKey::decrypt": [
+          "<0.10.6"
+        ],
+        "sad_rsa::RsaPrivateKey::decrypt_blinded": [
+          "<0.10.6"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.6"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0621",
+      "package": "sad-rsa",
+      "title": "Panic in RSASSA-PSS verification with automatic salt length on small public keys",
+      "description": "RSASSA-PSS signature verification can panic when the salt length is detected from the signature\nand the public key is too small for the hash function.\n\nThis affects verification through `pss::VerifyingKey::new_with_auto_salt_len`, and through\n`RsaPublicKey::verify` with a `Pss` whose `salt_len` is `None`. Verification with a fixed salt\nlength is not affected. PKCS#1 v1.5 signatures, encryption and decryption are not affected.\n\nThe panic happens when the modulus is at most `8 * hLen + 9` bits, where `hLen` is the output\nsize of the hash in bytes: 521 bits with SHA-512, 393 bits with SHA-384, 265 bits with SHA-256.\nThe attacker needs to supply the public key and a signature whose encoded message ends in the\nbyte `0xBC`. No private key is needed.\n\nAn application that verifies PSS signatures with automatic salt length against public keys it\ndoes not control, and that does not enforce a minimum key size, can lose a worker, or the whole\nprocess when built with `panic = \"abort\"`.\n\nFixed in 0.10.6, where verification returns an error when the encoded message is too short to\nhold the hash.\n\nIf you cannot upgrade, reject public keys with a modulus below 1024 bits before verifying, or\nverify with a fixed salt length, or wrap verification in `catch_unwind` when panics unwind.",
+      "date": "2026-11-28",
+      "aliases": [
+        "GHSA-pm66-mrhh-2gmp"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "rsa",
+        "panic",
+        "pss",
+        "signature-verification"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/sadco-io/sad-rsa/pull/77",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "sad_rsa::pss::VerifyingKey::new_with_auto_salt_len": [
+          "<0.10.6"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.6"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0583",
+      "package": "sad-rsa",
+      "title": "Panics during RSA private-key construction, validation, or re-encoding",
+      "description": "`RsaPrivateKey` private-key construction, validation, and serialization can panic across three\nclasses of inputs, as well as when re-encoding certain valid keys:\n\n- `RsaPrivateKey::from_components` and PKCS#1 or PKCS#8 private-key decoding (DER or PEM) can panic\n  during validation when a supplied factor equals 1, because `RsaPrivateKey::validate()` let a\n  factor of 1 reach a later check that panicked.\n- `RsaPrivateKey::from_primes` and `RsaPrivateKey::from_p_q` can panic during construction when a\n  supplied factor is 0, 1, or even.\n- Prime recovery in `RsaPrivateKey::from_components` can panic when the private exponent is 0.\n- For a key, including a valid one, whose first prime occupies more limbs than the second,\n  `crt_coefficient`, `to_pkcs1_der`, `to_pkcs8_der`, and `serde` serialization can panic.\n\nAn application that imports untrusted private keys or factors, or re-encodes such keys, can lose a\nworker, or the whole process when built with `panic = \"abort\"`. Public-key parsing is not affected.\n\nFixed in 0.10.4, which rejects factors below 2, even factors, repeated factors, and a zero private\nexponent during prime recovery, and computes the CRT coefficient and re-encodes valid two-prime\nkeys when the first prime occupies more limbs than the second.\n\nIf you cannot upgrade to 0.10.4, isolate the entire import, construction, CRT calculation, or\nserialization in a separate process and treat an abnormal exit as an operation failure, or use\n`catch_unwind` around the entire operation when panics unwind.",
+      "date": "2026-11-19",
+      "aliases": [
+        "GHSA-3hj7-mch7-c7cc"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "rsa",
+        "panic",
+        "private-key",
+        "pkcs1",
+        "pkcs8"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/sadco-io/sad-rsa/releases/tag/v0.10.4",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "sad_rsa::RsaPrivateKey::crt_coefficient": [
+          "<0.10.4"
+        ],
+        "sad_rsa::RsaPrivateKey::from_components": [
+          "<0.10.4"
+        ],
+        "sad_rsa::RsaPrivateKey::from_p_q": [
+          "<0.10.4"
+        ],
+        "sad_rsa::RsaPrivateKey::from_primes": [
+          "<0.10.4"
+        ],
+        "sad_rsa::RsaPrivateKey::validate": [
+          "<0.10.4"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.4"
+      ],
+      "unaffected": []
+    }
+  }
+]

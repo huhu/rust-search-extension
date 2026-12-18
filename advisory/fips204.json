@@ -1,0 +1,40 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0682",
+      "package": "fips204",
+      "title": "Possible 32-bit overflow in ML-DSA verification; no triggering input known",
+      "description": "Before 0.5.1, unreduced values were passed to the inverse NTT, so a 32-bit sum could in\nprinciple overflow when verifying an attacker-chosen public key and signature, or when calling\n`get_public_key` on an attacker-chosen private key. No triggering input is known.\n\nIf one exists, the call panics when built with overflow checks, and otherwise may return a\nresult that differs from FIPS 204. It is not known to help forge a signature under an honest key.\n\nFixed in 0.5.1, where the inverse NTT reduces its inputs.",
+      "date": "2026-12-13",
+      "aliases": [
+        "GHSA-qm6h-6xvj-x26r"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service",
+        "crypto-failure"
+      ],
+      "keywords": [
+        "ml-dsa",
+        "integer-overflow",
+        "signature-verification"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/integritychain/fips204/commit/b8fe6709a2ddd0e45890a3990c066c73d03cbe68",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.5.1"
+      ],
+      "unaffected": []
+    }
+  }
+]

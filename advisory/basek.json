@@ -1,0 +1,31 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0679",
+      "package": "basek",
+      "title": "`basek` was removed from crates.io for malicious code",
+      "description": "`basek` attempted to install a keylogger on Windows machines.\n\nThe malicious crate had 1 version published on 2026-11-18, approximately 6\nhours before removal, and had no evidence of actual usage. This crate had no\ndependencies on crates.io. (Fortunately, it was also buggy.)\n\nThis malware was found by the Rust Foundation's [crate scanning project][rf].\n\n[rf]: https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/",
+      "date": "2026-11-18",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "malicious"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": true
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

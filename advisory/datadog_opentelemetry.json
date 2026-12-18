@@ -1,0 +1,45 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0660",
+      "package": "datadog-opentelemetry",
+      "title": "datadog-opentelemetry: unbounded W3C tracestate parsing allows remote denial of service",
+      "description": "`datadog-opentelemetry` implements W3C Trace Context propagation. When it\nextracts an incoming `tracestate` header, it parses the Datadog vendor entry\n(`dd=...`) by splitting it on semicolons into `key:value` pairs and inserting\neach pair into a hash map. No limit is placed on the size of the `dd=` member\nor on the number of pairs.\n\nA remote, unauthenticated attacker can therefore send a `tracestate` header\nwith an arbitrarily large Datadog entry and force unbounded CPU and memory\nconsumption per request. W3C trace context extraction is enabled by default in\naffected tracers, so any internet-facing service instrumented with the crate\nis exposed to denial of service.\n\nVersions `>= 0.1.0, < 0.3.3` are affected. Version `0.3.3` caps the parsed\nDatadog tracestate entry and fixes the issue. Upstream maintainers published\nthis as `CVE-2026-54788` on 2026-08-28.",
+      "date": "2026-08-28",
+      "aliases": [
+        "CVE-2026-54788"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "tracestate",
+        "w3c",
+        "trace-context",
+        "unbounded-allocation",
+        "dos"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/DataDog/dd-trace-rs/commit/77c5d185c71d0ea8103da0e6cf4cd50677ffacd2"
+      ],
+      "source": null,
+      "url": "https://github.com/DataDog/dd-trace-rs/security/advisories/GHSA-gpwf-4h98-v82q",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.3.3"
+      ],
+      "unaffected": [
+        "<0.1.0"
+      ]
+    }
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0674",
+      "package": "uu_split",
+      "title": "`split` can truncate a file swapped in after its input/output check",
+      "description": "`split` checked by path that an output file is not the input file, and then\nopened the output with truncation. A local attacker who controls a path\ncomponent can swap the target between the check and the open, so `split`\ntruncates and writes a different file than the one it validated, including the\ninput file or any other file the process can write.\n\nThe flaw was fixed in commit\n[`58040fe`](https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81),\nwhich opens the output first and compares the opened file against the input\nbefore truncating. The fix was released in 0.10.0.",
+      "date": "2026-08-07",
+      "aliases": [
+        "CVE-2026-35374",
+        "GHSA-fjjq-8hw5-cf9f"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "toctou",
+        "race-condition",
+        "symlink",
+        "truncation"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:H/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/uutils/coreutils/security/advisories/GHSA-fjjq-8hw5-cf9f",
+        "https://github.com/uutils/coreutils/commit/58040feb5c66fce588a7ffac299b3a23bd55cd81"
+      ],
+      "source": null,
+      "url": "https://github.com/uutils/coreutils/pull/12565",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.10.0"
+      ],
+      "unaffected": []
+    }
+  }
+]
