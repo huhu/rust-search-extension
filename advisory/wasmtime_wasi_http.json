@@ -177,6 +177,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jxcf-8qw5-5c33\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-19",
       "aliases": [
+        "CVE-2026-121440",
         "GHSA-jxcf-8qw5-5c33"
       ],
       "related": [],
@@ -211,6 +212,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-9prg-84vf-g5fc\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-19",
       "aliases": [
+        "CVE-2026-121439",
         "GHSA-9prg-84vf-g5fc"
       ],
       "related": [],
@@ -245,6 +247,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-r8xh-cgf7-392j\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-19",
       "aliases": [
+        "CVE-2026-121441",
         "GHSA-r8xh-cgf7-392j"
       ],
       "related": [],
@@ -278,6 +281,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w36r-2hch-9xp9\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119131",
         "GHSA-w36r-2hch-9xp9"
       ],
       "related": [],
@@ -312,6 +316,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5qpp-g3j2-8frx\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119130",
         "GHSA-5qpp-g3j2-8frx"
       ],
       "related": [],

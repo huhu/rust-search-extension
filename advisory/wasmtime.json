@@ -213,6 +213,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wpp4-fx5c-2pjv\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
+        "CVE-2026-147386",
         "GHSA-wpp4-fx5c-2pjv"
       ],
       "related": [],
@@ -247,6 +248,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
+        "CVE-2026-147383",
         "GHSA-grwg-pjfq-cww7"
       ],
       "related": [],
@@ -1144,6 +1146,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-vcg5-q8m5-8379\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119136",
         "GHSA-vcg5-q8m5-8379"
       ],
       "related": [],
@@ -1178,6 +1181,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3r89-v5mq-j5xf\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119142",
         "GHSA-3r89-v5mq-j5xf"
       ],
       "related": [],
@@ -1212,6 +1216,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5hhx-4wrr-3j9g\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119140",
         "GHSA-5hhx-4wrr-3j9g"
       ],
       "related": [],
@@ -1246,6 +1251,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hmwq-g22x-qjw5\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119138",
         "GHSA-hmwq-g22x-qjw5"
       ],
       "related": [],
@@ -1280,6 +1286,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-54p9-vhhq-8f7q\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119132",
         "GHSA-54p9-vhhq-8f7q"
       ],
       "related": [],
@@ -1313,6 +1320,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-q554-3cjc-rx7p\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119134",
         "GHSA-q554-3cjc-rx7p"
       ],
       "related": [],
@@ -1346,6 +1354,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wjc8-633q-pwxr\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119137",
         "GHSA-wjc8-633q-pwxr"
       ],
       "related": [],
@@ -1380,6 +1389,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-93g3-36p8-x2gc\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119143",
         "GHSA-93g3-36p8-x2gc"
       ],
       "related": [],
@@ -1414,6 +1424,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-63h4-6cx9-pjfj\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119135",
         "GHSA-63h4-6cx9-pjfj"
       ],
       "related": [],
@@ -1448,6 +1459,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-7v24-42x9-pxf7\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119141",
         "GHSA-7v24-42x9-pxf7"
       ],
       "related": [],
@@ -1482,6 +1494,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-p79w-pv2r-29qp\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119133",
         "GHSA-p79w-pv2r-29qp"
       ],
       "related": [],
@@ -1516,6 +1529,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m6w2-jwq2-cv2c\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-119139",
         "GHSA-m6w2-jwq2-cv2c"
       ],
       "related": [],

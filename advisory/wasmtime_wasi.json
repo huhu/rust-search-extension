@@ -82,6 +82,7 @@
       "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m9f7-9w4p-gv38\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-14",
       "aliases": [
+        "CVE-2026-118688",
         "GHSA-m9f7-9w4p-gv38"
       ],
       "related": [],
