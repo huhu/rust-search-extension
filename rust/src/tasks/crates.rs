@@ -1,12 +1,13 @@
 use std::cmp::Reverse;
 use std::collections::hash_map::Entry;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::fs;
 use std::path::Path;
 
 use argh::FromArgs;
-use db_dump::crates::CrateId;
 use rayon::prelude::*;
+
+use crate::crates_dump::{self, VersionRow};
 
 use semver::Version;
 use serde::Deserialize;
@@ -120,49 +121,46 @@ fn generate_javascript_crates_index(crates: &[Crate], minifier: &Minifier) -> St
 impl Task for CratesTask {
     fn execute(&self) -> crate::Result<()> {
         let mut crates: Vec<Crate> = Vec::new();
-        let mut crate_downloads = Vec::new();
-        let mut latest_versions = HashMap::new();
+        let mut latest_versions: HashMap<u32, VersionRow> = HashMap::new();
 
-        db_dump::Loader::new()
-            .crate_downloads(|row| {
-                crate_downloads.push(row);
-            })
-            .versions(|row| match latest_versions.entry(row.crate_id) {
+        let mut crate_downloads = crates_dump::load_crate_downloads(&self.db_dump_path)?;
+        crates_dump::for_each_version(&self.db_dump_path, |row| {
+            match latest_versions.entry(row.crate_id) {
                 Entry::Vacant(entry) => {
                     entry.insert(row);
                 }
                 Entry::Occupied(mut entry) => {
-                    if row.created_at > entry.get().created_at {
+                    if crates_dump::created_at_is_newer(&row.created_at, &entry.get().created_at) {
                         entry.insert(row);
                     }
                 }
-            })
-            .load(&self.db_dump_path)?;
+            }
+            Ok(())
+        })?;
 
         // get top 20K of top downloaded crates
         crate_downloads.sort_by(|a, b| b.downloads.cmp(&a.downloads));
-        let top_crates_id: Vec<CrateId> = crate_downloads
+        let top_crates_id: HashSet<u32> = crate_downloads
             .iter()
             .map(|row| row.crate_id)
             .take(MAX_CRATE_SIZE + 1000)
             .collect();
 
-        db_dump::Loader::new()
-            .crates(|row| {
-                if !top_crates_id.contains(&row.id) {
-                    return;
-                }
-                // Filter out auto-generated google api crates.
-                if row.description.starts_with(GOOGLE_API_CRATES_FILTER_PREFIX) {
-                    return;
-                }
-                crates.push(Crate {
-                    name: row.name,
-                    description: row.description,
-                    version: latest_versions.get(&row.id).unwrap().num.clone(),
-                });
-            })
-            .load(&self.db_dump_path)?;
+        crates_dump::for_each_crate(&self.db_dump_path, |row| {
+            if !top_crates_id.contains(&row.id) {
+                return Ok(());
+            }
+            // Filter out auto-generated google api crates.
+            if row.description.starts_with(GOOGLE_API_CRATES_FILTER_PREFIX) {
+                return Ok(());
+            }
+            crates.push(Crate {
+                name: row.name,
+                description: row.description,
+                version: latest_versions.get(&row.id).unwrap().num.clone(),
+            });
+            Ok(())
+        })?;
 
         let mut collector = WordCollector::new();
         crates.iter().for_each(|item: &Crate| {
@@ -184,5 +182,60 @@ impl Task for CratesTask {
         fs::write(path, &contents)?;
         println!("\nGenerate javascript crates index successful!");
         Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::crates_dump::write_test_dump;
+
+    #[test]
+    fn builds_index_from_dump_with_extra_versions_columns() {
+        let dir = std::env::temp_dir().join("rse-crates-task-linecounts");
+        let _ = std::fs::create_dir_all(&dir);
+        let dump = dir.join("db-dump.tar.gz");
+        let dest = dir.join("crates.js");
+        write_test_dump(
+            &dump,
+            &[
+                (
+                    "crate_downloads.csv",
+                    "crate_id,downloads,extra\n1,100,x\n2,90,x\n",
+                ),
+                (
+                    "versions.csv",
+                    "crate_id,created_at,num,linecounts,trustpub_data\n\
+                     1,2024-01-01 00:00:00+00,1.0.0,\"{\"\"total_code_lines\"\": 3}\",\n\
+                     1,2024-02-01 00:00:00+00,1.1.0,,\n\
+                     2,2024-01-15 00:00:00+00,0.2.0,,\n",
+                ),
+                (
+                    "crates.csv",
+                    "id,name,description,trustpub_only,extra\n\
+                     1,serde,\"A serialization framework\",f,x\n\
+                     2,google-api,\"A complete library to interact with Google APIs\",f,x\n",
+                ),
+            ],
+        );
+
+        CratesTask {
+            dest_path: dest.to_string_lossy().into_owned(),
+            db_dump_path: dump.to_string_lossy().into_owned(),
+        }
+        .execute()
+        .unwrap();
+
+        let output = std::fs::read_to_string(&dest).unwrap();
+        assert!(output.starts_with("let mapping=JSON.parse("), "{output}");
+        assert!(
+            output.contains("const crateIndex=") || output.contains("crateIndex="),
+            "{output}"
+        );
+        assert!(output.contains("export {mapping,crateIndex};"), "{output}");
+        assert!(output.contains("serde"), "{output}");
+        assert!(output.contains("1.1.0"), "{output}");
+        assert!(!output.contains("google-api"), "{output}");
+        assert!(!output.contains("1.0.0"), "{output}");
     }
 }
