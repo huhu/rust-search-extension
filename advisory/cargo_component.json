@@ -1,0 +1,32 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2025-0174",
+      "package": "cargo-component",
+      "title": "cargo-component is unmaintained",
+      "description": "The maintainers of `cargo-component` no longer have the resources to support the project.\nIn the August 26, 2025 discussion about archiving it, Calvin Prewitt confirmed the lack of resources,\nand multiple maintainers supported archiving the repository.\nPat Hickey reaffirmed the plan to follow through on archiving on November 17, 2026.\n\nFor Rust components targeting WASI, use `cargo build --target wasm32-wasip2`,\nwith the `wasi` crate for WASI interfaces or `wit-bindgen` for custom WIT interfaces.\nFor other targets, use `wit-bindgen` to generate bindings and `wasm-tools component new`\nto convert the resulting core WebAssembly module into a component.\nSee the linked maintainer discussion for migration details and differences from `cargo-component`.",
+      "date": "2025-08-26",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unmaintained",
+      "references": [
+        "https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#536298124",
+        "https://bytecodealliance.github.io/zulip-archive/stream/407292-cargo-component/topic/On.20archiving.20cargo-component.html#641391584"
+      ],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/cargo-component/issues/410",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

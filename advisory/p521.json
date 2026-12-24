@@ -1,0 +1,43 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0662",
+      "package": "p521",
+      "title": "`p521` can potentially leak private keys used with digest/prehash signing APIs",
+      "description": "**Rotate a P-521 ECDSA key before signing again if any signer used it with\n`ecdsa` 0.17.0-rc.23 or 0.17.0 to deterministically sign a prehash of 66 bytes\nor more, or if you cannot rule out that use.** Stop all signers sharing the key,\nincluding older replicas. Upgrade to `p521` 0.14.1 or later, generate a fresh\nkey, and replace or revoke the old signing credential wherever it is trusted.\nResume signing with the new key only on updated instances.\n\n**Keys used exclusively for ordinary P-521/SHA-512 signing can stay in use.**\n`Signer::sign` hashes messages of any length to 64 bytes. The same guidance\napplies if every prehash signed deterministically with the key was at most\n65 bytes. Pass the original 64-byte SHA-512 digest to `sign_prehash`.\nLeft-padding it to 66 bytes takes the affected path.\n\n`p521` 0.14.0-rc.15 and 0.14.0 are affected when their ECDSA signer uses one\nof the two vulnerable `ecdsa` versions. Check the resolved `ecdsa` version in\ncurrent and historical `Cargo.lock` files for every signer that shared the key.\n`p521` 0.14.1 requires `ecdsa` 0.17.1 or later. On `p521` 0.14.0,\n`cargo update -p ecdsa --precise 0.17.1` also selects the fix. Earlier signing\nhistory still determines whether the key needs rotation.\n\n## How the key can be recovered\n\nOn an affected release, an attacker who obtains signatures on two specially\nchosen long prehashes can force the same RFC 6979 nonce to be used with two\ndifferent ECDSA message scalars. The signatures and known prehashes reveal the\nprivate key, allowing the attacker to forge signatures. `PrehashSigner::sign_prehash`\nand `SigningKey::sign_prehash_recoverable` both take this path. For `DigestSigner`\nwith a fixed cryptographic hash, constructing such a pair by choosing messages\nwould require two distinct digest outputs that map to the same nonce input.\n\nAcross the upgrade, signing the same long prehash with the same key can\nproduce the same nonce and different message scalars. Anyone who knows the\nprehash and has both signatures can recover the key. This was reproduced using\nonly `DigestSigner` by signing the same message on both versions with SHAKE256\nconfigured for 66 bytes of output. An old signature on a specially chosen long\nprehash can also share a nonce with an ordinary SHA-512 signature under the\nsame key.\n\nFresh per-signature randomness avoids this deterministic nonce reuse. ECDH-only\nkeys and verification-only deployments do not require key rotation for this issue.\nExisting signatures over long prehashes, including randomized signatures, can\nfail verification after the upgrade. If a key needs rotation, use its replacement\nto re-sign any records.",
+      "date": "2026-12-09",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "ecdsa",
+        "nonce-reuse",
+        "key-recovery"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [
+        "https://github.com/RustCrypto/signatures/issues/1450",
+        "https://github.com/RustCrypto/signatures/pull/1451",
+        "https://github.com/RustCrypto/signatures/pull/1532"
+      ],
+      "source": null,
+      "url": "https://github.com/RustCrypto/elliptic-curves/pull/2010",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.14.1"
+      ],
+      "unaffected": [
+        "<0.14.0-rc.15"
+      ]
+    }
+  }
+]

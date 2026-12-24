@@ -1,0 +1,52 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0670",
+      "package": "ordered_hash_map",
+      "title": "`OrderedHashMap::into_iter` moves the map after dropping its inner `HashMap` in place",
+      "description": "In affected versions, `IntoIterator for OrderedHashMap<K, V, S>` (also used by `into_keys`,\n`into_values` and `IntoIterator for OrderedHashSet<T, S>`) called `ptr::drop_in_place(&mut self.base)` and then passed `self` by\nvalue to `mem::forget`. That is a typed move of the whole map, including the already\ndropped `base` field.\n\nIf the hasher builder `S` owns a `Box`, the box has been freed at that point, and moving a\ndangling `Box` produces an invalid value, which is undefined behaviour even though nothing\nreads through it. Safe code can trigger this with `OrderedHashMap::with_hasher` (or\n`OrderedHashSet::with_hasher`) and a `BuildHasher` that contains a `Box`. With the default `RandomState`, or any hasher builder\nthat owns no `Box`, no invalid value is produced.\n\nMiri reports \"constructing invalid value ... encountered a dangling box (use-after-free)\" at\nthe `mem::forget(self)` call, under both Stacked Borrows and Tree Borrows. No misbehaviour of\ncompiled code has been observed.\n\nThe flaw was corrected in version 0.6.2 by wrapping `self` in `ManuallyDrop` instead of\ncalling `mem::forget`.",
+      "date": "2026-11-21",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "invalid-value",
+        "dangling-box",
+        "into_iter"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://codeberg.org/Kelderon/rs-collections/issues/10",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "ordered_hash_map::OrderedHashMap::into_iter": [
+          "<0.6.2"
+        ],
+        "ordered_hash_map::OrderedHashMap::into_keys": [
+          "<0.6.2"
+        ],
+        "ordered_hash_map::OrderedHashMap::into_values": [
+          "<0.6.2"
+        ],
+        "ordered_hash_map::OrderedHashSet::into_iter": [
+          "<0.6.2"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.6.2"
+      ],
+      "unaffected": []
+    }
+  }
+]

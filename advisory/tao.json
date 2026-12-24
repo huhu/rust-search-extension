@@ -1,0 +1,46 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0717",
+      "package": "tao",
+      "title": "Null pointer dereference if no X11 display can be opened",
+      "description": "On Linux and the BSDs, the functions that return the raw display handle of an event loop or window call `XOpenDisplay` if the backend is not Wayland. `XOpenDisplay` returns null when no display can be opened, for example when the X server is not reachable or has too many connections.\n\nThe result was not checked. It was passed to `XDefaultScreen`, which dereferences it, and to `NonNull::new_unchecked` in the implementation for `raw-window-handle` 0.6. Both are undefined behavior and can be reached from safe code. In practice the process crashes.\n\nIn 0.37.2 the functions check the pointer. The implementation for `raw-window-handle` 0.6 returns `HandleError::Unavailable` in this case.",
+      "date": "2026-09-22",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "null-pointer",
+        "x11"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/tauri-apps/tao/issues/1347",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [
+        "linux",
+        "freebsd",
+        "dragonfly",
+        "netbsd",
+        "openbsd"
+      ],
+      "functions": {}
+    },
+    "versions": {
+      "patched": [
+        ">=0.37.2"
+      ],
+      "unaffected": [
+        "<0.13.0"
+      ]
+    }
+  }
+]

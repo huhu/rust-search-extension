@@ -1,0 +1,48 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0711",
+      "package": "cdshealpix",
+      "title": "`MomSliceImpl::get_copy_of_overlapped_cells` reads out of bounds for a query at or before the first entry",
+      "description": "In affected versions, `MomSliceImpl`, the MOM implementation that reads `(zuniq, value)` entries\ndirectly from a byte slice, implemented `Mom::get_copy_of_overlapped_cells` by extending the\nposition found by a binary search to the left while `range.start - 1 > 0`.\n\nWhen the binary search returned position 0, because the queried cell was the first entry or\nsorted before it, or because the MOM was empty, `range.start - 1` wrapped around in builds\nwithout overflow checks, such as the default release profile. The method then read the hash at\nindex `usize::MAX` with a helper that built a slice with `slice::from_raw_parts` without checking\nthe index, so it read the bytes of a nonexistent entry located just before the start of the byte\nslice. In builds with overflow checks the subtraction panicked instead.\n\nWithin cdshealpix, `get_copy_of_overlapped_cells` was not called, so only code calling it on a\n`MomSliceImpl` was affected. This includes MOMs read from FITS files, since\n`FitsMMappedCIndex::get_mom` returns a `MomSliceImpl`.\n\nThe flaw was corrected by checking `range.start > 0` before subtracting.",
+      "date": "2026-11-23",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-exposure"
+      ],
+      "keywords": [
+        "out-of-bounds",
+        "integer-overflow"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [
+        "https://github.com/cds-astro/cds-healpix-rust/commit/1c4e1c7613ba1bfa50c69d0bc5d2dd58b045897e"
+      ],
+      "source": null,
+      "url": "https://github.com/cds-astro/cds-healpix-rust/issues/37",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "cdshealpix::nested::map::mom::impls::bslice::MomSliceImpl::get_copy_of_overlapped_cells": [
+          ">=0.9.0, <0.10.3"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.3"
+      ],
+      "unaffected": [
+        "<0.9.0"
+      ]
+    }
+  }
+]

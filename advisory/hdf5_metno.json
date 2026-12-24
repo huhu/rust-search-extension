@@ -1,0 +1,47 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0719",
+      "package": "hdf5-metno",
+      "title": "Stack buffer overflow in `Datatype::to_descriptor` when reading an enum datatype from a file",
+      "description": "`Datatype::to_descriptor` reads the value of each member of an HDF5 enum\ndatatype by passing the address of a local `u64` to `H5Tget_member_value`.\nlibhdf5 copies as many bytes as the enum's integer base type is wide. That\nwidth is stored in the file and can be any number of bytes, and it was only\nchecked against the supported sizes (1, 2, 4 and 8 bytes) after all members\nhad been read.\n\nOpening a file that contains an enum datatype over an integer wider than\n8 bytes therefore overwrites the stack with bytes taken from the member\nvalues in the file, once per enum member. Both the length and the contents\nof the overwrite are controlled by the file. With a base type of 256 bytes\nor more the saved return address of `to_descriptor` is overwritten, which\ngives the author of the file control of the program counter. This is memory\ncorruption from safe code and can lead to arbitrary code execution.\n\n`to_descriptor` is a safe public function, and it is also called implicitly\non a datatype taken from the file by:\n\n- typed reads of a dataset or attribute (`read`, `read_raw`, `read_scalar`,\n  `read_slice`, ...) when the datatype in the file or the requested Rust\n  type contains an enum,\n- `Dataset::fill_value`,\n- formatting a `Datatype` with `Debug`.",
+      "date": "2026-12-21",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption",
+        "code-execution"
+      ],
+      "keywords": [
+        "stack-overflow",
+        "buffer-overflow",
+        "hdf5",
+        "untrusted-file"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/metno/hdf5-rust/pull/307",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "hdf5_metno::Datatype::to_descriptor": [
+          "*"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.15.5"
+      ],
+      "unaffected": []
+    }
+  }
+]

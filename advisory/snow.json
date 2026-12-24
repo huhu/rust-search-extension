@@ -1,0 +1,80 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0626",
+      "package": "snow",
+      "title": "`HandshakeState` error rollback does not restore the `CipherState`, leading to unauthenticated DoS and potential encrypted public key leak",
+      "description": "In `snow` there is a rollback mechanism during the handshake phase to handle\nrecovery from bad inputs, but it didn't cover the cipher key state, leading\nto a Denial of Service attack with tampered (but unauthenticated) input.\n\nIf the protocol had logic to re-attempt the encryption phase with known or\nchosen inputs, a limited disclosure of a sealed public key (in the `XX`\npattern, for example) was possible.",
+      "date": "2026-11-30",
+      "aliases": [
+        "GHSA-hxgq-9wwm-g797"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service",
+        "crypto-failure"
+      ],
+      "keywords": [
+        "noise",
+        "protocol",
+        "cryptography"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:L/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/mcginty/snow/commit/1727bba89f9b576d17db102811ad50da51ef6af2",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.10.2",
+        "^0.9.7"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2024-0011",
+      "package": "snow",
+      "title": "Unauthenticated Nonce Increment in snow",
+      "description": "There was a logic bug where unauthenticated payloads could still cause a nonce\nincrement in snow's internal state. For an attacker with privileges to inject\npackets into the channel over which the Noise session operates, this could\nallow a denial-of-service attack which could prevent message delivery by\nsending garbage data.\n\nNote that this only affects those who are using the stateful TransportState,\nnot those using StatelessTransportState.\n\nThis has been patched in version 0.9.5, and all users are recommended to\nupdate.",
+      "date": "2024-01-23",
+      "aliases": [
+        "CVE-2024-58265",
+        "GHSA-7g9j-g5jg-3vv3"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure",
+        "denial-of-service"
+      ],
+      "keywords": [
+        "noise",
+        "nonce",
+        "state"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/mcginty/snow/commit/12e8ae55547ae297d5f70599e5c884ea891303eb",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.9.5"
+      ],
+      "unaffected": []
+    }
+  }
+]

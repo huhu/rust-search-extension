@@ -1,0 +1,31 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0698",
+      "package": "tessera-tool",
+      "title": "`tessera-tool` was removed from crates.io for malicious code",
+      "description": "This malware attempted cross platform code execution and C2 activities.\n\nThe malicious crate had 1 version published on 2026-12-19, approximately 10\nhours before removal, and had no evidence of actual usage. This crate had no\ndependencies on crates.io.\n\nThis malware was found by the Rust Foundation's [crate scanning project][rf].\n\n[rf]: https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/",
+      "date": "2026-12-19",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "malicious"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": true
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

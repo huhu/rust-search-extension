@@ -1,0 +1,386 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0699",
+      "package": "matrix-sdk-crypto",
+      "title": "Additional unverified keys are allowed in a user identity to act as a master-signing key",
+      "description": "matrix-sdk-crypto before 0.20.1 insufficiently validated cross-signing keys\nduring emoji verification, allowing a malicious homeserver to inject an\nadditional master signing key (MSK) into the user's identity, confusing the\ncrate into trusting the injected MSK. This can be exploited by the homeserver\nto steal E2EE secrets and access message history in encrypted rooms.",
+      "date": "2026-12-17",
+      "aliases": [
+        "GHSA-88h7-52fr-r3r8"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "matrix",
+        "e2ee",
+        "verification"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.20.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0700",
+      "package": "matrix-sdk-crypto",
+      "title": "An in-progress emoji (SAS) verification can be replaced with a different one",
+      "description": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver can send crafted\nmessages to confuse the crate into replacing an already started emoji (SAS)\nverification with a different one. This can in certain circumstances be\nexploited by the homeserver to steal E2EE secrets and access message history\nin encrypted rooms.",
+      "date": "2026-12-17",
+      "aliases": [
+        "GHSA-45gv-27rj-p9hg"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "matrix",
+        "e2ee",
+        "verification"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.20.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0702",
+      "package": "matrix-sdk-crypto",
+      "title": "Entering the recovery key may mark a homeserver-supplied cross-signing identity as verified",
+      "description": "In matrix-sdk-crypto before 0.20.1, when a user enters their recovery key, the\nserver-supplied cryptographic user identity for that user is marked as\nverified, even if no private cross-signing keys were successfully imported from\nsecret storage.\n\nA malicious homeserver can convince the crate to import a server-controlled\ncryptographic user identity as its own when recovering using a recovery key.",
+      "date": "2026-12-17",
+      "aliases": [
+        "GHSA-f7mj-mq4w-h54w"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "matrix",
+        "e2ee",
+        "cross-signing"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/812abd9d4d23f953fe92bd6a148299980e50a8c9",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "matrix_sdk_crypto::OlmMachine::import_cross_signing_keys": [
+          "<0.20.1"
+        ],
+        "matrix_sdk_crypto::store::Store::import_cross_signing_keys": [
+          "<0.20.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.20.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0701",
+      "package": "matrix-sdk-crypto",
+      "title": "A malicious homeserver can inject its own master signing key during QR verification of own devices",
+      "description": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver is able to inject\nits own master signing key (MSK) during QR verification of own devices and\nconvince the crate to trust it as if it was supplied by the user's existing\ntrusted device. This can be exploited by the homeserver to steal E2EE secrets\nand access message history in encrypted rooms.",
+      "date": "2026-12-17",
+      "aliases": [
+        "GHSA-847h-2gmw-xp5h"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "matrix",
+        "e2ee",
+        "verification"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [
+        "https://github.com/matrix-org/matrix-rust-sdk/commit/7ef5dfcd4c85753d8d0805af0114ef819525ffce",
+        "https://github.com/matrix-org/matrix-rust-sdk/commit/922e9ea6dc03ebcdbf00c857f616f0ea0a621740"
+      ],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/1927ee1acfa746c3e82422c92d3f2d65e34c00ec",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.20.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0318",
+      "package": "matrix-sdk-crypto",
+      "title": "Sending custom to-device messages may panics",
+      "description": "Using the `IdentityBasedStrategy` setting when calling\n`Device::encrypt_event_raw` or `OlmMachine::encrypt_content_for_devices` may\ncause a panic if the recipient does not have cross-signing keys.",
+      "date": "2026-09-29",
+      "aliases": [
+        "GHSA-45pr-7vv7-f64m"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [
+        "https://github.com/matrix-org/matrix-rust-sdk/commit/01b45b51299821ab03fecf46741392780f118d49"
+      ],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/pull/6670",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "matrix_sdk_crypto::Device::encrypt_event_raw": [
+          "<0.19.0"
+        ],
+        "matrix_sdk_crypto::OlmMachine::encrypt_content_for_devices": [
+          "<0.19.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.19.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0159",
+      "package": "matrix-sdk-crypto",
+      "title": "Sender-binding gaps in to-device messages",
+      "description": "The matrix-sdk-crypto crate before 0.16.1 is missing a check for the sender's\nuser ID when decrypting an Olm-encrypted to-device message containing the\nsender_device_keys property.\n\nThis could be exploited to spoof the sender of an encrypted to-device message,\nbut only if the attacker colludes with (or is) the homeserver operator.",
+      "date": "2026-06-03",
+      "aliases": [
+        "CVE-2026-45056",
+        "GHSA-wfq4-36m3-9g42"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/pull/6553",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.16.1"
+      ],
+      "unaffected": [
+        "<0.12.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2025-0041",
+      "package": "matrix-sdk-crypto",
+      "title": "matrix-sdk-crypto vulnerable to encrypted event sender spoofing by homeserver administrator",
+      "description": "matrix-sdk-crypto versions 0.8.0 up to and including 0.11.0 does not correctly validate\nthe sender of an encrypted event. Accordingly, a malicious homeserver operator\ncan modify events served to clients, making those events appear to the recipient\nas if they were sent by another user.\n\nAlthough the CVSS score is 4.9 (AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N), we\nconsider this a High severity security issue.",
+      "date": "2025-06-11",
+      "aliases": [
+        "CVE-2025-48937",
+        "GHSA-x958-rvg6-956w"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/13c1d2048286bbabf5e7bc6b015aafee98f04d55",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.1"
+      ],
+      "unaffected": [
+        "<0.8.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2024-0356",
+      "package": "matrix-sdk-crypto",
+      "title": "`UserIdentity::is_verified` not checking verification status of own user identity while performing the check",
+      "description": "The `UserIdentity::is_verified()` method in the matrix-sdk-crypto crate before\nversion 0.7.2 doesn't take into account the verification status of the user's\nown identity while performing the check and may as a result return a value\ncontrary to what is implied by its name and documentation.\n\n## Impact\n\nIf the method is used to decide whether to perform sensitive operations towards\na user identity, a malicious homeserver could manipulate the outcome in order to\nmake the identity appear trusted. This is not a typical usage of the method,\nwhich lowers the impact. The method itself is not used inside the\nmatrix-sdk-crypto crate.",
+      "date": "2024-07-18",
+      "aliases": [
+        "CVE-2024-40648",
+        "GHSA-4qg4-cvh2-crgg"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/76a7052149bb8f722df12da915b3a06d19a6695a",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "matrix_sdk_crypto::UserIdentity::is_verified": [
+          "<0.7.2"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.7.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2024-0434",
+      "package": "matrix-sdk-crypto",
+      "title": " Missing facility to signal rotation of a verified cryptographic identity",
+      "description": "Versions of the matrix-sdk-crypto Rust crate before 0.8.0 lack a dedicated\nmechanism to notify that a user's cryptographic identity has changed from a\nverified to an unverified one, which could cause client applications relying on\nthe SDK to overlook such changes.\n\nmatrix-sdk-crypto 0.8.0 adds a new `VerificationLevel::VerificationViolation`\nenum variant which indicates that a previously verified identity has been\nchanged.",
+      "date": "2024-01-07",
+      "aliases": [
+        "CVE-2024-52813",
+        "GHSA-r5vf-wf4h-82gg"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": "notice",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/pull/3795",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.8.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2022-0085",
+      "package": "matrix-sdk-crypto",
+      "title": "matrix-sdk Impersonation of room keys",
+      "description": "When the user receives a forwarded room key, the software accepts it without\nchecking who the room key came from. This allows homeservers to try to insert\nroom keys of questionable validity, potentially mounting an impersonation attack.",
+      "date": "2022-09-29",
+      "aliases": [
+        "CVE-2022-39252",
+        "GHSA-vp68-2wrm-69qm"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [
+        "https://github.com/matrix-org/matrix-rust-sdk/commit/41449d2cc360e347f5d4e1c154ec1e3185f11acd"
+      ],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/093fb5d0aa21c0b5eaea6ec96b477f1075271cbb",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.6.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

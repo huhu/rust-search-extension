@@ -1,0 +1,43 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0661",
+      "package": "aws-smithy-json",
+      "title": "aws-smithy-json: uncontrolled recursion in unknown-key skip path allows remote denial of service",
+      "description": "`aws-smithy-json` is the JSON runtime crate for smithy-rs, the code generator\nbehind the AWS SDK for Rust and other generated clients and servers. The\nsmithy-rs generator calls into its unknown-key skip path from every generated\nstruct deserializer.\n\nIn affected versions, that skip path recurses without a depth limit. A\nremote, unauthenticated attacker can send a single small HTTP request with\ndeeply nested JSON to a smithy-rs generated server and exhaust the stack,\naborting the process. No authentication and no large payload are required.\n\nThe recursion is unbounded, so a small payload is enough. Upgrading to the\npatched release is the only remedy; there is no configuration workaround.",
+      "date": "2026-10-02",
+      "aliases": [
+        "CVE-2026-18140"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "recursion",
+        "json",
+        "smithy",
+        "stack-exhaustion",
+        "dos"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/smithy-lang/smithy-rs/commit/8f0882046c467981ba5b4fd91a10befa96bd262f"
+      ],
+      "source": null,
+      "url": "https://github.com/smithy-lang/smithy-rs/security/advisories/GHSA-8ffr-xgwf-xj56",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.62.7"
+      ],
+      "unaffected": []
+    }
+  }
+]

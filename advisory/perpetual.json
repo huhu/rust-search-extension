@@ -1,0 +1,42 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2024-0451",
+      "package": "perpetual",
+      "title": "Missing bounds checks and incorrect `Sync` impl in `perpetual::histogram`",
+      "description": "Safe functions of the public module `perpetual::histogram` could cause undefined behavior:\n\n- `NodeHistogram::from_parent_child` and `NodeHistogram::from_parent_two_children` used the node numbers given by the caller in `get_unchecked`. A number outside of the slice led to an out-of-bounds access. 2.5.0 added the checks for these two functions.\n- `update_histogram` used the row indices and bin values without checking them against the lengths of the other slices, which also led to out-of-bounds accesses.\n- `FeatureHistogram` contained `UnsafeCell`s and implemented `Sync`, while the functions above wrote through a shared reference. Two threads could update the same histogram at the same time, which is a data race.\n\nThis affects code that calls these functions directly. We have not found a way to trigger the problems by training a model through the normal API.\n\nThe problems were fixed in 2.7.1: the public functions check their arguments, the `Sync` impl was removed, and the functions take `&mut` references. The pre-releases 3.0.0-rc.1 and 3.0.0-rc.2 are older than the fix and are affected.",
+      "date": "2024-11-30",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption",
+        "thread-safety"
+      ],
+      "keywords": [
+        "bounds-check",
+        "data-race"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [
+        "https://github.com/deadsoul44/perpetual/issues/99"
+      ],
+      "source": null,
+      "url": "https://github.com/deadsoul44/perpetual/issues/34",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.7.1, <3.0.0-rc.1",
+        ">3.0.0-rc.2"
+      ],
+      "unaffected": [
+        "<0.4.0"
+      ]
+    }
+  }
+]
