@@ -1,0 +1,46 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0709",
+      "package": "rquickjs-sys",
+      "title": "`rquickjs-sys` before 0.15.0 vendors a quickjs-ng snapshot with known use-after-free bugs",
+      "description": "`rquickjs-sys` vendors the quickjs-ng C sources rather than linking a system\nlibrary. Versions before 0.15.0 vendor an untagged upstream snapshot that\npredates a batch of memory-safety fixes landed upstream on 2026-11-15, and are\naffected by all of them.\n\nIn 0.14.0 the vendored tree is upstream commit `3a50dc5` (2026-09-13), which can\nbe confirmed by hashing the vendored source:\n\n```\n$ git -C quickjs-ng hash-object rquickjs-sys-0.14.0/quickjs/quickjs.c\n508a3ca0843169eaea11837bce8046edc50aad1b\n$ git -C quickjs-ng rev-parse 3a50dc5:quickjs.c\n508a3ca0843169eaea11837bce8046edc50aad1b\n```\n\nThe bundled `quickjs.h` in that version reports `QJS_VERSION` 0.16.2, which does\nnot correspond to the vendored tree. Auditing exposure by that reported version\ngives a wrong answer: no published quickjs-ng advisory matches 0.16.2, while the\nvendored snapshot is in fact affected by the issues below.\n\nThe following upstream fixes are absent from the snapshot vendored by 0.14.0.\nEach was verified to reproduce against it, by building the vendored sources with\n`-DQJS_ENABLE_ASAN=ON` and running upstream's own regression tests:\n\n| upstream fix | issue |\n|---|---|\n| `b15a5f1` | use-after-free in `Map.prototype.clear` and `Set.prototype.clear` |\n| `b3f3934` | use-after-free in `FinalizationRegistry.prototype.unregister` |\n| `9520aeb` | use-after-free of a generator captured during its prologue |\n| `691775b` | out-of-bounds `var_refs` read, direct `eval` past 65535 closure variables |\n| `4589fdb` | invalid variable index, direct `eval` in an empty argument scope |\n| `16ae782` | heap buffer overflow, long substring interned as an atom |\n\nThe first two are reachable from under 300 bytes of ordinary JavaScript, with no\n`eval`, no typed arrays and no `SharedArrayBuffer`. Both reach a `list_del()` on\nfreed memory, where the `prev` and `next` operands are read out of the freed\nallocation; if that allocation is reclaimed with attacker-controlled contents,\nthis writes a chosen pointer to a chosen address rather than merely crashing.\n\n## Impact\n\nThis matters most to embedders that evaluate untrusted or model-generated\nJavaScript in-process. `rquickjs` can be configured with no host access at all —\nno `std`, no `os`, no module loader, no host functions, and limits on steps,\nmemory, stack and time — but that configuration is enforced by the engine's own\nmemory safety. A memory-corruption bug in the engine is therefore a full escape\nfor such an embedder, giving native code execution in the host process, not a\ncontained fault.\n\nBugs of this class, in the snapshot vendored by 0.14.0, were exploited in the\nwild against a production service in December 2026, reaching native code\nexecution in the host process. The specific bug used is not known: the payload\nwas not retained.\n\n## Mitigation\n\nUpgrade to `rquickjs-sys` 0.15.0 or later, which vendors a snapshot containing\nall six fixes. Note that the upstream fixes are not present in any tagged\nquickjs-ng release either, including `v0.18.0`, so embedders linking a system\nquickjs-ng built from a release tarball remain affected.\n\nEmbedders that cannot upgrade and that evaluate untrusted JavaScript should run\nthe engine outside the host process, so that corrupting engine memory does not\ncompromise the host.",
+      "date": "2026-12-21",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption",
+        "code-execution"
+      ],
+      "keywords": [
+        "quickjs",
+        "javascript",
+        "use-after-free",
+        "sandbox-escape"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [
+        "https://github.com/quickjs-ng/quickjs/commit/b15a5f1",
+        "https://github.com/quickjs-ng/quickjs/commit/b3f3934",
+        "https://github.com/quickjs-ng/quickjs/commit/9520aeb",
+        "https://github.com/quickjs-ng/quickjs/commit/691775b",
+        "https://github.com/quickjs-ng/quickjs/commit/4589fdb",
+        "https://github.com/quickjs-ng/quickjs/commit/16ae782"
+      ],
+      "source": null,
+      "url": "https://github.com/quickjs-ng/quickjs/issues/2051",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.15.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

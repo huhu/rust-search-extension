@@ -1,0 +1,164 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0722",
+      "package": "iceoryx2-bb-container",
+      "title": "Integer overflow allows an out-of-bounds copy in `String::remove_range`",
+      "description": "The safe public method String::remove_range performs an addition of the start index and removal length to check whether a range fits within the string. In the Cargo release build, that addition can wrap which could potentially lead to copy operations for invalid memory addresses.\n\nThis is fixed with version 0.11.0 of iceoryx2-bb-container.",
+      "date": "2026-12-23",
+      "aliases": [
+        "GHSA-2jx5-q3mr-6v7p"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "unsound"
+      ],
+      "cvss": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "iceoryx2_bb_container::string::String::remove_range": [
+          "<0.11.0"
+        ],
+        "iceoryx2_bb_container::string::polymorphic_string::PolymorphicString::remove_range": [
+          "<0.11.0"
+        ],
+        "iceoryx2_bb_container::string::relocatable_string::RelocatableString::remove_range": [
+          "<0.11.0"
+        ],
+        "iceoryx2_bb_container::string::static_string::StaticString::remove_range": [
+          "<0.11.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.11.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0723",
+      "package": "iceoryx2-bb-container",
+      "title": "Possible double-free on unwind in `Vector::truncate`",
+      "description": "A soundness bug in Vector trait method of iceoryx2-bb-container (0.10.1 and main HEAD) allow safe Rust callers to trigger double-free on panic unwind.\nAny application or service calling Vector::truncate on element types whose Drop implementation can panic, is affected by undefined behavior.\n\nThis is fixed with version 0.11.0 of iceoryx2-bb-container.",
+      "date": "2026-12-23",
+      "aliases": [
+        "GHSA-cj4j-p2c4-q5vm"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "unsound"
+      ],
+      "cvss": "CVSS:4.0/AV:L/AC:L/AT:N/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:N/SA:N",
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/eclipse-iceoryx/iceoryx2/releases/tag/v0.11.0",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "iceoryx2_bb_container::vector::Vector::truncate": [
+          "<0.11.0"
+        ],
+        "iceoryx2_bb_container::vector::polymorphic_vec::PolymorphicVec::truncate": [
+          "<0.11.0"
+        ],
+        "iceoryx2_bb_container::vector::relocatable_vec::RelocatableVec::truncate": [
+          "<0.11.0"
+        ],
+        "iceoryx2_bb_container::vector::static_vec::StaticVec::truncate": [
+          "<0.11.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.11.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0294",
+      "package": "iceoryx2-bb-container",
+      "title": "Unsoundness in UTF-8 'String' trait",
+      "description": "The String API in iceoryx2-bb-container exposes its contents as mutable bytes through safe APIs, while String::as_str() converts those bytes into a Rust string slice without validating UTF-8. \nAn application can therefore create an invalid &str and trigger undefined behavior using entirely safe Rust.\n\nThe API methods `as_mut_bytes` and `deref_mut` where removed from the String API and their implementations (PolymorphicString, RelocatableString, and StaticString ) without replacement.\nLink to Pull-Request: https://github.com/eclipse-iceoryx/iceoryx2/pull/1956",
+      "date": "2026-09-18",
+      "aliases": [
+        "GHSA-8mq4-3mwq-qvg6"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "unsound"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/eclipse-iceoryx/iceoryx2/pull/1956",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "iceoryx2_bb_container::string::String::as_mut_bytes": [
+          "<0.10.0"
+        ],
+        "iceoryx2_bb_container::string::String::deref_mut": [
+          "<0.10.0"
+        ],
+        "iceoryx2_bb_container::string::polymorphic_string::PolymorphicString::as_mut_bytes": [
+          "<0.10.0"
+        ],
+        "iceoryx2_bb_container::string::polymorphic_string::PolymorphicString::deref_mut": [
+          "<0.10.0"
+        ],
+        "iceoryx2_bb_container::string::relocatable_string::RelocatableString::as_mut_bytes": [
+          "<0.10.0"
+        ],
+        "iceoryx2_bb_container::string::relocatable_string::RelocatableString::deref_mut": [
+          "<0.10.0"
+        ],
+        "iceoryx2_bb_container::string::static_string::StaticString::as_mut_bytes": [
+          "<0.10.0"
+        ],
+        "iceoryx2_bb_container::string::static_string::StaticString::deref_mut": [
+          "<0.10.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

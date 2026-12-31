@@ -1,0 +1,120 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0704",
+      "package": "matrix-sdk",
+      "title": "Messages can be sent unencrypted in a newly created encrypted room",
+      "description": "When creating a room using `Client::create_room()` with the `m.room.encryption`\nevent in the room's initial state, matrix-sdk before 0.20.1 did not record the\nfact that the room is encrypted locally and instead relied on the homeserver's\nreport of the room's state. If the server then withheld the\n`m.room.encryption` event, the SDK would consider the room to be unencrypted.",
+      "date": "2026-12-17",
+      "aliases": [
+        "GHSA-pmx6-3xfv-mh87"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "matrix",
+        "e2ee"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/fe35ad5c8d4cccb0e36cdd69b547e120b21aad4d",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "matrix_sdk::Client::create_room": [
+          "<0.20.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.20.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0703",
+      "package": "matrix-sdk",
+      "title": "Malicious homeservers can exploit in-room verification invites to access encrypted room history",
+      "description": "Requesting verification of another user may cause matrix-sdk to automatically\ncreate a room and invite that user to it. In versions before 0.20.1, a\nmalicious homeserver could trick the SDK into inviting that user to an existing\nroom instead. In combination with MSC4268: Sharing room keys for past messages,\nthis could disclose the history of an encrypted room to the malicious\nhomeserver.\n\nClients are affected if history sharing on invite is enabled, which is the\ndefault since 0.17.0 and opt-in since 0.12.0, and the user requests a\nverification with another user. History sharing on invite can be disabled with\n`ClientBuilder::with_enable_share_history_on_invite(false)`, which also\ndisables history sharing for explicit invites.",
+      "date": "2026-12-17",
+      "aliases": [
+        "GHSA-5wm5-prvm-whmh"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "matrix",
+        "e2ee",
+        "verification"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [
+        "https://github.com/matrix-org/matrix-spec-proposals/pull/4268"
+      ],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/a9279366ad278dcce35424bf5770a253874ccbc1",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.20.1"
+      ],
+      "unaffected": [
+        "<0.12.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2022-0062",
+      "package": "matrix-sdk",
+      "title": "matrix-sdk 0.6.0 logs access tokens",
+      "description": "When sending Matrix requests using an affected version of `matrix-sdk` in an application that\nwrites logs using `tracing-subscriber` (in a way that includes fields of tracing spans such as\n`tracing_subscriber`s default text output from the `fmt` module), these logs will contain the\nuser's access token.",
+      "date": "2022-10-24",
+      "aliases": [
+        "GHSA-fc4h-xcf3-qj5f"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/issues/1110",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.6.2"
+      ],
+      "unaffected": [
+        "<0.6.0"
+      ]
+    }
+  }
+]

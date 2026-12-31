@@ -1,0 +1,66 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0750",
+      "package": "snark-verifier",
+      "title": "The aggregation circuit mishandled identity proof points",
+      "description": "The Halo 2 aggregation circuit could process the point at infinity with elliptic-curve\naddition rules that require non-identity inputs. Applications using the affected\naggregation path could receive incorrect verification results. Upstream lists this issue\nin its 0.2.5 security release. Upgrade to 0.2.6 or later on crates.io.",
+      "date": "2026-06-26",
+      "aliases": [
+        "CVE-2026-62337",
+        "GHSA-x26x-7f4v-cqx7"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/axiom-crypto/snark-verifier/releases/tag/v0.2.5",
+      "withdrawn": null,
+      "license": "CC-BY-4.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.2.6"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0749",
+      "package": "snark-verifier",
+      "title": "The EVM verifier accepted noncanonical accumulator limbs",
+      "description": "The generated EVM verifier accepted multiple limb encodings for the same accumulator\ncoordinates. Applications relying on a canonical representation of those public inputs\ncould therefore interpret them differently from the verifier. Upstream lists the fix in\nits 0.2.5 security release. The first later version published on crates.io is 0.2.6.",
+      "date": "2026-06-26",
+      "aliases": [
+        "CVE-2026-61618",
+        "GHSA-265x-v3qf-ff6p"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/axiom-crypto/snark-verifier/commit/d6aaf66d4706f5317cf61d5dbe00c14e7fbdbb70",
+      "withdrawn": null,
+      "license": "CC-BY-4.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.2.6"
+      ],
+      "unaffected": []
+    }
+  }
+]

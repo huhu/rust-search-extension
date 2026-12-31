@@ -1,0 +1,47 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0675",
+      "package": "ecdsa",
+      "title": "P-521 prehash signing reuses the RFC 6979 nonce and discloses the private key",
+      "description": "## Summary\n\n`ecdsa` 0.17.0 converts a prehash to the message scalar $z$ with the wrong bit\nwindow. For a curve whose order is not a whole number of bytes — in practice\nonly NIST P-521, with a 521-bit order over 66-byte field elements — the\nconversion `bytes2scalar` keeps the **low** 521 bits of the first 66 bytes of\nthe prehash:\n\n```rust\n// ecdsa 0.17.0, src/hazmat.rs, bytes2scalar\nlet n_bits = C::ORDER.bits();            // 521\nlet n_bytes = usize::try_from(n_bits.div_ceil(8)).unwrap(); // 66\nif bytes.len() > n_bytes { bytes = &bytes[..n_bytes]; }\n<Scalar<C> as Reduce<C::Uint>>::reduce(\n    &C::Uint::from_be_slice_truncated(bytes, n_bits), // keeps the low 521 bits\n)\n```\n\nFIPS 186-5 / SEC1 4.1.3 / RFC 6979 `bits2int` keep the **leftmost** 521 bits,\ni.e. the top 521 bits of the 528-bit value. The `rfc6979` crate itself\nimplements `bits2int` correctly, so within one signature the nonce $k$ is\nderived from the leftmost 521 bits while the signed scalar $z$ comes from the\nlow 521 bits.\n\nThe two windows agree on bits 7..520 and differ on bits 0..6 and 521..527.\nConsequently, two distinct 66-byte prehashes that agree in their leftmost 521\nbits (they differ only in the low 7 bits of the 528-bit value, i.e. the low\nseven bits of the last byte) produce the **same** deterministic nonce $k$ but\n**different** message scalars $z_1 \\neq z_2$:\n\n$$r = (kG)_x, \\qquad s_i = k^{-1}(z_i + r d)$$\n\nTwo such signatures share $r$ and differ in $s$, so\n\n$$k = \\frac{z_1 - z_2}{s_1 - s_2}, \\qquad d = \\frac{s_1 k - z_1}{r} \\pmod n$$\n\nrecovers the private key.\n\n## Impact\n\nAn attacker who can get one 66-byte (or longer) prehash of their choosing\nsigned under a P-521 key, and who knows any earlier signature by the same key\nover a 66-byte prehash, can choose the new prehash to match the earlier one's\nleftmost 521 bits and differ in the low seven bits of the last byte. The nonce\nrepeats, $z$ differs, and the private key is recovered from the two public\nsignatures. No search is needed when the prehash is supplied directly; if only\nthe message is chosen, the attacker grinds the last byte (1 in 128).\n\nThe same defect breaks interoperability: signatures over such prehashes do not\nverify in conforming implementations (and vice versa), because they sign a\ndifferent integer than the one the standard specifies.\n\n## Who is affected\n\nAll uses of `ecdsa` `0.17.0-rc.23` through `0.17.0` (both yanked) with a curve\nwhose order has `order.bits() % 8 != 0`, and a prehash of 66 bytes or more.\nIn practice that is `p521` 0.14.0, which depends on `ecdsa ^0.17`.\n\nNot affected:\n\n- prehashes of 65 bytes or fewer, including an ordinary SHA-512 digest\n  (64 bytes) and P-521/SHA-512 `Signer::sign`, so keys used only for ordinary\n  SHA-512 signing can stay in use;\n- curves with byte-aligned orders (P-256, P-384, secp256k1, ...), where both\n  windows coincide;\n- randomized signing, which does not derive $k$ from the prehash deterministically\n  (though its signatures over long prehashes still sign the wrong integer).\n\n## Workarounds\n\n- Upgrade to `ecdsa` 0.17.1 (or `p521` 0.14.1, which requires it). `p521`\n  0.14.0 allows `ecdsa ^0.17`, so a `cargo update` is enough to pick up the\n  fix; `p521` 0.14.1 exists to document the key-rotation requirement.\n- Rotate any P-521 key that was used with `0.17.0-rc.23`/`0.17.0` to\n  deterministically sign a prehash of 66 bytes or more (or whose use cannot be\n  ruled out) before signing again with it.\n- Do not re-sign the same long prehash with the same key across the upgrade.\n  The nonce derivation is unchanged by the fix, but $z$ changes, so the two\n  signatures again share $k$ and expose the key.\n\n## References\n\n`p521` 0.14.0 is covered by\n[RUSTSEC-2026-0662](https://rustsec.org/advisories/RUSTSEC-2026-0662.html);\nthis advisory records the crate that contains the defect, which also reaches\nthird-party `EcdsaCurve` implementations with a non-byte-aligned order.\n\n- RustCrypto/signatures#1450 — public report of the truncation and the\n  interoperability failure.\n- RustCrypto/signatures#1451 — fix: a separate `bits2scalar` that takes the\n  leftmost `n_bits` (shifting a 66-byte prehash right by 7 bits).\n- RustCrypto/elliptic-curves#2010 — `p521` 0.14.1, mandatory key rotation and\n  the security warning in the crate README.\n- `ecdsa` 0.17.1 changelog, \"Security\": \"Fix P-521 prehash conversion in\n  signing, verification, and public key recovery.\"",
+      "date": "2026-12-09",
+      "aliases": [],
+      "related": [
+        "RUSTSEC-2026-0662"
+      ],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "ecdsa",
+        "p521",
+        "prehash",
+        "nonce-reuse",
+        "key-recovery"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N",
+      "informational": null,
+      "references": [
+        "https://github.com/RustCrypto/signatures/pull/1451",
+        "https://github.com/RustCrypto/elliptic-curves/pull/2010",
+        "https://github.com/RustCrypto/signatures/security/advisories/GHSA-q4jv-mw9p-7hvp"
+      ],
+      "source": null,
+      "url": "https://github.com/RustCrypto/signatures/issues/1450",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.17.1"
+      ],
+      "unaffected": [
+        "<0.17.0-rc.23"
+      ]
+    }
+  }
+]

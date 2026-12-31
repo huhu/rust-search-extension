@@ -1,0 +1,31 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0683",
+      "package": "crate-seal",
+      "title": "`crate-seal` was removed from crates.io for malicious code",
+      "description": "`crate-seal` was published as a dependency of the malicious `warm-cache` crate.\nAs it had no actual usage, and was clearly published by the same threat actor,\nwe have also removed it.\n\nThe crate had 1 version published on 2026-12-12, approximately 3 days before\nremoval, and had no evidence of actual usage. This crate only had one\ndependency on crates.io: the obviously malicious `warm-cache` crate, which has\nalso been removed.\n\nThis campaign was found by the Rust Foundation's [crate scanning project][rf].\n\n[rf]: https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/",
+      "date": "2026-12-16",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "malicious"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": true
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

@@ -1,0 +1,40 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0745",
+      "package": "risc0-circuit-recursion",
+      "title": "Unconstrained result address in recursion VM operations allows forged receipts",
+      "description": "The `INV`, `IS_ZERO` and `READ_IOP_BODY` operations of the recursion VM set\nthe memory address of their result inside a nondeterministic block, where\nassignments are not constraints. A prover could direct the write elsewhere\nand leave the intended address without a constrained write, so later reads of\nit agree on a value of the prover's choice. `IS_ZERO` also left three of the\nfour coordinates of its result unconstrained. This breaks the binding between\nwhat a recursion program commits to and what it computes with, and allows a\nreceipt that verifies for a false statement. The lift, join, resolve, union\nand identity programs are affected.\n\nThe flaw was corrected in 4.2.0 with a regenerated circuit, released with\n`risc0-zkvm` 3.2.0.",
+      "date": "2026-12-15",
+      "aliases": [
+        "GHSA-2hwm-f3w3-mqh4"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "zkvm",
+        "zero-knowledge",
+        "soundness",
+        "forged-proof"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/risc0/risc0/releases/tag/v3.2.0",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=4.2.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

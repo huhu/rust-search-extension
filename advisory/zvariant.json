@@ -1,0 +1,66 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0741",
+      "package": "zvariant",
+      "title": "Untrusted data can use up memory or cause a panic",
+      "description": "In `zvariant` 5.0.0 to 5.15.1, each container in a deserialized `Value` holds a copy of its own\nsignature. So 1 MiB of data with many small containers can take up 1 GiB of memory.\n\nVersions before 5.15.2 also panic on some conversions. An example is that of a `Structure` to a type\nwith more fields, such as a tuple. How many fields a deserialized `Structure` has depends on the\ndata.\n\nIn fixed versions, the containers share one signature, and such a conversion returns an error.\nPrograms that use `zvariant` through `zbus` 5 get the fixes with `zbus` 5.19.2.",
+      "date": "2026-12-29",
+      "aliases": [
+        "GHSA-v9rf-3vmw-55xv"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "dbus",
+        "gvariant",
+        "serialization"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/z-galaxy/zbus/pull/2273",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=5.15.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0370",
+      "package": "zvariant",
+      "title": "`zvariant` is unmaintained",
+      "description": "The `zvariant` crate is no longer maintained as a standalone crate.\n\nIt has been merged into [`zbus`](https://crates.io/crates/zbus) starting with version `6.0.0`, as its `wire` module.\n\nUsers should migrate to [`zbus`](https://crates.io/crates/zbus), with its default features disabled if they only need the D-Bus wire format. Users of the GVariant format should migrate to [`zgvariant`](https://crates.io/crates/zgvariant).",
+      "date": "2026-10-16",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unmaintained",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/z-galaxy/zbus/issues/2043",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

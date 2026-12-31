@@ -1,0 +1,45 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0718",
+      "package": "croaring",
+      "title": "`Bitset::as_raw_mut` gave safe code mutable access to raw pointers",
+      "description": "The safe method `Bitset::as_raw_mut` returned `&mut ffi::bitset_t`. The fields of this struct are public, and one of them is the raw pointer to the data of the bitset. Safe code could therefore replace the pointer or the size. Other safe methods, for example `Bitset::as_slice`, trust these fields, so they could create an invalid slice and read arbitrary memory.\n\nThis only affects code that calls `as_raw_mut` and changes the fields of the returned struct itself. Passing the result to the functions of CRoaring, as intended, is not a problem.\n\nIn 2.9.1 the method returns a raw pointer (`*mut ffi::bitset_t`), so changing the fields needs `unsafe` code.",
+      "date": "2026-12-20",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [
+        "raw-pointer"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/RoaringBitmap/croaring-rs/issues/271",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "croaring::Bitset::as_raw_mut": [
+          ">=0.9.0, <2.9.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=2.9.1"
+      ],
+      "unaffected": [
+        "<0.9.0"
+      ]
+    }
+  }
+]

@@ -1,0 +1,31 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0677",
+      "package": "bsr58",
+      "title": "`bsr58` was removed from crates.io for malicious code",
+      "description": "`bsr58` attempted to provide a veneer of utility while simultaneously spawning\na `hesk` task to exfiltrate browser state and Exodus wallets.\n\nThe malicious crate had 1 malicious version published on 2026-11-18,\napproximately 6 hours before removal, and had no evidence of actual usage.\napproximately _time period_ before removal and had no evidence of actual usage.\nThis crate had one dependency on crates.io, which was also part of this\ncampaign.\n\nThis malware was found by the Rust Foundation's [crate scanning project][rf].\n\n[rf]: https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/",
+      "date": "2026-11-18",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "malicious"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": true
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

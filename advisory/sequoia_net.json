@@ -1,0 +1,66 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0605",
+      "package": "sequoia-net",
+      "title": "Unbounded download buffering enables denial of service via malicious HKP or WKD server",
+      "description": "A malicious HKP or WKD server could return a very large response that when\nbuffered by `sequoia-net` triggers an out-of-memory error.  By default, the\nclient now aborts the download after fetching more than 8 MB of data.  This\nlimit can be customized.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121473"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.32.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0604",
+      "package": "sequoia-net",
+      "title": "Following symbolic links when writing to a WKD enables arbitrary file truncation",
+      "description": "When inserting a certificate into a WKD or creating the policy file, we open and\nwrite to the file.  If the file happened to be a symbolic link, then we would\nopen the target of the symbolic link and overwrite that.  This has been fixed by\nnot following a symbolic link.\n\nMost users will not be affected by this as certificate directories are not\nnormally shared between users.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121474"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia/-/blob/net/v0.32.0/net/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.32.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

@@ -1,0 +1,39 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0736",
+      "package": "html2text",
+      "title": "Html2text unfiltered terminal output",
+      "description": "When HTML link footnotes are enabled (via `html2text::config::Config::link_footnotes(true)`, which is set by default for `html2text::config::plain()` and `html2text::from_read()`), bytes from the `href` attribute of an anchor/link (`<a>` element in untrusted HTML could be written to stdout unfiltered as part of the footnote list; this could include terminal escape sequences which could alter the output or trigger unexpected terminal features if supported.\n\nThe issue is fixed in 0.17.5 by url-escaping the contents of the link.",
+      "date": "2026-12-29",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "terminal"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {}
+    },
+    "versions": {
+      "patched": [
+        ">=0.17.5"
+      ],
+      "unaffected": []
+    }
+  }
+]

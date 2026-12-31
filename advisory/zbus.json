@@ -1,0 +1,81 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0740",
+      "package": "zbus",
+      "title": "One message can cut a program off from D-Bus or use up its memory",
+      "description": "On a bus, a single message from any peer that may send messages to a program can do one of these to\naffected versions of `zbus`:\n\n- Make a service use up to 3 GiB of memory, through a method call of 1 MiB (zbus 5 and 6).\n- End the program's connection to the bus, if the bus passes on a message that `zbus` finds\n  invalid. dbus-daemon passes on some of them. A service then answers no more calls.\n- Cause a panic, if the program converts a structure to a type with more fields.\n\nOn a system bus, any local user who may send messages to a service can do this, even if the service\nruns as root.\n\nThe peer of a peer-to-peer connection can also end the connection with a message of an unknown\ntype, cause panics in `zbus` itself, and use up memory during the handshake.\n\nFixed versions ignore such messages and return errors instead of panicking. They also limit the\nmemory that a message and a handshake take. A service that can't upgrade yet can exit when\n`zbus::Connection::closed()` (available since zbus 5.18) returns, so that systemd restarts it. There\nis no workaround for the memory.",
+      "date": "2026-12-29",
+      "aliases": [
+        "GHSA-v9rf-3vmw-55xv"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "dbus",
+        "ipc"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/z-galaxy/zbus/pull/2273"
+      ],
+      "source": null,
+      "url": "https://github.com/z-galaxy/zbus/pull/2272",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        "^5.19.2",
+        ">=6.10.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0724",
+      "package": "zbus",
+      "title": "A message with an unknown header field can cut a program off from D-Bus",
+      "description": "Affected versions of `zbus` stop reading from the connection when a message's header has a field\nwith a code that they don't know. The D-Bus specification requires such fields to be ignored.\n\nA single message from any peer that may send messages to a program can thus cut the program off\nfrom the bus. A service keeps its name on the bus but answers no more calls, and a client's pending\nand later calls fail. On a system bus, any local user can do this to a service, even if the service\nruns as root.\n\nThe bus has to pass such fields on for this to happen, as dbus-broker and dbus-daemon before 1.13\ndo. Versions before 5.19.1 also stop reading at a header with an unknown flag, which current\nversions of dbus-daemon pass on too.\n\nThe flaw was corrected by ignoring such fields. A service that can't upgrade yet can exit when\n`zbus::Connection::closed()` (available since zbus 5.18) returns, so that systemd restarts it.",
+      "date": "2026-12-26",
+      "aliases": [
+        "GHSA-pw6x-mf6v-82h4"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "dbus",
+        "ipc"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/z-galaxy/zbus/issues/2123",
+        "https://github.com/z-galaxy/zbus/pull/2267"
+      ],
+      "source": null,
+      "url": "https://github.com/z-galaxy/zbus/pull/2251",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        "^5.19.1",
+        ">=6.9.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

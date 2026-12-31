@@ -1,0 +1,95 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0685",
+      "package": "i_triangle",
+      "title": "`IntTriangle::set_neighbor` and `remove_neighbor` may write out of bounds",
+      "description": "In affected versions, `IntTriangle::set_neighbor` and `IntTriangle::remove_neighbor` were\npublic safe functions that took an `order: usize` and wrote to the three-element `neighbors`\narray with `get_unchecked_mut(order)`. The only check was a `debug_assert!(order < 3)`, which\nis compiled out without debug assertions. Safe code calling either method with `order >= 3`\nwrites out of bounds.\n\nThis is the same pattern as RUSTSEC-2025-0164, in the `IntTriangle` type that replaced\n`DTriangle`.\n\nThe flaw was corrected in version 0.53.0: both methods now take a `Corner` enum and use\nchecked indexing.",
+      "date": "2026-12-13",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "out-of-bounds",
+        "get_unchecked"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [
+        "https://github.com/iShape-Rust/iTriangle/pull/31"
+      ],
+      "source": null,
+      "url": "https://github.com/iShape-Rust/iTriangle/issues/30",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "i_triangle::geom::triangle::IntTriangle::remove_neighbor": [
+          ">=0.34.0",
+          "<0.53.0"
+        ],
+        "i_triangle::geom::triangle::IntTriangle::set_neighbor": [
+          ">=0.34.0",
+          "<0.53.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.53.0"
+      ],
+      "unaffected": [
+        "<0.34.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2025-0164",
+      "package": "i_triangle",
+      "title": "`DTriangle` accessors may read out of bounds in affected versions",
+      "description": "In affected versions, `DTriangle::neighbor_by_order` and `DTriangle::vertex_by_order` were public safe functions that accepted an\narbitrary `order` value. These functions used `order` to access fixed-size internal arrays with `get_unchecked`, without checking whether `order` was within bounds. Calling these methods with an out-of-bounds `order` could cause an out-of-bounds read from safe Rust code. This made the old APIs unsound, since safe callers could trigger undefined behavior without using `unsafe`.\n\nThe issue was fixed in version `0.29.0` as part of a broader rewrite that replaced the old triangle implementation with `IntTriangle` and removed the affected accessor methods.",
+      "date": "2025-04-24",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [
+        "https://github.com/iShape-Rust/iTriangle/commit/13e0e9f4d5333e3a815191e5f6f402641997f91b"
+      ],
+      "source": null,
+      "url": "https://github.com/iShape-Rust/iTriangle/issues/4",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "i_triangle::delaunay::triangle::DTriangle::neighbor_by_order": [
+          ">=0.24.0",
+          "<0.29.0"
+        ],
+        "i_triangle::delaunay::triangle::DTriangle::vertex_by_order": [
+          ">=0.24.0",
+          "<0.29.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.29.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

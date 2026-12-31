@@ -1,0 +1,39 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0714",
+      "package": "rusty_paseto",
+      "title": "rusty_paseto could skip exact claim checks when a validator used the same key",
+      "description": "When an application registered both `check_claim` and a validator for the\nsame key, the parser ran only the validator. This could let an authentic\ntoken pass an application's authorization checks with the wrong tenant or\nrole. The default time validators still enforced the validity window, but\ncould skip an additional exact match on `exp` or `nbf`.\n\n`GenericParser` could also skip validators added through\n`extend_validation_claims` without a corresponding claim registration.\n\nThe fix enforces validators and exact checks independently. Applications\nthat cannot upgrade immediately should verify required claims against the\nauthenticated payload before granting access.",
+      "date": "2026-12-20",
+      "aliases": [
+        "GHSA-5gv2-42f9-wxj6"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "privilege-escalation"
+      ],
+      "keywords": [
+        "paseto",
+        "claims",
+        "authorization"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rrrodzilla/rusty_paseto/commit/e1c1f9cedf57c5688891756a7604dd62ac172efa",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.10.2"
+      ],
+      "unaffected": []
+    }
+  }
+]

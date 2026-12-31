@@ -1,0 +1,31 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0688",
+      "package": "numkeys-types",
+      "title": "`numkeys-types` was removed from crates.io for malicious code",
+      "description": "The `numkeys` family of crates attempted to exfiltrate host metadata at build\ntime.\n\nThe malicious crate had 1 version published on 2026-12-17, approximately 3\nhours before removal, and had no evidence of actual usage. This crate had no\ndependencies on crates.io.\n\nThis malware was found by the Rust Foundation's [crate scanning project][rf].\n\n[rf]: https://rustfoundation.org/media/needles-haystacks-and-numbers-between-0-and-1/",
+      "date": "2026-12-17",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "malicious"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": true
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

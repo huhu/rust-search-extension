@@ -1,0 +1,40 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0746",
+      "package": "risc0-circuit-rv32im",
+      "title": "Paging index not tied to the paging mode allows forged receipts",
+      "description": "The circuit checked that a paging index was a 24-bit value and that indexes\nwere visited in order, but not that the index was in the range belonging to\nits mode (node or page). A page step given a node index, or a node step given\na page index, aliases memory holding other parts of the Merkle tree of guest\nmemory, so the same word can be paged out twice. A prover can then replace a\ndigest inside the tree and choose the post-state of a segment, producing a\nreceipt that verifies for a false statement.\n\nThe flaw was corrected in 4.2.0 with a regenerated circuit, released with\n`risc0-zkvm` 3.2.0.",
+      "date": "2026-12-15",
+      "aliases": [
+        "GHSA-2hwm-f3w3-mqh4"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "zkvm",
+        "zero-knowledge",
+        "soundness",
+        "forged-proof"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/risc0/risc0/releases/tag/v3.2.0",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=4.2.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

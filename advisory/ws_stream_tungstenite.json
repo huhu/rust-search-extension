@@ -1,0 +1,37 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0694",
+      "package": "ws_stream_tungstenite",
+      "title": "Stack overflow when the remote sends many messages without data",
+      "description": "When reading from a `WsStream`, every incoming message that carries no data (ping, pong, close frame,\nprotocol error) was handled by a recursive call. A remote peer that sends many such messages at once\nmakes the stack overflow, which aborts the whole process. On a 2 MiB stack, about 1000 empty pings\n(6 KB) were enough in a debug build, and about 100 000 (600 KB) in a release build. Any peer can trigger\nit, so a server accepting connections from untrusted clients can be crashed remotely, as can a client\nconnecting to a malicious server. All versions before 0.15.1 are affected.\n\nThe flaw was corrected in 0.15.1 and 0.16.0 (yanked, re-released as 0.16.1) by handling these messages in a\nloop, which also yields to other tasks after 128 of them.",
+      "date": "2026-12-18",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "stack-overflow",
+        "websocket",
+        "recursion"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/najamelan/ws_stream_tungstenite/commit/d23e5de30ee50fe9aecf443e1d458a64174d123e",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.15.1"
+      ],
+      "unaffected": []
+    }
+  }
+]

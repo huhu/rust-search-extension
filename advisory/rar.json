@@ -1,0 +1,49 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0734",
+      "package": "rar",
+      "title": "Path traversal in `Archive::extract_all`",
+      "description": "Affected versions of this crate did not check the file names stored in an archive. Extracting a crafted RAR file with an entry such as `../file.txt` could create or overwrite files outside the target folder.\n\nThe flaw was corrected in 0.6.0 by rejecting absolute names, names containing `..`, and names with a Windows drive letter.",
+      "date": "2026-12-28",
+      "aliases": [
+        "GHSA-rv4j-vgr7-jmgj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "file-disclosure"
+      ],
+      "keywords": [
+        "path-traversal",
+        "directory-traversal",
+        "archive"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [
+        "https://github.com/Roba1993/RAR/commit/d5d8e9824b83701f047193ca400b695de3968690"
+      ],
+      "source": null,
+      "url": "https://github.com/Roba1993/RAR/commit/08930eb78b71a6ee2120bcac112322bbbe121d30",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "rar::Archive::extract_all": [
+          "<0.6.0"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.6.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

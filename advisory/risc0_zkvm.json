@@ -1,0 +1,40 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0743",
+      "package": "risc0-zkvm",
+      "title": "Forged receipts through three under-constrained circuits",
+      "description": "A prover can produce receipts that verify for a false statement: an arbitrary\nimage ID, journal and exit code. Composite, succinct and Groth16 receipts are\nall affected, and so is every verifier built for the affected circuits.\n\nThree independent defects, each sufficient on its own, are fixed together:\n\n- the rv32im circuit did not tie a paging index to its paging mode, so a word\n  of guest memory could be paged out twice and a digest in the memory tree\n  replaced (versions 2.0.0 through 3.1.0);\n- the recursion circuit did not constrain the result address of the `INV`,\n  `IS_ZERO` and `READ_IOP_BODY` operations;\n- the Groth16 wrapper circuit did not range-check the field elements read\n  from the STARK proof.\n\nThere is no workaround. Version 3.2.0 ships regenerated circuits and a new\nGroth16 trusted setup; receipts produced by earlier versions do not verify\nunder it and must be regenerated.",
+      "date": "2026-12-15",
+      "aliases": [
+        "GHSA-2hwm-f3w3-mqh4"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "zkvm",
+        "zero-knowledge",
+        "soundness",
+        "forged-proof"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/risc0/risc0/releases/tag/v3.2.0",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=3.2.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

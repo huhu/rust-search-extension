@@ -1,0 +1,29 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0737",
+      "package": "psutil",
+      "title": "psutil maintainance notice",
+      "description": "The `psutil` crate is no longer maintained and the source code has been archived.\n\nThe [README] suggests other projects that serve similar purposes.\n\n[README]: https://github.com/borntyping/rust-psutil/blob/main/README.md",
+      "date": "2026-12-26",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unmaintained",
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

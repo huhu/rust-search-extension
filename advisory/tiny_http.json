@@ -1,0 +1,127 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0730",
+      "package": "tiny_http",
+      "title": "HTTP request smuggling because the value of `Transfer-Encoding` is ignored",
+      "description": "`tiny_http` only checks whether a request has a `Transfer-Encoding` header. It does not look at the value. If the header is present, the body is always decoded as chunked and `Content-Length` is ignored. This also happens for codings other than `chunked`, such as `identity`, and for lists where `chunked` is not the last coding, such as `chunked, identity`.\n\nRFC 9112 section 6.1 requires a server to reject a request whose final transfer coding is not `chunked`.\n\nIf `tiny_http` runs behind a proxy that forwards such a request and uses `Content-Length` to find the end of the body, the proxy and `tiny_http` disagree on where the request ends. An attacker can use this to smuggle a request past the proxy.\n\nA request with a `Transfer-Encoding` other than `chunked` and a body that is not chunked also makes the body read fail. The client then gets no response, and the connection stays open until it times out.",
+      "date": "2026-07-26",
+      "aliases": [
+        "CVE-2026-66752",
+        "GHSA-5hc2-r3jq-vc45"
+      ],
+      "related": [
+        "RUSTSEC-2020-0031"
+      ],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "http",
+        "request-smuggling",
+        "transfer-encoding"
+      ],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L",
+      "informational": null,
+      "references": [
+        "https://github.com/theopaid/HTTP-Request-Smuggling-via-Unparsed-Transfer-Encoding-Values-tiny_http-"
+      ],
+      "source": null,
+      "url": "https://github.com/tiny-http/tiny-http/issues/287",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.12.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0729",
+      "package": "tiny_http",
+      "title": "HTTP header injection because CR and LF are accepted in header values",
+      "description": "`tiny_http` does not reject carriage return (CR) and line feed (LF) bytes in header values, neither in requests nor in responses.\n\nWhen parsing a request, a header line only ends at a CRLF pair. A CR or LF on its own is kept as part of the header value and is passed to the application.\n\nWhen building a response, `Header::from_bytes` only checks that the name and the value are ASCII, and the value is written to the connection unchanged. A value that contains CRLF ends the header and starts a new one. `Header::from_bytes` does not check the header name for these bytes either.\n\nAn application is affected if it copies data from a request into a response header, or if it sends the headers of a request on to another server:\n\n- An attacker who controls part of a response header value can add headers to the response or split it. This allows cache poisoning, session fixation with an injected `Set-Cookie` header, and overriding security headers.\n- A lone LF in a forwarded request header can cause request smuggling if the receiving server accepts a lone LF as a line terminator.",
+      "date": "2026-07-26",
+      "aliases": [
+        "CVE-2026-66753",
+        "GHSA-5wm6-g4fr-88x8"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "http",
+        "header-injection",
+        "response-splitting",
+        "crlf"
+      ],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [
+        "https://github.com/theopaid/HTTP-Header-Injection-via-Unvalidated-CR-and-LF-in-Header-Values-tiny_http-"
+      ],
+      "source": null,
+      "url": "https://github.com/tiny-http/tiny-http/issues/288",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "tiny_http::Header::from_bytes": [
+          "<=0.12.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.12.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2020-0031",
+      "package": "tiny_http",
+      "title": "HTTP Request smuggling through malformed Transfer Encoding headers",
+      "description": "HTTP pipelining issues and request smuggling attacks are possible due to incorrect \nTransfer encoding header parsing.\n\nIt is possible conduct HTTP request smuggling attacks (CL:TE/TE:TE) by sending invalid Transfer Encoding headers. \n\nBy manipulating the HTTP response the attacker could poison a web-cache, perform an XSS attack, or obtain sensitive information \nfrom requests other than their own.",
+      "date": "2020-06-16",
+      "aliases": [
+        "CVE-2020-35884",
+        "GHSA-7v2r-wxmg-mgvc"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "http",
+        "request-smuggling"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:L/I:L/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/tiny-http/tiny-http/issues/173",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.8.0",
+        "^0.6.3"
+      ],
+      "unaffected": []
+    }
+  }
+]

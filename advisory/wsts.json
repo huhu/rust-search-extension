@@ -1,0 +1,117 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0726",
+      "package": "wsts",
+      "title": "Coordinators accept DKG commitments for parties the sender does not own",
+      "description": "Neither coordinator checked that the polynomial commitments in a\n`DkgPublicShares` message are for parties that the sending signer owns. A signer\nthat can deliver a different `DkgPublicShares` to the coordinator than to the\nother signers could therefore make the coordinator complete DKG and report an\naggregate public key that differs from the key the signers hold. With the FROST\ncoordinator this can be a key whose private key that one signer knows.\n\nThe attacker must control a signer that is a member of the DKG, and must be able\nto send the coordinator a different message than it sends the other signers, on\na transport that does not enforce broadcast. The coordinator is honest. An\napplication is affected if it takes the group key from the coordinator, whether\nfrom `OperationResult::Dkg`, from `get_aggregate_public_key` or from a saved\nstate, and relies on it, for example by sending funds to it, without first\nchecking a signature under it. No key material of an honest signer is disclosed\nand no signature is forged.\n\nVersion 15.1.0 adds `Aggregator::signer_owns_party`, implemented for `v1` and\n`v2` with the signers' own rule. Both coordinators call it when a\n`DkgPublicShares` message arrives and refuse the whole message if any commitment\nis for a party its sender does not own. The new trait method has a default body\nthat accepts every party, so that existing implementations of `Aggregator` keep\ncompiling. An application with its own `Aggregator` is not protected until it\noverrides `signer_owns_party`.\n\nUpgrade to 15.1.0, and override `signer_owns_party` in any custom `Aggregator`.\nWhether or not you can upgrade: complete one signing round under a newly\ngenerated key and check that the signature verifies under the key the\ncoordinator reported, or compare the coordinator's aggregate key with the group\nkey each signer computed.\n\nVersions 14.0.0 to 15.0.3 are affected. Earlier versions were not assessed and\nshould be assumed affected. The GitHub advisory describes one related case that\nis not closed in 15.x.\n\nThe missing ownership check was pointed out by hokvo (Gleb) in the report behind\nGHSA-whwx-jj37-4gg5 (RUSTSEC-2026-0601).",
+      "date": "2026-12-28",
+      "aliases": [
+        "GHSA-8vgq-2rfj-8jwm"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "frost",
+        "threshold-signature",
+        "dkg",
+        "schnorr"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/xoloki/wsts/pull/272",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=15.1.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0727",
+      "package": "wsts",
+      "title": "FIRE coordinator can report a different key than the one its signers hold",
+      "description": "Nothing refused a `DkgPublicShares` message that listed the same party ID more\nthan once. For such a message the FIRE coordinator\n(`state_machine::coordinator::fire::Coordinator`) reports DKG success with an\naggregate public key that is not the key the signers hold, and not the key its\nown aggregator checks signatures against. Any signer in the DKG can send one.\nThe FROST coordinator is not affected.\n\nThe attacker must control a signer that is a member of the DKG. Nothing else is\nrequired: the coordinator is honest and the transport may be a true broadcast. A\nsigning round that completes is not evidence that the reported key is right,\nbecause the round runs under the signers' key. An application is affected if it\ntakes the group key from the FIRE coordinator, whether from\n`OperationResult::Dkg`, from `get_aggregate_public_key` or from a saved state,\nand relies on it, for example by sending funds to it, without checking that a\nsignature verifies under that exact key. No key material of an honest signer is\ndisclosed and no signature is forged.\n\nVersion 15.1.0 makes two changes. Both coordinators refuse a `DkgPublicShares`\nmessage that lists a party ID more than once. The FIRE coordinator computes the\nkey it reports from the same one-commitment-per-party set that it gives its\naggregator, as the FROST coordinator already did.\n\nUpgrade to 15.1.0. If you cannot: after DKG, check that a signature verifies\nunder the key the coordinator reported, with your own verifier and not by the\nsigning round's result alone, or compare the coordinator's aggregate key with\nthe group key each signer computed.\n\nVersions 14.0.0 to 15.0.3 are affected. The FIRE coordinator has computed its\nkey this way since 7.0.0; how signers before 14.0.0 treat a repeated party was\nnot assessed, and those versions should be assumed affected.\n\nThis was found by reading the code, and the attack as a whole has not been run.\nFound and fixed by the wsts maintainers while reviewing the fix for\nGHSA-8vgq-2rfj-8jwm.",
+      "date": "2026-12-28",
+      "aliases": [
+        "GHSA-wwwr-7cx6-j2xj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "frost",
+        "threshold-signature",
+        "dkg",
+        "schnorr"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:H/UI:N/S:U/C:N/I:H/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/xoloki/wsts/pull/273",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=15.1.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0601",
+      "package": "wsts",
+      "title": "FROST coordinator accepts unvalidated DKG polynomial commitments",
+      "description": "The FROST coordinator (`state_machine::coordinator::frost::Coordinator`) did not\nvalidate the DKG public shares it received. It stored each polynomial commitment\nat receipt without checking it, and computed the aggregate public key from its\nown copy without checking it either. A signer that is a member of the signing\nset could therefore make the coordinator hold a commitment with no valid proof\nof knowledge of its constant term, or with the wrong number of coefficients,\nincluding none.\n\nTwo consequences, both requiring control of a signer in the set. A malformed\ncommitment broadcast to every participant is correctly rejected by honest\nsigners, but the coordinator has already stored it; if the coordinator was\nrestored from saved state with an existing group key and signing continues under\nthat key after the failed re-keying, the next signing round indexes the\nmalformed commitment and the coordinator process panics. A commitment delivered\nonly to the coordinator, on a transport that does not enforce broadcast, lets the\nsigner make the coordinator compute an aggregate public key that no honest\nsigner holds and that the signer controls. No key material is disclosed and no\nsignature is forged.\n\nThe FIRE coordinator (`state_machine::coordinator::fire::Coordinator`) validates\ncommitments and is not affected.\n\nVersion 15.0.1 validates every commitment at receipt and again before the\naggregate key is computed, matching the FIRE coordinator. Users of the FROST\ncoordinator should upgrade. If that is not possible, use the FIRE coordinator,\ntake the group key from the signers' DKG results rather than from the\ncoordinator, and run DKG again before signing after any failed round.\n\nReported by hokvo (Gleb) through GitHub private vulnerability reporting.",
+      "date": "2026-11-26",
+      "aliases": [
+        "GHSA-whwx-jj37-4gg5"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure",
+        "denial-of-service"
+      ],
+      "keywords": [
+        "frost",
+        "threshold-signature",
+        "dkg",
+        "schnorr"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:H/UI:N/S:U/C:N/I:H/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/xoloki/wsts/commit/1aa6902f4e8d98460d5a6760a657125670938a48",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=15.0.1"
+      ],
+      "unaffected": []
+    }
+  }
+]

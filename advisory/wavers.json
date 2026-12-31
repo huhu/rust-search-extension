@@ -1,0 +1,29 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0623",
+      "package": "wavers",
+      "title": "`wavers` is unmaintained",
+      "description": "The author archived the repository on January 10, 2026, with a notice that the crate has been replaced by the `audio_samples` set of crates. Version 1.5.1, released on December 29, 2024, is the last release.\n\n## Possible alternatives\n\n- [audio_samples_io](https://crates.io/crates/audio_samples_io), named by the author as the successor of `wavers`",
+      "date": "2026-01-10",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unmaintained",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/jmg049/wavers/commit/1244b391db0be978f618a3a72fce65e5c1f84235",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]

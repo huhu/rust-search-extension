@@ -1,0 +1,39 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0676",
+      "package": "s2n-quic",
+      "title": "Resource exhaustion via crafted QUIC frames",
+      "description": "A remote, unauthenticated peer can send crafted QUIC frames that make an s2n-quic\nendpoint track an excessive number of data fragments, exhausting memory and CPU.\nThis causes a denial of service for all connections the endpoint serves. Both\nservers and clients are affected.\n\nThere is no workaround. The issue is fixed in s2n-quic 1.93.0.\n\nThanks to Kun-Ta Chu and Furkan Özkan for reporting this issue.",
+      "date": "2026-12-11",
+      "aliases": [
+        "CVE-2026-150127",
+        "GHSA-9g5v-63jp-xm85"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "quic",
+        "resource-exhaustion"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/aws/s2n-quic/commit/724647c8bf5e3cc19bc30040c9928ca48bf6b722",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=1.93.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

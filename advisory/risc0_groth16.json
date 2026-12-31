@@ -1,0 +1,40 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0744",
+      "package": "risc0-groth16",
+      "title": "Field elements read from the STARK proof not range-checked in the Groth16 wrapper circuit",
+      "description": "The Groth16 wrapper circuit takes the STARK proof as input signals. The Baby\nBear field elements read from the proof were accepted as arbitrary BN254\nscalars. The circuit packs eight such elements into each hash input in base\nP, which is injective only for values below P, so two different openings of a\nMerkle leaf could have the same hash. A prover could commit to one set of\nvalues and open another after the Fiat-Shamir challenges were fixed, and\nobtain a Groth16 receipt for an arbitrary claim.\n\nThe flaw was corrected in 3.0.7 with a regenerated circuit and a new trusted\nsetup with a new verifying key, released with `risc0-zkvm` 3.2.0. Receipts\nproduced by earlier versions do not verify under it.",
+      "date": "2026-12-15",
+      "aliases": [
+        "GHSA-2hwm-f3w3-mqh4"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "groth16",
+        "zero-knowledge",
+        "soundness",
+        "forged-proof"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/risc0/risc0/releases/tag/v3.2.0",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=3.0.7"
+      ],
+      "unaffected": []
+    }
+  }
+]

@@ -1,0 +1,44 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0728",
+      "package": "zlink",
+      "title": "Clients can stop a Varlink service, or keep its other clients waiting",
+      "description": "Any client that can connect to a service built with an affected version of `zlink` can stop the\nservice, or keep its other clients waiting for their replies:\n\n- **Panic on a crafted call** (0.4.0 to 0.10.2): a service that uses the `zlink::service` attribute\n  macro panics if a call names an internal variant that the macro generates. From 0.9.0 on, so does\n  a service that implements `zlink::Service` by hand and passes its calls on to a type that uses\n  the `zlink::interface` macro. This doesn't affect services that use the `zlink::Service` derive.\n- **Too many open files** (all versions before 0.11.1): `zlink::Server` and `zlink::MultiServer`\n  stop with an error once clients have used up the file descriptors that the process can have open,\n  1,024 by default on most Linux systems. Before 0.11.0, it's enough to open many connections. With\n  0.11.0, clients can still stop a service that has methods that accept file descriptors, by sending\n  many of them. A single user can also keep the clients of all other users out of 0.11.0, by holding\n  all the connections that a server allows.\n- **Unread replies** (all versions before 0.11.0): `zlink::Server` waits for a client that doesn't\n  read its replies, and answers no other client in the meantime.\n\nThe flaws were corrected in 0.11.1. The `service` macro, deprecated since 0.9.0, is gone, so a\nservice that uses it has to move to `interface` and the `Service` derive, which also avoids the\npanic from 0.9.0 on. The servers limit the connections and the file descriptors that all clients\ntake up together. The clients of one user can take up three quarters of what the others leave.\n`zlink::Server` sends the rest of an unread reply in the background.\n\nThe limits don't count the files that a service opens itself. The limit for each user needs the\ncredentials of the clients. The Unix socket listeners of zlink fetch these.\n\nIf you can't upgrade a service yet, let only trusted users connect to its socket.",
+      "date": "2026-12-27",
+      "aliases": [
+        "GHSA-wh3p-r34g-g9cj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "varlink",
+        "ipc"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/z-galaxy/zlink/pull/465",
+        "https://github.com/z-galaxy/zlink/pull/467",
+        "https://github.com/z-galaxy/zlink/pull/471",
+        "https://github.com/z-galaxy/zlink/pull/476",
+        "https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.0"
+      ],
+      "source": null,
+      "url": "https://github.com/z-galaxy/zlink/releases/tag/zlink-0.11.1",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.1"
+      ],
+      "unaffected": []
+    }
+  }
+]

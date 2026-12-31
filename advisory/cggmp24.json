@@ -1,0 +1,148 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0735",
+      "package": "cggmp24",
+      "title": "Range Zero-Knowledge proof can be skipped during the presignature generation",
+      "description": "Presignature generation protocol contains a control flaw that allows to skip validation of one\nZero-Knowledge Proof. A discovered attack that exploits this weakness allows a single malicious\nparty to reconstruct the full private key after one protocol run.\n\nSee details on [GitHub Advisory].\n\n### Patches\nThe bug is fixed in `cggmp24 v0.7.0` release.\n\n### Exploit detection\n(see the [GitHub Advisory] for more context about the attack)\n\nThe attack can only be detected from logged signing messages. If you keep them, re-verify both range\nproofs of every party's first-round message with `v0.7.0`. A message where either proof fails is an\nexploitation attempt: treat the key as compromised and rotate it to a new key generated with the\npatched version of the library.\n\n[GitHub Advisory]: https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-4rfx-jcfc-7v4p\n\n### Acknowledgements\nThe same issue was found independently by the following people, listed in\nchronological order. We thank them for their responsible disclosure: Mike Voronov\n([mikevoronov](https://github.com/mikevoronov)), Leon ([0xleonvibe](https://github.com/0xleonvibe)),\nand [0xalpharush](https://github.com/0xalpharush).",
+      "date": "2026-12-03",
+      "aliases": [
+        "GHSA-4rfx-jcfc-7v4p"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "zk-proof",
+        "tss"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.7.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0738",
+      "package": "cggmp24",
+      "title": "Ring-Pedersen parameters Zero-Knowledge proof can be forged",
+      "description": "Auxiliary generation protocol uses faulty implementation of Ring-Pedersen parameters Zero-Knowledge\nproof. A discovered attack that exploits this flaw allows a single malicious party to reconstruct\nthe full private key after one signing.\n\nSee details on [GitHub Advisory].\n\n### Patches\nZK proof implementation is fixed in `cggmp24 v0.7.0` release.\n\n### Exploit detection\n(see the [GitHub Advisory] for more context about the attack)\n\nA forged proof looks valid to the vulnerable verifier, but the parameters it lets through can be\nchecked. Every key share stores the Ring-Pedersen parameters `(hat_N, s, t)` of the other parties,\nso you can inspect them offline. Look for:\n\n* `t = 1` or `s = 1`, or `t` or `s` of small order (`pow_mod(t, k, hat_N) == 1` for a small `k`).\n  The reported attack uses `t=1`.\n* A smooth modulus `hat_N`: run Pollard's `p - 1` factoring algorithm on `hat_N` with a search bound\n  `B`. The algorithm finds a prime factor `p` of `hat_N` whenever every prime factor of `p-1` is\n  at most `B`, and its cost grows roughly linearly with `B`, so pick `B` as large as your compute\n  budget allows. A factor found means `p-1` is smooth, which is what makes the discrete logarithm\n  easy for the attacker. Honest moduli built from safe primes never trigger it.\n\nIf any check fails, treat the key as compromised: the party that published those parameters may\nalready know the full private key. Rotate it to a new key generated with the patched version of\nthe library.\n\n[GitHub Advisory]: https://github.com/LFDT-Lockness/cggmp21/security/advisories/GHSA-8rvc-c42h-gjmq\n\n### Acknowledgements\nThe same issue was found independently by the following people, listed in\nchronological order. We thank them for their responsible disclosure: Mike Voronov\n([mikevoronov](https://github.com/mikevoronov)), Giovanni Deligios and Hubert Ritzdorf from\nChainSecurity, [sangsoo-osec](https://x.com/gosasu1) from [OtterSec](https://osec.io/),\n[0xradarapp](https://github.com/0xradarapp), [0xalpharush](https://github.com/0xalpharush), Leon\n([0xleonvibe](https://github.com/0xleonvibe)), and [Giap Vu](https://x.com/realG14pppp) from\n[zkSecurity](https://zksecurity.xyz/).",
+      "date": "2026-12-03",
+      "aliases": [
+        "GHSA-8rvc-c42h-gjmq"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "zk-proof",
+        "tss"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.7.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2025-0128",
+      "package": "cggmp24",
+      "title": "CGGMP21 presignatures can be used in the way that significantly reduces security",
+      "description": "This attack is against presignatures used in very specific context:\n* Presignatures + HD wallets derivation: security level reduces to 85 bits \\\n  Previously you could generate a presignature, and then choose a HD derivation path while issuing a partial signature via [`Presignature::set_derivation_path`](https://docs.rs/cggmp21/0.6.3/cggmp21/signing/struct.Presignature.html#method.set_derivation_path), which is malleable to attack that reduces target security level. To mitigate, this method has been removed from API.\n* Presignatures + \"raw signing\" (when signer signs a hash without knowing an original message): results into signature forgery attack \\\n  Previously, you could use [`Presignature::issue_partial_signature`](https://docs.rs/cggmp21/0.6.3/cggmp21/signing/struct.Presignature.html#method.issue_partial_signature) with hashed message without ever providing original mesage. In new API, this method only accepts digests for which original message has been observed.\n\n### Patches\n`cggmp24 v0.7.0-alpha.2` release contains API changes that make it impossible to use presignatures in contexts in which it reduces security. Follow the [migration guidelines](https://github.com/LFDT-Lockness/cggmp21/blob/v0.7.0-alpha.2/CGGMP21_MIGRATION.md) to upgrade.\n\n### Workarounds\nYou can continue using un-patched versions of library as long as you don't use presignatures in said scenarios where it weakens system security. To be sure, migrate to patched version that excludes presignatures from being used in such scenarios.\n\n### References\nRead our [blog post](https://www.dfns.co/article/cggmp21-vulnerabilities-patched-and-explained) to learn more.",
+      "date": "2025-11-24",
+      "aliases": [
+        "CVE-2025-66017",
+        "GHSA-8frv-q972-9rq5"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "hd-wallet",
+        "presignature",
+        "tss"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://www.dfns.co/article/cggmp21-vulnerabilities-patched-and-explained",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.7.0-alpha.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2025-0130",
+      "package": "cggmp24",
+      "title": "Missing check in ZK proof in CGGMP21 Threshold Signing Protocol",
+      "description": "Vulnerability concerns a missing check in the ZK proof that enables an attack in which single malicious signer can reconstruct full private key.\n\n### Patches\n* `cggmp21 v0.6.3` is a patch release that contains a fix that introduces this specific missing check.\n* However, we recommend upgrading to `cggmp24 v0.7.0-alpha.2` in which we've introduced many other security checks as a precaution. Follow the [migration guidelines](https://github.com/LFDT-Lockness/cggmp21/blob/v0.7.0-alpha.2/CGGMP21_MIGRATION.md) to upgrade.\n\n### References\nRead our [blog post](https://www.dfns.co/article/cggmp21-vulnerabilities-patched-and-explained) to learn more.",
+      "date": "2025-11-24",
+      "aliases": [
+        "CVE-2025-66016",
+        "GHSA-m95p-425x-x889"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "zk-proof"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://www.dfns.co/article/cggmp21-vulnerabilities-patched-and-explained",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.7.0-alpha.2"
+      ],
+      "unaffected": []
+    }
+  }
+]

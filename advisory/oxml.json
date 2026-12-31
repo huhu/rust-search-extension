@@ -1,0 +1,46 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0672",
+      "package": "oxml",
+      "title": "Denial of service through DTD entity references",
+      "description": "Two denial-of-service issues in DTD entity handling are reachable\nthrough `oxml::parse` and the streaming reader with the default\n`Limits`.\n\nEntity references in `<!ATTLIST>` default values were validated by\nfollowing each internal entity recursively, with no memoisation and no\ndepth bound. A small DTD whose entities double at each level made\nparsing take exponential time, and a long linear chain of entities\noverflowed the stack and aborted the process.\n\nEntity expansion was quadratic in the replacement text: finding each\nreference rescanned the rest of the entity's text, so a document of\nabout 400 KB took over 10 seconds to parse.\n\nVersion 0.0.21 checks each entity in a default once, rejects nesting\npast `Limits::max_entity_depth` with `ErrorKind::EntityLimitExceeded`,\nand expands entities in linear time.",
+      "date": "2026-12-08",
+      "aliases": [
+        "GHSA-ccjf-58vf-f66c"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "xml",
+        "dtd",
+        "entity",
+        "stack-overflow",
+        "algorithmic-complexity"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [
+        "https://github.com/sebastienrousseau/oxml/commit/c4aed31f05686867bf8034d36f08f5c85cea9a70",
+        "https://github.com/sebastienrousseau/oxml/releases/tag/v0.0.21"
+      ],
+      "source": null,
+      "url": "https://github.com/sebastienrousseau/oxml/commit/c4aed31f05686867bf8034d36f08f5c85cea9a70",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.0.21"
+      ],
+      "unaffected": [
+        "<0.0.4"
+      ]
+    }
+  }
+]

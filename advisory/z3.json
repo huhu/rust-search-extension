@@ -1,0 +1,66 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0725",
+      "package": "z3",
+      "title": "Use-after-free when objects from two contexts are mixed",
+      "description": "Since 0.14.0, objects are no longer tied to their context by a lifetime, so\nobjects from two contexts can be passed to the same call. Methods such as\n`Model::eval` and `Tactic::apply` do not check that their arguments belong to the\nsame context. They can return a value that points into a context which is then\nfreed, so safe code can read freed memory.\n\nSince 0.16.0, the same can happen with the thread-local contexts of\n`with_z3_config` and `with_z3_context`. The callback can store an object in a\n`thread_local!`, or panic, which leaves the callback's context installed.\n\nReported by [Yarne Ramakers](https://github.com/Vigintillionn).",
+      "date": "2026-12-23",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/prove-rs/z3.rs/pull/647",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.25.1"
+      ],
+      "unaffected": [
+        "<0.14.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0295",
+      "package": "z3",
+      "title": "Memory corruption bug on `ApplyResult` type",
+      "description": "The `ApplyResult` type contains a raw pointer to a C++ memory object and has a derived `Clone` implementation which creates a reference to this object without incrementing the associated reference counter. \n\nAs a result, if an instance of `ApplyResult` is duplicated through `Clone` and both instances are dropped a use-after-free can occur.",
+      "date": "2026-08-12",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/prove-rs/z3.rs/pull/578",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.21.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

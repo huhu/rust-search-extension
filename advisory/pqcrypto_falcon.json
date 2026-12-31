@@ -1,0 +1,92 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0651",
+      "package": "pqcrypto-falcon",
+      "title": "Deserialised `DetachedSignature` length is unchecked, out-of-bounds read in the Falcon verifier",
+      "description": "With the `serialization` feature, `DetachedSignature([u8; N], usize)` derives `Deserialize`, and the length field is taken from the input without a bound. `verify_detached_signature` passes that length to PQClean's Falcon verifier as `siglen`. The signature decoder (`comp_decode`) then reads past the end of the signature array: up to about 825 bytes for Falcon-512. `DetachedSignature::as_bytes` slices with the same length and panics when it exceeds the array.\n\nA peer that can supply a serialised `DetachedSignature` can therefore cause an out-of-bounds read (undefined behaviour reachable from safe Rust) and a panic in any code that calls `as_bytes` on the value. Verification still fails, so there is no forgery and nothing read is returned.\n\n`DetachedSignature::from_bytes` checks the length and is not affected. The crate is unmaintained and its repository is archived, so no fixed release is expected. Callers should transmit signatures as bytes and build them with `from_bytes` instead of deserialising the struct with serde, or move to a maintained Falcon (FN-DSA) crate.",
+      "date": "2026-12-06",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "falcon",
+        "serde",
+        "out-of-bounds-read",
+        "signature"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rustpq/pqcrypto",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "pqcrypto_falcon::falcon1024::verify_detached_signature": [
+          "<=0.4.1"
+        ],
+        "pqcrypto_falcon::falcon1024_verify_detached_signature": [
+          "<=0.4.1"
+        ],
+        "pqcrypto_falcon::falcon512::verify_detached_signature": [
+          "<=0.4.1"
+        ],
+        "pqcrypto_falcon::falcon512_verify_detached_signature": [
+          "<=0.4.1"
+        ],
+        "pqcrypto_falcon::falconpadded1024::verify_detached_signature": [
+          "<=0.4.1"
+        ],
+        "pqcrypto_falcon::falconpadded1024_verify_detached_signature": [
+          "<=0.4.1"
+        ],
+        "pqcrypto_falcon::falconpadded512::verify_detached_signature": [
+          "<=0.4.1"
+        ],
+        "pqcrypto_falcon::falconpadded512_verify_detached_signature": [
+          "<=0.4.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0165",
+      "package": "pqcrypto-falcon",
+      "title": "`pqcrypto-falcon` is unmaintained: upstream PQClean project being archived",
+      "description": "This crate provides Rust bindings to the Falcon (FN-DSA) signature scheme\nvia C implementations from\n[PQClean](https://github.com/PQClean/PQClean). The PQClean project is being\narchived in or after July 2026 (see [PQClean/PQClean#604](https://github.com/PQClean/PQClean/issues/604)),\nafter which no further security patches or bug fixes will be applied to the\nupstream implementations.\n\nAs a result, this crate will no longer receive updates. Users should migrate\nto the [`fn-dsa`](https://crates.io/crates/fn-dsa) crate, which provides a\npure-Rust implementation of FN-DSA (FIPS 206).",
+      "date": "2026-06-04",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unmaintained",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rustpq/pqcrypto/issues/97",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  }
+]
