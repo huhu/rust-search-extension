@@ -1,46 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0730",
-      "package": "tiny_http",
-      "title": "HTTP request smuggling because the value of `Transfer-Encoding` is ignored",
-      "description": "`tiny_http` only checks whether a request has a `Transfer-Encoding` header. It does not look at the value. If the header is present, the body is always decoded as chunked and `Content-Length` is ignored. This also happens for codings other than `chunked`, such as `identity`, and for lists where `chunked` is not the last coding, such as `chunked, identity`.\n\nRFC 9112 section 6.1 requires a server to reject a request whose final transfer coding is not `chunked`.\n\nIf `tiny_http` runs behind a proxy that forwards such a request and uses `Content-Length` to find the end of the body, the proxy and `tiny_http` disagree on where the request ends. An attacker can use this to smuggle a request past the proxy.\n\nA request with a `Transfer-Encoding` other than `chunked` and a body that is not chunked also makes the body read fail. The client then gets no response, and the connection stays open until it times out.",
-      "date": "2026-07-26",
-      "aliases": [
-        "CVE-2026-66752",
-        "GHSA-5hc2-r3jq-vc45"
-      ],
-      "related": [
-        "RUSTSEC-2020-0031"
-      ],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [
-        "http",
-        "request-smuggling",
-        "transfer-encoding"
-      ],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L",
-      "informational": null,
-      "references": [
-        "https://github.com/theopaid/HTTP-Request-Smuggling-via-Unparsed-Transfer-Encoding-Values-tiny_http-"
-      ],
-      "source": null,
-      "url": "https://github.com/tiny-http/tiny-http/issues/287",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.12.2"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0729",
       "package": "tiny_http",
       "title": "HTTP header injection because CR and LF are accepted in header values",
@@ -81,6 +41,46 @@
         ]
       }
     },
+    "versions": {
+      "patched": [
+        ">=0.12.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0730",
+      "package": "tiny_http",
+      "title": "HTTP request smuggling because the value of `Transfer-Encoding` is ignored",
+      "description": "`tiny_http` only checks whether a request has a `Transfer-Encoding` header. It does not look at the value. If the header is present, the body is always decoded as chunked and `Content-Length` is ignored. This also happens for codings other than `chunked`, such as `identity`, and for lists where `chunked` is not the last coding, such as `chunked, identity`.\n\nRFC 9112 section 6.1 requires a server to reject a request whose final transfer coding is not `chunked`.\n\nIf `tiny_http` runs behind a proxy that forwards such a request and uses `Content-Length` to find the end of the body, the proxy and `tiny_http` disagree on where the request ends. An attacker can use this to smuggle a request past the proxy.\n\nA request with a `Transfer-Encoding` other than `chunked` and a body that is not chunked also makes the body read fail. The client then gets no response, and the connection stays open until it times out.",
+      "date": "2026-07-26",
+      "aliases": [
+        "CVE-2026-66752",
+        "GHSA-5hc2-r3jq-vc45"
+      ],
+      "related": [
+        "RUSTSEC-2020-0031"
+      ],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [
+        "http",
+        "request-smuggling",
+        "transfer-encoding"
+      ],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:N/UI:N/VC:N/VI:L/VA:L/SC:N/SI:L/SA:L",
+      "informational": null,
+      "references": [
+        "https://github.com/theopaid/HTTP-Request-Smuggling-via-Unparsed-Transfer-Encoding-Values-tiny_http-"
+      ],
+      "source": null,
+      "url": "https://github.com/tiny-http/tiny-http/issues/287",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
     "versions": {
       "patched": [
         ">=0.12.2"

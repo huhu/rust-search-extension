@@ -214,6 +214,53 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0475",
+      "package": "openssl",
+      "title": "Buffer overflow in `MdCtxRef::digest_final`",
+      "description": "`MdCtxRef::digest_final` passed the caller's output slice to OpenSSL's `EVP_DigestFinal` without checking its length. `EVP_DigestFinal` always writes the full digest (`EVP_MD_CTX_size` bytes), so an output slice shorter than the digest is overrun. With a stack buffer this usually corrupts the stack. The overflow is reachable from safe code.\n\n`MdCtxRef` was added in 0.10.39. 0.10.78 checks the slice length first and returns an error when the slice is too short for the digest.",
+      "date": "2026-04-19",
+      "aliases": [
+        "CVE-2026-41681",
+        "GHSA-ghm9-cr32-g9qj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [
+        "digest",
+        "buffer-overflow"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2608",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "openssl::md_ctx::MdCtxRef::digest_final": [
+          ">=0.10.39, <0.10.78"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.78"
+      ],
+      "unaffected": [
+        "<0.10.39"
+      ]
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0473",
       "package": "openssl",
       "title": "Buffer overflow in `Deriver::derive` and `PkeyCtxRef::derive` with OpenSSL 1.1.x",
@@ -267,47 +314,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0479",
-      "package": "openssl",
-      "title": "Out-of-bounds read when a PEM password callback returns an oversized length",
-      "description": "The `*_from_pem_callback` functions, such as `EcKey::private_key_from_pem_callback`, pass the length returned by the user's password callback to OpenSSL without checking it against the size of the buffer the callback was given. If the callback reports more bytes than the buffer holds, some OpenSSL versions read past the end of the buffer while deriving the decryption key. OpenSSL 3.x is not affected.\n\n0.10.78 treats a returned length larger than the buffer as a failed callback.",
-      "date": "2026-04-19",
-      "aliases": [
-        "CVE-2026-41677",
-        "GHSA-xmgf-hq76-4vx2"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "memory-exposure"
-      ],
-      "keywords": [
-        "pem",
-        "password",
-        "callback",
-        "out-of-bounds-read"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/rust-openssl/rust-openssl/pull/2605",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.10.78"
-      ],
-      "unaffected": [
-        "<0.9.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0463",
       "package": "openssl",
       "title": "Out-of-bounds write in `aes::unwrap_key`",
@@ -356,48 +362,42 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0475",
+      "id": "RUSTSEC-2026-0479",
       "package": "openssl",
-      "title": "Buffer overflow in `MdCtxRef::digest_final`",
-      "description": "`MdCtxRef::digest_final` passed the caller's output slice to OpenSSL's `EVP_DigestFinal` without checking its length. `EVP_DigestFinal` always writes the full digest (`EVP_MD_CTX_size` bytes), so an output slice shorter than the digest is overrun. With a stack buffer this usually corrupts the stack. The overflow is reachable from safe code.\n\n`MdCtxRef` was added in 0.10.39. 0.10.78 checks the slice length first and returns an error when the slice is too short for the digest.",
+      "title": "Out-of-bounds read when a PEM password callback returns an oversized length",
+      "description": "The `*_from_pem_callback` functions, such as `EcKey::private_key_from_pem_callback`, pass the length returned by the user's password callback to OpenSSL without checking it against the size of the buffer the callback was given. If the callback reports more bytes than the buffer holds, some OpenSSL versions read past the end of the buffer while deriving the decryption key. OpenSSL 3.x is not affected.\n\n0.10.78 treats a returned length larger than the buffer as a failed callback.",
       "date": "2026-04-19",
       "aliases": [
-        "CVE-2026-41681",
-        "GHSA-ghm9-cr32-g9qj"
+        "CVE-2026-41677",
+        "GHSA-xmgf-hq76-4vx2"
       ],
       "related": [],
       "collection": "crates",
       "categories": [
-        "memory-corruption"
+        "memory-exposure"
       ],
       "keywords": [
-        "digest",
-        "buffer-overflow"
+        "pem",
+        "password",
+        "callback",
+        "out-of-bounds-read"
       ],
       "cvss": null,
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/rust-openssl/rust-openssl/pull/2608",
+      "url": "https://github.com/rust-openssl/rust-openssl/pull/2605",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
     },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "openssl::md_ctx::MdCtxRef::digest_final": [
-          ">=0.10.39, <0.10.78"
-        ]
-      }
-    },
+    "affected": null,
     "versions": {
       "patched": [
         ">=0.10.78"
       ],
       "unaffected": [
-        "<0.10.39"
+        "<0.9.0"
       ]
     }
   },
@@ -660,50 +660,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2023-0024",
-      "package": "openssl",
-      "title": "`openssl` `X509Extension::new` and `X509Extension::new_nid` null pointer dereference",
-      "description": "These functions would crash when the context argument was None with certain extension types.\n\nThanks to David Benjamin (Google) for reporting this issue.",
-      "date": "2023-03-24",
-      "aliases": [
-        "GHSA-6hcf-g6gr-hhcr"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/sfackler/rust-openssl/pull/1854",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "openssl::x509::X509Extension::new": [
-          "<0.10.48, >=0.9.7"
-        ],
-        "openssl::x509::X509Extension::new_nid": [
-          "<0.10.48, >=0.9.7"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        ">=0.10.48"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2023-0023",
       "package": "openssl",
       "title": "`openssl` `SubjectAlternativeName` and `ExtendedKeyUsage::other` allow arbitrary file read",
@@ -735,6 +691,50 @@
           "<0.10.48, >=0.9.7"
         ],
         "openssl::x509::extension::SubjectAlternativeName::new": [
+          "<0.10.48, >=0.9.7"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.10.48"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2023-0024",
+      "package": "openssl",
+      "title": "`openssl` `X509Extension::new` and `X509Extension::new_nid` null pointer dereference",
+      "description": "These functions would crash when the context argument was None with certain extension types.\n\nThanks to David Benjamin (Google) for reporting this issue.",
+      "date": "2023-03-24",
+      "aliases": [
+        "GHSA-6hcf-g6gr-hhcr"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/sfackler/rust-openssl/pull/1854",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "openssl::x509::X509Extension::new": [
+          "<0.10.48, >=0.9.7"
+        ],
+        "openssl::x509::X509Extension::new_nid": [
           "<0.10.48, >=0.9.7"
         ]
       }

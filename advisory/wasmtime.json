@@ -36,42 +36,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0692",
-      "package": "wasmtime",
-      "title": "Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-17",
-      "aliases": [
-        "GHSA-pjcp-54pf-p75p"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15730",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.12, <49.0.0",
-        ">=50.0.5, <51.0.0",
-        ">=51.0.2, <52.0.0",
-        ">=52.0.1"
-      ],
-      "unaffected": [
-        "<46.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0691",
       "package": "wasmtime",
       "title": "Nested Wasm entry on an async fiber gets a fresh stack limit, guest can abort host",
@@ -107,23 +71,23 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0633",
+      "id": "RUSTSEC-2026-0692",
       "package": "wasmtime",
-      "title": "Memory corruption when a non-exported module from a component is instantiated",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m52w-cccm-qw7c\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
+      "title": "Winch: `table.copy`, `table.fill` and `table.init` desynchronise the native stack pointer, which can let a guest corrupt host memory",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pjcp-54pf-p75p\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-17",
       "aliases": [
-        "GHSA-m52w-cccm-qw7c"
+        "GHSA-pjcp-54pf-p75p"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15570",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15730",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -131,77 +95,10 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=36.0.24, <37.0.0",
-        ">=48.0.11, <49.0.0",
-        ">=50.0.4, <51.0.0",
-        ">=51.0.1"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0643",
-      "package": "wasmtime",
-      "title": "Guest can panic host after a host resource destructor swallows a trap",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-68w3-gjjh-vrrc\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
-      "aliases": [
-        "GHSA-68w3-gjjh-vrrc"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15574",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.11, <49.0.0",
-        ">=50.0.4, <51.0.0",
-        ">=51.0.1"
-      ],
-      "unaffected": [
-        "<47.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0647",
-      "package": "wasmtime",
-      "title": "Panic from reusing subtask id from canceled task",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5gh2-8r5m-vwxm\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
-      "aliases": [
-        "GHSA-5gh2-8r5m-vwxm"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15562",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.11, <49.0.0",
-        ">=50.0.4"
+        ">=48.0.12, <49.0.0",
+        ">=50.0.5, <51.0.0",
+        ">=51.0.2, <52.0.0",
+        ">=52.0.1"
       ],
       "unaffected": [
         "<46.0.0"
@@ -245,24 +142,23 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0634",
+      "id": "RUSTSEC-2026-0647",
       "package": "wasmtime",
-      "title": "Cranelift spillslot offsets wrap for very large function frames",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Panic from reusing subtask id from canceled task",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5gh2-8r5m-vwxm\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
-        "CVE-2026-147383",
-        "GHSA-grwg-pjfq-cww7"
+        "GHSA-5gh2-8r5m-vwxm"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15567",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15562",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -270,23 +166,23 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=36.0.24, <37.0.0",
         ">=48.0.11, <49.0.0",
-        ">=50.0.4, <51.0.0",
-        ">=51.0.1"
+        ">=50.0.4"
       ],
-      "unaffected": []
+      "unaffected": [
+        "<46.0.0"
+      ]
     }
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0646",
+      "id": "RUSTSEC-2026-0635",
       "package": "wasmtime",
-      "title": "Component self-instantiation with resources may lead to runtime panics",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-6gh3-x826-qmwh\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Incorrect state on partial writes and cancellation can lead to a host-side panic",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f3r3-8j58-f227\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
-        "GHSA-6gh3-x826-qmwh"
+        "GHSA-f3r3-8j58-f227"
       ],
       "related": [],
       "collection": "crates",
@@ -296,7 +192,76 @@
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15565",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15562",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.11, <49.0.0",
+        ">=50.0.4"
+      ],
+      "unaffected": [
+        "<46.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0636",
+      "package": "wasmtime",
+      "title": "Call hook error in table.grow: null in non-nullable table segfaults host",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3w86-2w25-m799\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
+      "aliases": [
+        "GHSA-3w86-2w25-m799"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15579",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.11, <49.0.0",
+        ">=50.0.4, <51.0.0",
+        ">=51.0.1"
+      ],
+      "unaffected": [
+        "<47.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0639",
+      "package": "wasmtime",
+      "title": "Wasm bulk memory operations (`memory.copy`, `memory.fill`) lack Spectre guards",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2w65-gj86-pqc2\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
+      "aliases": [
+        "GHSA-2w65-gj86-pqc2"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15577",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -349,23 +314,92 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0640",
+      "id": "RUSTSEC-2026-0644",
       "package": "wasmtime",
-      "title": "Invalid roots returned from struct/array downcasts on `OwnedRooted`/`ManuallyRooted`",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5465-gf7f-ghgp\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Guest-triggered host abort from component-model async internal errors",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2r66-xccj-ch65\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
-        "GHSA-5465-gf7f-ghgp"
+        "GHSA-2r66-xccj-ch65"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15568",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15562",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=50.0.4"
+      ],
+      "unaffected": [
+        "<50.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0643",
+      "package": "wasmtime",
+      "title": "Guest can panic host after a host resource destructor swallows a trap",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-68w3-gjjh-vrrc\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
+      "aliases": [
+        "GHSA-68w3-gjjh-vrrc"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15574",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.11, <49.0.0",
+        ">=50.0.4, <51.0.0",
+        ">=51.0.1"
+      ],
+      "unaffected": [
+        "<47.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0634",
+      "package": "wasmtime",
+      "title": "Cranelift spillslot offsets wrap for very large function frames",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-grwg-pjfq-cww7\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
+      "aliases": [
+        "CVE-2026-147383",
+        "GHSA-grwg-pjfq-cww7"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15567",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -383,23 +417,23 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0648",
+      "id": "RUSTSEC-2026-0638",
       "package": "wasmtime",
-      "title": "Lists of zero-sized types consume no hostcall fuel; guest can stall host",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-fc7q-w4mv-833p\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Fuel amplification: Cranelift LICM can cause execution time superlinear in fuel use",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pv4f-cfmc-gph7\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
-        "GHSA-fc7q-w4mv-833p"
+        "GHSA-pv4f-cfmc-gph7"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15576",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15571",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -451,57 +485,23 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0635",
+      "id": "RUSTSEC-2026-0633",
       "package": "wasmtime",
-      "title": "Incorrect state on partial writes and cancellation can lead to a host-side panic",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f3r3-8j58-f227\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Memory corruption when a non-exported module from a component is instantiated",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m52w-cccm-qw7c\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
-        "GHSA-f3r3-8j58-f227"
+        "GHSA-m52w-cccm-qw7c"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15562",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.11, <49.0.0",
-        ">=50.0.4"
-      ],
-      "unaffected": [
-        "<46.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0639",
-      "package": "wasmtime",
-      "title": "Wasm bulk memory operations (`memory.copy`, `memory.fill`) lack Spectre guards",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2w65-gj86-pqc2\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
-      "aliases": [
-        "GHSA-2w65-gj86-pqc2"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:N/A:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15577",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15570",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -515,74 +515,6 @@
         ">=51.0.1"
       ],
       "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0636",
-      "package": "wasmtime",
-      "title": "Call hook error in table.grow: null in non-nullable table segfaults host",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3w86-2w25-m799\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
-      "aliases": [
-        "GHSA-3w86-2w25-m799"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15579",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.11, <49.0.0",
-        ">=50.0.4, <51.0.0",
-        ">=51.0.1"
-      ],
-      "unaffected": [
-        "<47.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0644",
-      "package": "wasmtime",
-      "title": "Guest-triggered host abort from component-model async internal errors",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2r66-xccj-ch65\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
-      "aliases": [
-        "GHSA-2r66-xccj-ch65"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15562",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=50.0.4"
-      ],
-      "unaffected": [
-        "<50.0.0"
-      ]
     }
   },
   {
@@ -620,23 +552,23 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0638",
+      "id": "RUSTSEC-2026-0648",
       "package": "wasmtime",
-      "title": "Fuel amplification: Cranelift LICM can cause execution time superlinear in fuel use",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-pv4f-cfmc-gph7\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Lists of zero-sized types consume no hostcall fuel; guest can stall host",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-fc7q-w4mv-833p\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-12-04",
       "aliases": [
-        "GHSA-pv4f-cfmc-gph7"
+        "GHSA-fc7q-w4mv-833p"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:N/VI:N/VA:L/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15571",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15576",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -654,23 +586,23 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0569",
+      "id": "RUSTSEC-2026-0640",
       "package": "wasmtime",
-      "title": "Panic in `Caller::get_module_export` when a host function isn't called from WebAssembly",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hj27-mpw9-ff4c\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-11-16",
+      "title": "Invalid roots returned from struct/array downcasts on `OwnedRooted`/`ManuallyRooted`",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5465-gf7f-ghgp\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
       "aliases": [
-        "GHSA-hj27-mpw9-ff4c"
+        "GHSA-5465-gf7f-ghgp"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": null,
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:L",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15319",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15568",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -678,10 +610,44 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=36.0.21, <37.0.0",
-        ">=48.0.9, <49.0.0",
-        ">=49.0.6, <50.0.0",
-        ">=50.0.2"
+        ">=36.0.24, <37.0.0",
+        ">=48.0.11, <49.0.0",
+        ">=50.0.4, <51.0.0",
+        ">=51.0.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0646",
+      "package": "wasmtime",
+      "title": "Component self-instantiation with resources may lead to runtime panics",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-6gh3-x826-qmwh\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
+      "aliases": [
+        "GHSA-6gh3-x826-qmwh"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15565",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=36.0.24, <37.0.0",
+        ">=48.0.11, <49.0.0",
+        ">=50.0.4, <51.0.0",
+        ">=51.0.1"
       ],
       "unaffected": []
     }
@@ -725,6 +691,80 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0568",
+      "package": "wasmtime",
+      "title": "Stale GC heap base pointer in compiled code lets a Wasm guest abort the host process",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-43j2-gcp4-m22g.\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-11-16",
+      "aliases": [
+        "GHSA-43j2-gcp4-m22g"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15316",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.9, <49.0.0",
+        ">=49.0.6, <50.0.0",
+        ">=50.0.2"
+      ],
+      "unaffected": [
+        "<47.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0572",
+      "package": "wasmtime",
+      "title": "Panic when a component cancels a stream or future copy on the wrong end",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-xrvr-8678-5wp8.\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-11-16",
+      "aliases": [
+        "GHSA-xrvr-8678-5wp8"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15318",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.9, <49.0.0",
+        ">=49.0.6, <50.0.0",
+        ">=50.0.2"
+      ],
+      "unaffected": [
+        "<46.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0566",
       "package": "wasmtime",
       "title": "wasmtime-wasi: Unbounded host memory growth via empty writes to `AsyncWriteStream`",
@@ -742,6 +782,109 @@
       "references": [],
       "source": null,
       "url": "https://github.com/bytecodealliance/wasmtime/pull/15317",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=36.0.21, <37.0.0",
+        ">=48.0.9, <49.0.0",
+        ">=49.0.6, <50.0.0",
+        ">=50.0.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0569",
+      "package": "wasmtime",
+      "title": "Panic in `Caller::get_module_export` when a host function isn't called from WebAssembly",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hj27-mpw9-ff4c\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-11-16",
+      "aliases": [
+        "GHSA-hj27-mpw9-ff4c"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15319",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=36.0.21, <37.0.0",
+        ">=48.0.9, <49.0.0",
+        ">=49.0.6, <50.0.0",
+        ">=50.0.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0567",
+      "package": "wasmtime",
+      "title": "Abort in Wasmtime builds without the `threads` cargo feature",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2674-w29h-wqvj\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-11-16",
+      "aliases": [
+        "GHSA-2674-w29h-wqvj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15314",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.9, <49.0.0",
+        ">=49.0.6, <50.0.0",
+        ">=50.0.2"
+      ],
+      "unaffected": [
+        "<39.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0571",
+      "package": "wasmtime",
+      "title": "wasmtime-wasi-http: Empty Body Writes can result in Unbound Heap Usage with HTTP/2",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f8mm-ggr3-89wh\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-11-16",
+      "aliases": [
+        "GHSA-f8mm-ggr3-89wh"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15315",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -794,23 +937,24 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0567",
+      "id": "RUSTSEC-2026-0422",
       "package": "wasmtime",
-      "title": "Abort in Wasmtime builds without the `threads` cargo feature",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-2674-w29h-wqvj\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-11-16",
+      "title": "Typed functions with `i31` or `nullref` arguments may panic due to insufficient type-check",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3982-jqvv-277m\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-29",
       "aliases": [
-        "GHSA-2674-w29h-wqvj"
+        "CVE-2026-126408",
+        "GHSA-3982-jqvv-277m"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": null,
+      "cvss": "CVSS:3.1/AV:A/AC:H/PR:H/UI:R/S:U/C:N/I:N/A:L",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15314",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15076",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -818,120 +962,12 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=48.0.9, <49.0.0",
-        ">=49.0.6, <50.0.0",
-        ">=50.0.2"
-      ],
-      "unaffected": [
-        "<39.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0568",
-      "package": "wasmtime",
-      "title": "Stale GC heap base pointer in compiled code lets a Wasm guest abort the host process",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-43j2-gcp4-m22g.\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-11-16",
-      "aliases": [
-        "GHSA-43j2-gcp4-m22g"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:H",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15316",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.9, <49.0.0",
-        ">=49.0.6, <50.0.0",
-        ">=50.0.2"
+        ">=48.0.8, <49.0.0",
+        ">=49.0.5, <50.0.0",
+        ">=50.0.1"
       ],
       "unaffected": [
         "<47.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0571",
-      "package": "wasmtime",
-      "title": "wasmtime-wasi-http: Empty Body Writes can result in Unbound Heap Usage with HTTP/2",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f8mm-ggr3-89wh\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-11-16",
-      "aliases": [
-        "GHSA-f8mm-ggr3-89wh"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15315",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=36.0.21, <37.0.0",
-        ">=48.0.9, <49.0.0",
-        ">=49.0.6, <50.0.0",
-        ">=50.0.2"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0572",
-      "package": "wasmtime",
-      "title": "Panic when a component cancels a stream or future copy on the wrong end",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-xrvr-8678-5wp8.\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-11-16",
-      "aliases": [
-        "GHSA-xrvr-8678-5wp8"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:L/UI:N/S:U/C:N/I:N/A:L",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15318",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.9, <49.0.0",
-        ">=49.0.6, <50.0.0",
-        ">=50.0.2"
-      ],
-      "unaffected": [
-        "<46.0.0"
       ]
     }
   },
@@ -967,42 +1003,6 @@
         ">=50.0.1"
       ],
       "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0422",
-      "package": "wasmtime",
-      "title": "Typed functions with `i31` or `nullref` arguments may panic due to insufficient type-check",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-3982-jqvv-277m\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-29",
-      "aliases": [
-        "CVE-2026-126408",
-        "GHSA-3982-jqvv-277m"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:A/AC:H/PR:H/UI:R/S:U/C:N/I:N/A:L",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15076",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.8, <49.0.0",
-        ">=49.0.5, <50.0.0",
-        ">=50.0.1"
-      ],
-      "unaffected": [
-        "<47.0.0"
-      ]
     }
   },
   {
@@ -1043,24 +1043,24 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0378",
+      "id": "RUSTSEC-2026-0380",
       "package": "wasmtime",
-      "title": "Panic lowering a host-created component model stream into a guest that expects a different payload type",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-9pvw-hwfg-92h5\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Bit-packing in Cranelift compiler causes silent overflow and miscompilation",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-897f-g5gm-fmxm\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-19",
       "aliases": [
-        "CVE-2026-115892",
-        "GHSA-9pvw-hwfg-92h5"
+        "CVE-2026-115889",
+        "GHSA-897f-g5gm-fmxm"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14827",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/12613",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -1068,12 +1068,10 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=48.0.7, <49.0.0",
-        ">=49.0.4"
+        ">=36.0.19, <37.0.0",
+        ">=43.0.0"
       ],
-      "unaffected": [
-        "<46.0.0"
-      ]
+      "unaffected": []
     }
   },
   {
@@ -1112,24 +1110,24 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0380",
+      "id": "RUSTSEC-2026-0378",
       "package": "wasmtime",
-      "title": "Bit-packing in Cranelift compiler causes silent overflow and miscompilation",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-897f-g5gm-fmxm\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Panic lowering a host-created component model stream into a guest that expects a different payload type",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-9pvw-hwfg-92h5\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-19",
       "aliases": [
-        "CVE-2026-115889",
-        "GHSA-897f-g5gm-fmxm"
+        "CVE-2026-115892",
+        "GHSA-9pvw-hwfg-92h5"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:C/C:H/I:H/A:H",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/12613",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14827",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -1137,10 +1135,82 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=36.0.19, <37.0.0",
-        ">=43.0.0"
+        ">=48.0.7, <49.0.0",
+        ">=49.0.4"
       ],
-      "unaffected": []
+      "unaffected": [
+        "<46.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0359",
+      "package": "wasmtime",
+      "title": "Stack overflow dropping a long chain of recursive types",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wjc8-633q-pwxr\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-14",
+      "aliases": [
+        "CVE-2026-119137",
+        "GHSA-wjc8-633q-pwxr"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14735",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.6, <49.0.0",
+        ">=49.0.3"
+      ],
+      "unaffected": [
+        "<42.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0361",
+      "package": "wasmtime",
+      "title": "Panic when pending calls are run after a trap",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hmwq-g22x-qjw5\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-14",
+      "aliases": [
+        "CVE-2026-119138",
+        "GHSA-hmwq-g22x-qjw5"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14736",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.6, <49.0.0",
+        ">=49.0.3"
+      ],
+      "unaffected": [
+        "<46.0.0"
+      ]
     }
   },
   {
@@ -1215,179 +1285,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0358",
-      "package": "wasmtime",
-      "title": "Yielding in a component start function can lead to a host panic",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5hhx-4wrr-3j9g\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-14",
-      "aliases": [
-        "CVE-2026-119140",
-        "GHSA-5hhx-4wrr-3j9g"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14620",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.6, <49.0.0",
-        ">=49.0.3"
-      ],
-      "unaffected": [
-        "<46.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0361",
-      "package": "wasmtime",
-      "title": "Panic when pending calls are run after a trap",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hmwq-g22x-qjw5\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-14",
-      "aliases": [
-        "CVE-2026-119138",
-        "GHSA-hmwq-g22x-qjw5"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14736",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.6, <49.0.0",
-        ">=49.0.3"
-      ],
-      "unaffected": [
-        "<46.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0360",
-      "package": "wasmtime",
-      "title": "Overlapping string transcode in a fused adapter can panic",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-54p9-vhhq-8f7q\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-14",
-      "aliases": [
-        "CVE-2026-119132",
-        "GHSA-54p9-vhhq-8f7q"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14730",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=49.0.3"
-      ],
-      "unaffected": [
-        "<49.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0363",
-      "package": "wasmtime",
-      "title": "Component-model handle tables are capped only per instance and charged to no limit",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-q554-3cjc-rx7p\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-14",
-      "aliases": [
-        "CVE-2026-119134",
-        "GHSA-q554-3cjc-rx7p"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14732",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=36.0.18, <37.0.0",
-        ">=48.0.6, <49.0.0",
-        ">=49.0.3"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0359",
-      "package": "wasmtime",
-      "title": "Stack overflow dropping a long chain of recursive types",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wjc8-633q-pwxr\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-14",
-      "aliases": [
-        "CVE-2026-119137",
-        "GHSA-wjc8-633q-pwxr"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:L",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14735",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.6, <49.0.0",
-        ">=49.0.3"
-      ],
-      "unaffected": [
-        "<42.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0357",
       "package": "wasmtime",
       "title": "Out-of-bounds zero-length stream writes can panic",
@@ -1406,41 +1303,6 @@
       "references": [],
       "source": null,
       "url": "https://github.com/bytecodealliance/wasmtime/pull/14740",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.6, <49.0.0",
-        ">=49.0.3"
-      ],
-      "unaffected": [
-        "<46.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0355",
-      "package": "wasmtime",
-      "title": "Panic viewing component model stream or future as the wrong type",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-63h4-6cx9-pjfj\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-14",
-      "aliases": [
-        "CVE-2026-119135",
-        "GHSA-63h4-6cx9-pjfj"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14733",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -1493,41 +1355,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0364",
-      "package": "wasmtime",
-      "title": "Exception tags can cause host data structures to be unaligned",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-p79w-pv2r-29qp\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-14",
-      "aliases": [
-        "CVE-2026-119133",
-        "GHSA-p79w-pv2r-29qp"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14731",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.6, <49.0.0",
-        ">=49.0.3"
-      ],
-      "unaffected": [
-        "<47.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0353",
       "package": "wasmtime",
       "title": "Panic when invoking an async-lifted function via `call`",
@@ -1563,20 +1390,193 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0327",
+      "id": "RUSTSEC-2026-0364",
       "package": "wasmtime",
-      "title": "Wasmtime component async-lifted callback result count is unvalidated, causing a native stack buffer overflow",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-32h6-97mm-8q3c\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-10-02",
+      "title": "Exception tags can cause host data structures to be unaligned",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-p79w-pv2r-29qp\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-14",
       "aliases": [
-        "CVE-2026-115384",
-        "GHSA-32h6-97mm-8q3c"
+        "CVE-2026-119133",
+        "GHSA-p79w-pv2r-29qp"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:H/SA:H",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:L/VA:N/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14731",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.6, <49.0.0",
+        ">=49.0.3"
+      ],
+      "unaffected": [
+        "<47.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0363",
+      "package": "wasmtime",
+      "title": "Component-model handle tables are capped only per instance and charged to no limit",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-q554-3cjc-rx7p\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-14",
+      "aliases": [
+        "CVE-2026-119134",
+        "GHSA-q554-3cjc-rx7p"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14732",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=36.0.18, <37.0.0",
+        ">=48.0.6, <49.0.0",
+        ">=49.0.3"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0355",
+      "package": "wasmtime",
+      "title": "Panic viewing component model stream or future as the wrong type",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-63h4-6cx9-pjfj\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-14",
+      "aliases": [
+        "CVE-2026-119135",
+        "GHSA-63h4-6cx9-pjfj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14733",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.6, <49.0.0",
+        ">=49.0.3"
+      ],
+      "unaffected": [
+        "<46.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0358",
+      "package": "wasmtime",
+      "title": "Yielding in a component start function can lead to a host panic",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-5hhx-4wrr-3j9g\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-14",
+      "aliases": [
+        "CVE-2026-119140",
+        "GHSA-5hhx-4wrr-3j9g"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14620",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.6, <49.0.0",
+        ">=49.0.3"
+      ],
+      "unaffected": [
+        "<46.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0360",
+      "package": "wasmtime",
+      "title": "Overlapping string transcode in a fused adapter can panic",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-54p9-vhhq-8f7q\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-14",
+      "aliases": [
+        "CVE-2026-119132",
+        "GHSA-54p9-vhhq-8f7q"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14730",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=49.0.3"
+      ],
+      "unaffected": [
+        "<49.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0325",
+      "package": "wasmtime",
+      "title": "Mis-typed WebAssembly tag imports can lead to GC heap corruption",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-cfhf-m2cr-62wj\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-10-02",
+      "aliases": [
+        "CVE-2026-115383",
+        "GHSA-cfhf-m2cr-62wj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
@@ -1592,7 +1592,7 @@
         ">=49.0.2"
       ],
       "unaffected": [
-        "<39.0.0"
+        "<47.0.0"
       ]
     }
   },
@@ -1633,20 +1633,20 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0325",
+      "id": "RUSTSEC-2026-0327",
       "package": "wasmtime",
-      "title": "Mis-typed WebAssembly tag imports can lead to GC heap corruption",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-cfhf-m2cr-62wj\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Wasmtime component async-lifted callback result count is unvalidated, causing a native stack buffer overflow",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-32h6-97mm-8q3c\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-02",
       "aliases": [
-        "CVE-2026-115383",
-        "GHSA-cfhf-m2cr-62wj"
+        "CVE-2026-115384",
+        "GHSA-32h6-97mm-8q3c"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:N/PR:N/UI:N/VC:L/VI:H/VA:H/SC:L/SI:H/SA:H",
       "informational": null,
       "references": [],
       "source": null,
@@ -1662,7 +1662,7 @@
         ">=49.0.2"
       ],
       "unaffected": [
-        "<47.0.0"
+        "<39.0.0"
       ]
     }
   },
@@ -1737,41 +1737,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0269",
-      "package": "wasmtime",
-      "title": "Filesystem sandbox escape when paths or symlinks contain trailing slashes",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-vqjp-4c8c-hfgg\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-08-20",
-      "aliases": [
-        "CVE-2026-115392",
-        "GHSA-vqjp-4c8c-hfgg"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:L/SC:H/SI:H/SA:L",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14182",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=24.0.13, <25.0.0",
-        ">=36.0.14, <37.0.0",
-        ">=46.0.3, <47.0.0",
-        ">=47.0.4"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0268",
       "package": "wasmtime",
       "title": "Guest controlled-size host heap allocation through WASIp3 streams",
@@ -1803,6 +1768,41 @@
       "unaffected": [
         "<46.0.0"
       ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0269",
+      "package": "wasmtime",
+      "title": "Filesystem sandbox escape when paths or symlinks contain trailing slashes",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-vqjp-4c8c-hfgg\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-08-20",
+      "aliases": [
+        "CVE-2026-115392",
+        "GHSA-vqjp-4c8c-hfgg"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:H/VI:H/VA:L/SC:H/SI:H/SA:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14182",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=24.0.13, <25.0.0",
+        ">=36.0.14, <37.0.0",
+        ">=46.0.3, <47.0.0",
+        ">=47.0.4"
+      ],
+      "unaffected": []
     }
   },
   {
@@ -1913,24 +1913,24 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0090",
+      "id": "RUSTSEC-2026-0089",
       "package": "wasmtime",
-      "title": "Use-after-free bug after cloning `wasmtime::Linker`",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hfr4-7c6c-48w2\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Host panic when Winch compiler executes `table.fill`",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-q49f-xg75-m9xw\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-04-09",
       "aliases": [
-        "CVE-2026-34983",
-        "GHSA-hfr4-7c6c-48w2"
+        "CVE-2026-34946",
+        "GHSA-q49f-xg75-m9xw"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:P/AC:H/AT:P/PR:H/UI:A/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/issues/12069",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/13010",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -1938,11 +1938,11 @@
     "affected": null,
     "versions": {
       "patched": [
+        ">=36.0.7, <37.0.0",
+        ">=42.0.2, <43.0.0",
         ">=43.0.1"
       ],
-      "unaffected": [
-        "<43.0.0"
-      ]
+      "unaffected": []
     }
   },
   {
@@ -1981,41 +1981,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0085",
-      "package": "wasmtime",
-      "title": "Panic when lifting `flags` component value",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m758-wjhj-p3jq\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-04-09",
-      "aliases": [
-        "CVE-2026-34943",
-        "GHSA-m758-wjhj-p3jq"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/13015",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=24.0.7, <25.0.0",
-        ">=36.0.7, <37.0.0",
-        ">=42.0.2, <43.0.0",
-        ">=43.0.1"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0087",
       "package": "wasmtime",
       "title": "Wasmtime segfault or unused out-of-sandbox load with `f64x2.splat` operator on Cranelift x86-64",
@@ -2034,41 +1999,6 @@
       "references": [],
       "source": null,
       "url": "https://github.com/bytecodealliance/wasmtime/pull/13011",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=24.0.7, <25.0.0",
-        ">=36.0.7, <37.0.0",
-        ">=42.0.2, <43.0.0",
-        ">=43.0.1"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0091",
-      "package": "wasmtime",
-      "title": "Out-of-bounds write or crash when transcoding component model strings",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-394w-hwhg-8vgm\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-04-09",
-      "aliases": [
-        "CVE-2026-35195",
-        "GHSA-394w-hwhg-8vgm"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/13026",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -2121,40 +2051,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0089",
-      "package": "wasmtime",
-      "title": "Host panic when Winch compiler executes `table.fill`",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-q49f-xg75-m9xw\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-04-09",
-      "aliases": [
-        "CVE-2026-34946",
-        "GHSA-q49f-xg75-m9xw"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:P/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/13010",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=36.0.7, <37.0.0",
-        ">=42.0.2, <43.0.0",
-        ">=43.0.1"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0086",
       "package": "wasmtime",
       "title": "Host data leakage with 64-bit tables and Winch",
@@ -2173,6 +2069,40 @@
       "references": [],
       "source": null,
       "url": "https://github.com/bytecodealliance/wasmtime/pull/13009",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=36.0.7, <37.0.0",
+        ">=42.0.2, <43.0.0",
+        ">=43.0.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0096",
+      "package": "wasmtime",
+      "title": "Miscompiled guest heap access enables sandbox escape on aarch64 Cranelift",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jhxm-h53p-jm7w\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-04-09",
+      "aliases": [
+        "CVE-2026-34971",
+        "GHSA-jhxm-h53p-jm7w"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/13013",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -2223,6 +2153,75 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0094",
+      "package": "wasmtime",
+      "title": "Improperly masked return value from `table.grow` with Winch compiler backend",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f984-pcp8-v2p7\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-04-09",
+      "aliases": [
+        "CVE-2026-35186",
+        "GHSA-f984-pcp8-v2p7"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/13014",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=36.0.7, <37.0.0",
+        ">=42.0.2, <43.0.0",
+        ">=43.0.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0091",
+      "package": "wasmtime",
+      "title": "Out-of-bounds write or crash when transcoding component model strings",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-394w-hwhg-8vgm\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-04-09",
+      "aliases": [
+        "CVE-2026-35195",
+        "GHSA-394w-hwhg-8vgm"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/13026",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=24.0.7, <25.0.0",
+        ">=36.0.7, <37.0.0",
+        ">=42.0.2, <43.0.0",
+        ">=43.0.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0092",
       "package": "wasmtime",
       "title": "Panic when transcoding misaligned component model UTF-16 strings",
@@ -2258,24 +2257,24 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0094",
+      "id": "RUSTSEC-2026-0090",
       "package": "wasmtime",
-      "title": "Improperly masked return value from `table.grow` with Winch compiler backend",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-f984-pcp8-v2p7\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Use-after-free bug after cloning `wasmtime::Linker`",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hfr4-7c6c-48w2\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-04-09",
       "aliases": [
-        "CVE-2026-35186",
-        "GHSA-f984-pcp8-v2p7"
+        "CVE-2026-34983",
+        "GHSA-hfr4-7c6c-48w2"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:L/UI:N/VC:L/VI:L/VA:H/SC:N/SI:N/SA:N",
+      "cvss": "CVSS:4.0/AV:P/AC:H/AT:P/PR:H/UI:A/VC:L/VI:L/VA:L/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/13014",
+      "url": "https://github.com/bytecodealliance/wasmtime/issues/12069",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -2283,33 +2282,33 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=36.0.7, <37.0.0",
-        ">=42.0.2, <43.0.0",
         ">=43.0.1"
       ],
-      "unaffected": []
+      "unaffected": [
+        "<43.0.0"
+      ]
     }
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0096",
+      "id": "RUSTSEC-2026-0085",
       "package": "wasmtime",
-      "title": "Miscompiled guest heap access enables sandbox escape on aarch64 Cranelift",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jhxm-h53p-jm7w\nFor more information see the GitHub-hosted security advisory.",
+      "title": "Panic when lifting `flags` component value",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-m758-wjhj-p3jq\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-04-09",
       "aliases": [
-        "CVE-2026-34971",
-        "GHSA-jhxm-h53p-jm7w"
+        "CVE-2026-34943",
+        "GHSA-m758-wjhj-p3jq"
       ],
       "related": [],
       "collection": "crates",
       "categories": [],
       "keywords": [],
-      "cvss": "CVSS:4.0/AV:N/AC:L/AT:P/PR:L/UI:N/VC:H/VI:H/VA:H/SC:H/SI:H/SA:H",
+      "cvss": "CVSS:4.0/AV:N/AC:H/AT:P/PR:H/UI:A/VC:N/VI:N/VA:H/SC:N/SI:N/SA:N",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/13013",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/13015",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -2317,6 +2316,7 @@
     "affected": null,
     "versions": {
       "patched": [
+        ">=24.0.7, <25.0.0",
         ">=36.0.7, <37.0.0",
         ">=42.0.2, <43.0.0",
         ">=43.0.1"
@@ -2986,39 +2986,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2022-0098",
-      "package": "wasmtime",
-      "title": "Data leakage between instances in the pooling allocator",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wh6w-3828-g9qf.\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2022-11-05",
-      "aliases": [
-        "CVE-2022-39393",
-        "GHSA-wh6w-3828-g9qf"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/commit/2614f2e9d2d36805ead8a8da0fa0c6e0d9e428a0",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=1.0.2, <2.0.0",
-        ">=2.0.2"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2022-0102",
       "package": "wasmtime",
       "title": "Out of bounds read/write with zero-memory-pages configuration",
@@ -3037,6 +3004,39 @@
       "references": [],
       "source": null,
       "url": "https://github.com/bytecodealliance/wasmtime/commit/e60c3742904ccbb3e26da201c9221c38a4981d72",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=1.0.2, <2.0.0",
+        ">=2.0.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2022-0098",
+      "package": "wasmtime",
+      "title": "Data leakage between instances in the pooling allocator",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-wh6w-3828-g9qf.\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2022-11-05",
+      "aliases": [
+        "CVE-2022-39393",
+        "GHSA-wh6w-3828-g9qf"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:N/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/commit/2614f2e9d2d36805ead8a8da0fa0c6e0d9e428a0",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false

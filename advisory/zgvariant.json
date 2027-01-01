@@ -1,0 +1,40 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0751",
+      "package": "zgvariant",
+      "title": "Untrusted data can use up memory, overflow the stack or cause a panic",
+      "description": "In `zgvariant` before 2.1.0, each container in a deserialized `Variant` (`Value` before 2.0.0) holds\na copy of its own signature. So 10 kB of data with nested structures can take up 200 MB of memory.\n\nSome data also aborts the process or causes a panic:\n\n- A signature with very many nested maybes overflows the stack. So does an escape in a string, such\n  as `\"a\\nb\"`, in a `Variant` that is deserialized from JSON.\n- A structure without room for its framing offsets causes a panic. So does the conversion of a\n  `Structure` to a type with more fields, such as a tuple.\n\nIn 2.1.0, the containers share one signature, which can have 255 bytes at most. Malformed data and\nsuch conversions return an error.",
+      "date": "2026-12-31",
+      "aliases": [
+        "GHSA-v9rf-3vmw-55xv"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "gvariant",
+        "serialization"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [
+        "https://github.com/z-galaxy/zgvariant/pull/56"
+      ],
+      "source": null,
+      "url": "https://github.com/z-galaxy/zgvariant/pull/57",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=2.1.0"
+      ],
+      "unaffected": []
+    }
+  }
+]

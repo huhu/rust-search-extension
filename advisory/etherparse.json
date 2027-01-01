@@ -1,51 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0720",
-      "package": "etherparse",
-      "title": "Uninitialized address buffers passed to readers in `ArpPacket::read`",
-      "description": "In affected versions of `etherparse`, `ArpPacket::read` allocates four\nuninitialized `MaybeUninit` address arrays and creates `&mut [u8]` slices to\npass to the caller-supplied `std::io::Read` implementation via `read_exact`.\n\nConstructing `&mut [u8]` over uninitialized memory is undefined behavior, and a\nsafe `Read` implementation that inspects the provided buffer before writing to\nit can observe uninitialized memory. If a reader returns `Ok` without filling\nthe entire buffer, address getters such as `sender_hw_addr()` can also expose\nunwritten bytes.\n\nOnly builds with the default `std` feature calling `ArpPacket::read` are\naffected; `ArpPacket::from_slice` is not affected. The issue is fixed by\nzero-initializing the address buffers before passing them to the reader.",
-      "date": "2026-12-23",
-      "aliases": [
-        "GHSA-65xc-7fgh-9hr8"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "memory-exposure"
-      ],
-      "keywords": [
-        "uninitialized-memory",
-        "arp",
-        "parser"
-      ],
-      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
-      "informational": null,
-      "references": [
-        "https://github.com/JulianSchmid/etherparse/issues/174"
-      ],
-      "source": null,
-      "url": "https://github.com/JulianSchmid/etherparse/pull/185",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        "^0.17.2",
-        "^0.18.4",
-        "^0.19.2",
-        "^0.20.5",
-        ">=0.21.2"
-      ],
-      "unaffected": [
-        "<0.17.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0721",
       "package": "etherparse",
       "title": "Uninitialized or stale bytes exposed during IP fragment reassembly",
@@ -87,6 +42,51 @@
       ],
       "unaffected": [
         "<0.16.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0720",
+      "package": "etherparse",
+      "title": "Uninitialized address buffers passed to readers in `ArpPacket::read`",
+      "description": "In affected versions of `etherparse`, `ArpPacket::read` allocates four\nuninitialized `MaybeUninit` address arrays and creates `&mut [u8]` slices to\npass to the caller-supplied `std::io::Read` implementation via `read_exact`.\n\nConstructing `&mut [u8]` over uninitialized memory is undefined behavior, and a\nsafe `Read` implementation that inspects the provided buffer before writing to\nit can observe uninitialized memory. If a reader returns `Ok` without filling\nthe entire buffer, address getters such as `sender_hw_addr()` can also expose\nunwritten bytes.\n\nOnly builds with the default `std` feature calling `ArpPacket::read` are\naffected; `ArpPacket::from_slice` is not affected. The issue is fixed by\nzero-initializing the address buffers before passing them to the reader.",
+      "date": "2026-12-23",
+      "aliases": [
+        "GHSA-65xc-7fgh-9hr8"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-exposure"
+      ],
+      "keywords": [
+        "uninitialized-memory",
+        "arp",
+        "parser"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:L/UI:N/S:U/C:L/I:N/A:N",
+      "informational": null,
+      "references": [
+        "https://github.com/JulianSchmid/etherparse/issues/174"
+      ],
+      "source": null,
+      "url": "https://github.com/JulianSchmid/etherparse/pull/185",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        "^0.17.2",
+        "^0.18.4",
+        "^0.19.2",
+        "^0.20.5",
+        ">=0.21.2"
+      ],
+      "unaffected": [
+        "<0.17.0"
       ]
     }
   },

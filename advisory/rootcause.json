@@ -1,0 +1,80 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0758",
+      "package": "rootcause",
+      "title": "Data race in `Report::try_into_mutable`",
+      "description": "In affected versions, `Report::try_into_mutable` checks for unique ownership\nusing a relaxed atomic load. This does not synchronize with other threads\ndropping their clones of the report, so accessing the returned report can race\nwith earlier accesses from those threads.\n\nVersions 0.12.2 and 0.13.1 use an acquire load instead.",
+      "date": "2026-12-27",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [
+        "data-race"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rootcause-rs/rootcause/issues/207",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "rootcause::Report::try_into_mutable": [
+          "<0.12.2",
+          ">=0.13.0, <0.13.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.13.1",
+        "<0.13.0, >=0.12.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0757",
+      "package": "rootcause",
+      "title": "Covariant report and attachment types allow type confusion",
+      "description": "In affected versions, `Report` and related types are covariant in their context\nor attachment type. Safe code can use this to write a value of one type and read\nit as another, if the two types only differ in higher-ranked lifetimes, such as\n`fn(&'static str)` and `for<'a> fn(&'a str)`. This can lead to a use-after-free\nin builds without debug assertions.\n\nVersions 0.12.2 and 0.13.1 make the types invariant.",
+      "date": "2026-12-27",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "memory-corruption"
+      ],
+      "keywords": [
+        "variance",
+        "type-confusion"
+      ],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/rootcause-rs/rootcause/issues/206",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.13.1",
+        "<0.13.0, >=0.12.2"
+      ],
+      "unaffected": []
+    }
+  }
+]

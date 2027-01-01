@@ -1,0 +1,151 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0754",
+      "package": "asar",
+      "title": "Links in crafted archives can lead outside the destination folder",
+      "description": "Affected versions of this crate didn't properly check where links lead.\n\n- In 0.3.0, the `asar` command-line tool could create links to files outside the destination folder. Extracting another archive into the same folder wrote through such a link and overwrote the file it points at.\n- `AsarReader::new` followed links in the `.asar.unpacked` folder if the caller passed an `asar_path`. An attacker who supplies that folder together with the archive could make it load any file the user can read.\n\nThe flaws were corrected in 0.3.1 by refusing to extract links that leave the archive, not writing through existing links, and checking that unpacked files are really inside the `.asar.unpacked` folder.\n\n`AsarReader::symlinks()` still returns unchecked targets. Programs that create links from them need to refuse absolute targets and targets with `..`.",
+      "date": "2026-12-31",
+      "aliases": [
+        "GHSA-xwm9-9h77-4frg"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "file-disclosure"
+      ],
+      "keywords": [
+        "symlink",
+        "path-traversal",
+        "archive"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:H/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "asar::AsarReader::new": [
+          ">=0.2.0, <0.3.1"
+        ],
+        "asar::AsarReader::new_from_header": [
+          ">=0.2.0, <0.3.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.3.1"
+      ],
+      "unaffected": [
+        "<0.2.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0753",
+      "package": "asar",
+      "title": "Crafted archives can write and read files outside the intended folder",
+      "description": "Affected versions of this crate didn't check the names of entries in an archive, so a crafted archive could use names like `..` or `../x` to leave its folder.\n\n- Extracting such an archive with the `asar` command-line tool could create or overwrite any file the user can write. Programs that join the paths from `AsarReader::files()` onto a folder themselves have the same problem.\n- Since 0.2.0, `AsarReader::new` could load any file the user can read and return its contents as part of the archive, if the caller passed an `asar_path`.\n\nThe flaw was corrected in 0.3.1 by refusing every entry name that isn't a single plain file name.\n\nReported by Balaji Sangana.",
+      "date": "2026-12-31",
+      "aliases": [
+        "GHSA-8x24-vv43-ggqm"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "file-disclosure"
+      ],
+      "keywords": [
+        "path-traversal",
+        "directory-traversal",
+        "archive"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "asar::AsarReader::new": [
+          "<0.3.1"
+        ],
+        "asar::AsarReader::new_from_header": [
+          "<0.3.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.3.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0755",
+      "package": "asar",
+      "title": "Crafted archives can crash the program or use up all memory",
+      "description": "Reading a crafted archive with an affected version of this crate could:\n\n- panic, because file sizes and offsets were added without overflow checks.\n- abort the program, because a 16-byte file can claim a 4 GiB header, and that much memory was allocated up front.\n- use up all memory. A 423 KB archive with one very long folder name used 4.3 GB.\n\nThe flaws were corrected in 0.3.1 by checking sizes, only allocating memory for data that's really there, no longer copying the header for each level of folders, and limiting paths to 4096 bytes.\n\nPrograms that read untrusted archives should still limit their size. With many files in deeply nested folders, 0.3.1 can use a few hundred times the size of the archive.",
+      "date": "2026-12-31",
+      "aliases": [
+        "GHSA-vc22-xwx5-fq55"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "panic",
+        "memory-exhaustion",
+        "archive"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/Absolucy/asar-rs/commit/fb108b979ce1b53aae6ae57d2772e9bc63285ccb",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "asar::AsarReader::new": [
+          "<0.3.1"
+        ],
+        "asar::AsarReader::new_from_header": [
+          "<0.3.1"
+        ],
+        "asar::Header::read": [
+          "<0.3.1"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=0.3.1"
+      ],
+      "unaffected": []
+    }
+  }
+]

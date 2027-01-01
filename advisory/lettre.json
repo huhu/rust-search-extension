@@ -1,6 +1,76 @@
 [
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0665",
+      "package": "lettre",
+      "title": "Path traversal in `FileTransport::read` allows reading emails outside of its directory",
+      "description": "An attacker who can choose the id given to `FileTransport::read` or\n`AsyncFileTransport::read` can have it read the `.eml` and `.json` files of that\nname anywhere on the file system, like the emails and envelopes that another\nfile transport wrote to another directory.\n\nApplications that don't pass ids from untrusted input to `read` are not\nexposed. `read` is only available with the `file-transport-envelope` feature.",
+      "date": "2026-12-09",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "file-disclosure"
+      ],
+      "keywords": [
+        "file",
+        "path-traversal"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/lettre/lettre/commit/a7e5c9119315e1cde8a0bd0763fec0613afd00a9",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.26"
+      ],
+      "unaffected": [
+        "<0.10.0-beta.1"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0669",
+      "package": "lettre",
+      "title": "Line breaks in SMTP command arguments allow SMTP command injection",
+      "description": "An attacker who controls text that an application passes to an SMTP command,\nlike the argument of `VRFY`, `EXPN` or `HELP`, the `hello_name` of a transport\nor the keyword of a custom `MAIL FROM` or `RCPT TO` parameter, can end the\ncommand with a line break. What follows is read by the server as SMTP commands,\nwhich can be used to send other messages over the same connection.\n\nApplications that don't pass untrusted text to these are not exposed.",
+      "date": "2026-12-09",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "smtp",
+        "injection"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.26"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0666",
       "package": "lettre",
       "title": "Quadratic conversion of line endings allows denial of service",
@@ -34,6 +104,45 @@
       ],
       "unaffected": [
         "<0.10.0-beta.4"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0667",
+      "package": "lettre",
+      "title": "Predictable MIME boundaries on `wasm32-unknown-unknown` allow MIME part injection",
+      "description": "On `wasm32-unknown-unknown` and `wasm64-unknown-unknown` the boundaries of\nmultipart messages are the same in every run. An attacker who can choose the\ntext of one part, like the plain text of a `multipart/alternative`, can end it\nwith the boundary and add parts of their own, like an HTML part that mail\nclients show in place of the real one. Generated `Message-ID`s are the same in\nevery run too.\n\nApplications built for other targets, or that enable the `js` feature of\n`fastrand` themselves, are not exposed.",
+      "date": "2026-12-09",
+      "aliases": [
+        "GHSA-8wxc-r622-4fhx"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "email",
+        "mime",
+        "wasm"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/lettre/lettre/commit/5fe0d818c17b0680139969720bfa40ec0885b8e8",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.26"
+      ],
+      "unaffected": [
+        "<0.11.0"
       ]
     }
   },
@@ -78,139 +187,29 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0669",
+      "id": "RUSTSEC-2026-0565",
       "package": "lettre",
-      "title": "Line breaks in SMTP command arguments allow SMTP command injection",
-      "description": "An attacker who controls text that an application passes to an SMTP command,\nlike the argument of `VRFY`, `EXPN` or `HELP`, the `hello_name` of a transport\nor the keyword of a custom `MAIL FROM` or `RCPT TO` parameter, can end the\ncommand with a line break. What follows is read by the server as SMTP commands,\nwhich can be used to send other messages over the same connection.\n\nApplications that don't pass untrusted text to these are not exposed.",
-      "date": "2026-12-09",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [
-        "smtp",
-        "injection"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/lettre/lettre/commit/7e8c6d78f9a7b2b1ba827a465638f4b0d3b60e82",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.11.26"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0667",
-      "package": "lettre",
-      "title": "Predictable MIME boundaries on `wasm32-unknown-unknown` allow MIME part injection",
-      "description": "On `wasm32-unknown-unknown` and `wasm64-unknown-unknown` the boundaries of\nmultipart messages are the same in every run. An attacker who can choose the\ntext of one part, like the plain text of a `multipart/alternative`, can end it\nwith the boundary and add parts of their own, like an HTML part that mail\nclients show in place of the real one. Generated `Message-ID`s are the same in\nevery run too.\n\nApplications built for other targets, or that enable the `js` feature of\n`fastrand` themselves, are not exposed.",
-      "date": "2026-12-09",
-      "aliases": [
-        "GHSA-8wxc-r622-4fhx"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [
-        "email",
-        "mime",
-        "wasm"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/lettre/lettre/commit/5fe0d818c17b0680139969720bfa40ec0885b8e8",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.11.26"
-      ],
-      "unaffected": [
-        "<0.11.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0665",
-      "package": "lettre",
-      "title": "Path traversal in `FileTransport::read` allows reading emails outside of its directory",
-      "description": "An attacker who can choose the id given to `FileTransport::read` or\n`AsyncFileTransport::read` can have it read the `.eml` and `.json` files of that\nname anywhere on the file system, like the emails and envelopes that another\nfile transport wrote to another directory.\n\nApplications that don't pass ids from untrusted input to `read` are not\nexposed. `read` is only available with the `file-transport-envelope` feature.",
-      "date": "2026-12-09",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "file-disclosure"
-      ],
-      "keywords": [
-        "file",
-        "path-traversal"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/lettre/lettre/commit/a7e5c9119315e1cde8a0bd0763fec0613afd00a9",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.11.26"
-      ],
-      "unaffected": [
-        "<0.10.0-beta.1"
-      ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0560",
-      "package": "lettre",
-      "title": "STARTTLS response injection allows a man-in-the-middle to forge SMTP replies",
-      "description": "A man-in-the-middle can append replies of their own to the cleartext reply to\n`STARTTLS`. The client takes them for the server's replies to the commands it\nthen sends over TLS, so the attacker can, for example, make a message that the\nserver rejected look accepted.\n\nOnly connections upgraded with `STARTTLS` are affected (`Tls::Required` and\n`Tls::Opportunistic`, as set up by `starttls_relay`). Implicit TLS\n(`Tls::Wrapper`, as set up by `relay`) is not.",
+      "title": "Unbounded buffering of an SMTP reply allows a malicious server to exhaust memory",
+      "description": "A malicious or compromised server can send a reply line that never ends, which\nthe client buffers until memory runs out. A reply made of many short lines also\nkeeps a CPU core busy: for a few seconds per reply since 0.11.22, for as long\nas the server wants before it.\n\nApplications that connect only to a trusted server over implicit TLS are not\nexposed; the risk applies to clients that may connect to untrusted servers, or\nthat use `STARTTLS` or no TLS, where a man-in-the-middle can forge the reply.",
       "date": "2026-11-17",
       "aliases": [
-        "GHSA-q3jf-wmp2-47pg"
+        "GHSA-pmvc-x69f-5p9f"
       ],
       "related": [],
       "collection": "crates",
       "categories": [
-        "crypto-failure"
+        "denial-of-service"
       ],
       "keywords": [
         "smtp",
-        "starttls",
-        "tls",
-        "mitm"
+        "memory",
+        "cpu"
       ],
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
+      "cvss": null,
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/lettre/lettre/commit/b404122f1b51cdfa32662661849aa3a22e02af38",
+      "url": "https://github.com/lettre/lettre/commit/075849fb9f2c956202aaaf2ff73e41f995d02f35",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -272,6 +271,43 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0561",
+      "package": "lettre",
+      "title": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
+      "description": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
+      "date": "2026-11-17",
+      "aliases": [],
+      "related": [
+        "RUSTSEC-2021-0069"
+      ],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "smtp",
+        "smuggling",
+        "injection"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.11.24"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0564",
       "package": "lettre",
       "title": "Panic on a mailbox display name containing CR or LF allows denial of service",
@@ -309,29 +345,30 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0565",
+      "id": "RUSTSEC-2026-0560",
       "package": "lettre",
-      "title": "Unbounded buffering of an SMTP reply allows a malicious server to exhaust memory",
-      "description": "A malicious or compromised server can send a reply line that never ends, which\nthe client buffers until memory runs out. A reply made of many short lines also\nkeeps a CPU core busy: for a few seconds per reply since 0.11.22, for as long\nas the server wants before it.\n\nApplications that connect only to a trusted server over implicit TLS are not\nexposed; the risk applies to clients that may connect to untrusted servers, or\nthat use `STARTTLS` or no TLS, where a man-in-the-middle can forge the reply.",
+      "title": "STARTTLS response injection allows a man-in-the-middle to forge SMTP replies",
+      "description": "A man-in-the-middle can append replies of their own to the cleartext reply to\n`STARTTLS`. The client takes them for the server's replies to the commands it\nthen sends over TLS, so the attacker can, for example, make a message that the\nserver rejected look accepted.\n\nOnly connections upgraded with `STARTTLS` are affected (`Tls::Required` and\n`Tls::Opportunistic`, as set up by `starttls_relay`). Implicit TLS\n(`Tls::Wrapper`, as set up by `relay`) is not.",
       "date": "2026-11-17",
       "aliases": [
-        "GHSA-pmvc-x69f-5p9f"
+        "GHSA-q3jf-wmp2-47pg"
       ],
       "related": [],
       "collection": "crates",
       "categories": [
-        "denial-of-service"
+        "crypto-failure"
       ],
       "keywords": [
         "smtp",
-        "memory",
-        "cpu"
+        "starttls",
+        "tls",
+        "mitm"
       ],
-      "cvss": null,
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:L",
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/lettre/lettre/commit/075849fb9f2c956202aaaf2ff73e41f995d02f35",
+      "url": "https://github.com/lettre/lettre/commit/b404122f1b51cdfa32662661849aa3a22e02af38",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -381,43 +418,6 @@
       "unaffected": [
         "<0.11.0"
       ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0561",
-      "package": "lettre",
-      "title": "Missing dot-stuffing after a bare LF or CR allows SMTP command injection",
-      "description": "Someone who controls the content of a message with bare LF or CR line endings\ncan end it early with `\\n.\\n` on a server that takes a bare LF for a line\nending. What follows is read by the server as SMTP commands, which can be used\nto send other messages over the same authenticated connection.\n\nThis affects messages passed to `send_raw`, and message bodies that are sent\nwithout being encoded. The LF line endings of a `String` body are converted to\nCRLF before it is sent.",
-      "date": "2026-11-17",
-      "aliases": [],
-      "related": [
-        "RUSTSEC-2021-0069"
-      ],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [
-        "smtp",
-        "smuggling",
-        "injection"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/lettre/lettre/commit/3d9a6e6a467c6ce00bd39ada6aa1a00e57540a1d",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.11.24"
-      ],
-      "unaffected": []
     }
   },
   {

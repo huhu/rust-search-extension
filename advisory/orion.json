@@ -1,45 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0710",
-      "package": "orion",
-      "title": "LLVM introduces timing-vulnerable optimizations in ML-DSA's FieldElement decompose",
-      "description": "## Summary\n\nLLVM introduces conditional jumps in the ML-DSA `FieldElement::decompose()` logic. This can leak information about the signing key.\n\n## Impact\n\nThe variable-time jumps have been observed for ML-DSA on `x86_64-unknown-linux-gnu`.\n\nThe leakage this LLVM optimization introduces could enable recovery of cryptographic secrets. The practicality of exploiting the leakage depends on the compiler, target CPU used and how \"close\" to the process using the vulnerable functions the attacker is.\n\n## Resolution\n\nUpgrade to `v0.18.2`. `FieldElement::decompose()` has been re-written to take conditional-move/jump ops availability into account.",
-      "date": "2026-12-19",
-      "aliases": [
-        "GHSA-43q9-cfqw-qrgw"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "crypto-failure"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/orion-rs/orion/commit/049ed2088516f1eabfe738c916ce620ca1ed151b",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [
-        "x86_64"
-      ],
-      "os": [],
-      "functions": {}
-    },
-    "versions": {
-      "patched": [
-        ">=0.18.2"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0705",
       "package": "orion",
       "title": "Variable-time conditional-select for X25519 on some platforms",
@@ -69,6 +30,45 @@
         "powerpc64",
         "s390x",
         "riscv32"
+      ],
+      "os": [],
+      "functions": {}
+    },
+    "versions": {
+      "patched": [
+        ">=0.18.2"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0710",
+      "package": "orion",
+      "title": "LLVM introduces timing-vulnerable optimizations in ML-DSA's FieldElement decompose",
+      "description": "## Summary\n\nLLVM introduces conditional jumps in the ML-DSA `FieldElement::decompose()` logic. This can leak information about the signing key.\n\n## Impact\n\nThe variable-time jumps have been observed for ML-DSA on `x86_64-unknown-linux-gnu`.\n\nThe leakage this LLVM optimization introduces could enable recovery of cryptographic secrets. The practicality of exploiting the leakage depends on the compiler, target CPU used and how \"close\" to the process using the vulnerable functions the attacker is.\n\n## Resolution\n\nUpgrade to `v0.18.2`. `FieldElement::decompose()` has been re-written to take conditional-move/jump ops availability into account.",
+      "date": "2026-12-19",
+      "aliases": [
+        "GHSA-43q9-cfqw-qrgw"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/orion-rs/orion/commit/049ed2088516f1eabfe738c916ce620ca1ed151b",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [
+        "x86_64"
       ],
       "os": [],
       "functions": {}

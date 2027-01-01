@@ -36,41 +36,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0656",
-      "package": "starship",
-      "title": "Starship Rust module can execute a compiler path controlled by a project",
-      "description": "When rendering the Rust module, Starship used the channel from a project's `rust-toolchain` or `rust-toolchain.toml` to construct a path to `rustc` without validating the channel as a toolchain name. A project could redirect that path to another executable. Rendering the prompt in the project could then run the executable with the prompt user's privileges.\n\nStarship 1.28.0 validates toolchain names and rejects path-based values before using them to locate a compiler.\n\nReported by [hgrgr](https://github.com/hgrgr). Fix developed by [davidkna](https://github.com/davidkna).",
-      "date": "2026-12-06",
-      "aliases": [
-        "GHSA-r2hw-7cvg-2mf3"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "code-execution"
-      ],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/starship/starship/commit/cd5e59797665e41b650be3fa66cea15dcda9c3d0",
-      "withdrawn": null,
-      "license": "CC-BY-4.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=1.28.0"
-      ],
-      "unaffected": [
-        "<1.10.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0652",
       "package": "starship",
       "title": "Starship Git status can trigger lazy fetching in an untrusted repository",
@@ -101,6 +66,41 @@
       ],
       "unaffected": [
         "<1.23.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0656",
+      "package": "starship",
+      "title": "Starship Rust module can execute a compiler path controlled by a project",
+      "description": "When rendering the Rust module, Starship used the channel from a project's `rust-toolchain` or `rust-toolchain.toml` to construct a path to `rustc` without validating the channel as a toolchain name. A project could redirect that path to another executable. Rendering the prompt in the project could then run the executable with the prompt user's privileges.\n\nStarship 1.28.0 validates toolchain names and rejects path-based values before using them to locate a compiler.\n\nReported by [hgrgr](https://github.com/hgrgr). Fix developed by [davidkna](https://github.com/davidkna).",
+      "date": "2026-12-06",
+      "aliases": [
+        "GHSA-r2hw-7cvg-2mf3"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "code-execution"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:H/I:H/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/starship/starship/commit/cd5e59797665e41b650be3fa66cea15dcda9c3d0",
+      "withdrawn": null,
+      "license": "CC-BY-4.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=1.28.0"
+      ],
+      "unaffected": [
+        "<1.10.0"
       ]
     }
   },
@@ -139,6 +139,39 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0655",
+      "package": "starship",
+      "title": "Starship package metadata reads can consume unbounded memory",
+      "description": "When rendering the package module, Starship could follow a symlink in project metadata and read its target into memory without a size limit. On Unix, a target that continuously supplies data can prevent prompt rendering from completing and exhaust memory. The report confirmed the behavior on Unix. Windows was not assessed.\n\nStarship 1.27.0 bounds metadata reads. The earliest published beta already used unbounded reads for package metadata.\n\nReported by [miguelcsx](https://github.com/miguelcsx). Fix developed by [davidkna](https://github.com/davidkna).",
+      "date": "2026-10-17",
+      "aliases": [
+        "GHSA-x486-6jjc-phfp"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/starship/starship/commit/187e183ab6441abfb88f46349f03a504b7f64ee6",
+      "withdrawn": null,
+      "license": "CC-BY-4.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=1.27.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0653",
       "package": "starship",
       "title": "Starship Git commands bypass repository ownership checks",
@@ -170,39 +203,6 @@
       "unaffected": [
         "<1.1.0"
       ]
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0655",
-      "package": "starship",
-      "title": "Starship package metadata reads can consume unbounded memory",
-      "description": "When rendering the package module, Starship could follow a symlink in project metadata and read its target into memory without a size limit. On Unix, a target that continuously supplies data can prevent prompt rendering from completing and exhaust memory. The report confirmed the behavior on Unix. Windows was not assessed.\n\nStarship 1.27.0 bounds metadata reads. The earliest published beta already used unbounded reads for package metadata.\n\nReported by [miguelcsx](https://github.com/miguelcsx). Fix developed by [davidkna](https://github.com/davidkna).",
-      "date": "2026-10-17",
-      "aliases": [
-        "GHSA-x486-6jjc-phfp"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "denial-of-service"
-      ],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:L/AC:L/PR:N/UI:R/S:U/C:N/I:N/A:H",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/starship/starship/commit/187e183ab6441abfb88f46349f03a504b7f64ee6",
-      "withdrawn": null,
-      "license": "CC-BY-4.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=1.27.0"
-      ],
-      "unaffected": []
     }
   },
   {

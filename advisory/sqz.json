@@ -1,39 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0617",
-      "package": "sqz",
-      "title": "Improper quoting of command arguments in hints enables command injection",
-      "description": "`sq` emits hints, which can include a suggested command that the user can run.\nSome hints are derived from the input and thus can partially be influenced by an\nattacker.  Because the quoting was not careful enough, it was possible to craft\na user ID that would be used in the command and when the hint is copy and pasted\nwould execute arbitrary commands.  Consider the user ID `$(touch /tmp/pwned)`.\nIf the corresponding certificate is not considered authenticated and the user\nruns `sq verify` on a message signed by that certificate, `sq` would show:\n\n```\nHint: After checking that FINGERPRINT belongs to $(touch /tmp/pwned),\n      you can mark it as authenticated using:\n\n$ sq pki link add --cert=FINGERPRINT --userid=\"$(touch /tmp/pwned)\"\n```\n\nIf the user copy and pasted the command, then most shells would create the file\n`/tmp/pwned`.\n\nThis was fixed by improving the argument quoting.",
-      "date": "2026-11-27",
-      "aliases": [
-        "CVE-2026-121479"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.2.0"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0616",
       "package": "sqz",
       "title": "Unescaped control characters in user IDs enable terminal output spoofing",
@@ -78,6 +45,39 @@
       "related": [],
       "collection": "crates",
       "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://gitlab.com/sequoia-pgp/sequoia-sq/-/blob/sqz/v0.2.0/lib/NEWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.2.0"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0617",
+      "package": "sqz",
+      "title": "Improper quoting of command arguments in hints enables command injection",
+      "description": "`sq` emits hints, which can include a suggested command that the user can run.\nSome hints are derived from the input and thus can partially be influenced by an\nattacker.  Because the quoting was not careful enough, it was possible to craft\na user ID that would be used in the command and when the hint is copy and pasted\nwould execute arbitrary commands.  Consider the user ID `$(touch /tmp/pwned)`.\nIf the corresponding certificate is not considered authenticated and the user\nruns `sq verify` on a message signed by that certificate, `sq` would show:\n\n```\nHint: After checking that FINGERPRINT belongs to $(touch /tmp/pwned),\n      you can mark it as authenticated using:\n\n$ sq pki link add --cert=FINGERPRINT --userid=\"$(touch /tmp/pwned)\"\n```\n\nIf the user copy and pasted the command, then most shells would create the file\n`/tmp/pwned`.\n\nThis was fixed by improving the argument quoting.",
+      "date": "2026-11-27",
+      "aliases": [
+        "CVE-2026-121479"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
       "keywords": [],
       "cvss": null,
       "informational": null,

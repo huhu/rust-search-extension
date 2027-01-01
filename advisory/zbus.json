@@ -1,6 +1,46 @@
 [
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0752",
+      "package": "zbus",
+      "title": "A deadlock can stop a D-Bus service from answering calls",
+      "description": "Affected versions of `zbus` lock the tree of a service's objects while they wait for one of its\ninterfaces, for example to read its properties. If a method of this interface registers or\nunregisters an object at that moment, it waits for the tree. Both then wait forever, and the service\nanswers no more calls until it's restarted.\n\nOnly services are affected, and only if they register, unregister or look up objects while they\nanswer calls. On a system bus, any local user who may introspect such a service or get its\nproperties can cause the deadlock, even if the service runs as root.\n\nFixed versions don't lock the tree while they wait for an interface. There is no fix for `zbus` 4\nand earlier. The GitHub advisory has rules that a service can follow to avoid the deadlock.",
+      "date": "2026-12-31",
+      "aliases": [
+        "GHSA-jpqc-cvpm-8cx4"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "dbus",
+        "ipc",
+        "deadlock"
+      ],
+      "cvss": "CVSS:3.1/AV:L/AC:L/PR:L/UI:N/S:U/C:N/I:N/A:H",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/z-galaxy/zbus/pull/2301",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        "^5.19.3",
+        ">=6.12.0"
+      ],
+      "unaffected": [
+        "<2.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0740",
       "package": "zbus",
       "title": "One message can cut a program off from D-Bus or use up its memory",

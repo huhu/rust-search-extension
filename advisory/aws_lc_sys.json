@@ -122,47 +122,6 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0047",
-      "package": "aws-lc-sys",
-      "title": "PKCS7_verify Signature Validation Bypass in AWS-LC",
-      "description": "Improper signature validation in `PKCS7_verify()` in AWS-LC allows an\nunauthenticated user to bypass signature verification when processing PKCS7\nobjects with Authenticated Attributes.\n\nCustomers of AWS services do not need to take action. `aws-lc-sys` contains\ncode from AWS-LC. Applications using `aws-lc-sys` should upgrade to the most\nrecent release of `aws-lc-sys`.\n\nThere is no workaround; applications using `aws-lc-sys` should upgrade to the \nmost recent release of `aws-lc-sys`.",
-      "date": "2026-03-02",
-      "aliases": [
-        "CVE-2026-3338",
-        "GHSA-hfpc-8r3f-gw53",
-        "GHSA-jchq-39cv-q4wj"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "crypto-failure"
-      ],
-      "keywords": [
-        "pkcs7",
-        "signature-verification",
-        "bypass"
-      ],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://aws.amazon.com/security/security-bulletins/2026-005-AWS",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.38.0"
-      ],
-      "unaffected": [
-        "<0.24.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0045",
       "package": "aws-lc-sys",
       "title": "Timing Side-Channel in AES-CCM Tag Verification in AWS-LC",
@@ -199,6 +158,47 @@
       ],
       "unaffected": [
         "<0.14.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0047",
+      "package": "aws-lc-sys",
+      "title": "PKCS7_verify Signature Validation Bypass in AWS-LC",
+      "description": "Improper signature validation in `PKCS7_verify()` in AWS-LC allows an\nunauthenticated user to bypass signature verification when processing PKCS7\nobjects with Authenticated Attributes.\n\nCustomers of AWS services do not need to take action. `aws-lc-sys` contains\ncode from AWS-LC. Applications using `aws-lc-sys` should upgrade to the most\nrecent release of `aws-lc-sys`.\n\nThere is no workaround; applications using `aws-lc-sys` should upgrade to the \nmost recent release of `aws-lc-sys`.",
+      "date": "2026-03-02",
+      "aliases": [
+        "CVE-2026-3338",
+        "GHSA-hfpc-8r3f-gw53",
+        "GHSA-jchq-39cv-q4wj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "pkcs7",
+        "signature-verification",
+        "bypass"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://aws.amazon.com/security/security-bulletins/2026-005-AWS",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.38.0"
+      ],
+      "unaffected": [
+        "<0.24.0"
       ]
     }
   }

@@ -1,75 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0629",
-      "package": "wasmtime-wasi-http",
-      "title": "wasi-http p2: body writes past Content-Length fail but are still sent",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w2v8-7333-jx5p\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
-      "aliases": [
-        "GHSA-w2v8-7333-jx5p"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15573",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=36.0.24, <37.0.0",
-        ">=48.0.11, <49.0.0",
-        ">=50.0.4, <51.0.0",
-        ">=51.0.1"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0632",
-      "package": "wasmtime-wasi-http",
-      "title": "wasi-http p3: guest body shorter than content-length can end without error",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hp5q-cm98-8mcj\nFor more information see the GitHub-hosted security advisory.",
-      "date": "2026-12-04",
-      "aliases": [
-        "GHSA-hp5q-cm98-8mcj"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/15580",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=48.0.11, <49.0.0",
-        ">=50.0.4, <51.0.0",
-        ">=51.0.1"
-      ],
-      "unaffected": [
-        "<46.0.0"
-      ]
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0631",
       "package": "wasmtime-wasi-http",
       "title": "wasmtime-wasi-http: Guest setting many header names can result in host panic in hyper",
@@ -137,6 +68,75 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0632",
+      "package": "wasmtime-wasi-http",
+      "title": "wasi-http p3: guest body shorter than content-length can end without error",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-hp5q-cm98-8mcj\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
+      "aliases": [
+        "GHSA-hp5q-cm98-8mcj"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15580",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=48.0.11, <49.0.0",
+        ">=50.0.4, <51.0.0",
+        ">=51.0.1"
+      ],
+      "unaffected": [
+        "<46.0.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0629",
+      "package": "wasmtime-wasi-http",
+      "title": "wasi-http p2: body writes past Content-Length fail but are still sent",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-w2v8-7333-jx5p\nFor more information see the GitHub-hosted security advisory.",
+      "date": "2026-12-04",
+      "aliases": [
+        "GHSA-w2v8-7333-jx5p"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:N/I:L/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/15573",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=36.0.24, <37.0.0",
+        ">=48.0.11, <49.0.0",
+        ">=50.0.4, <51.0.0",
+        ">=51.0.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0421",
       "package": "wasmtime-wasi-http",
       "title": "wasi-http p2: outgoing content-length can be invalid or not match body",
@@ -171,14 +171,14 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0377",
+      "id": "RUSTSEC-2026-0376",
       "package": "wasmtime-wasi-http",
-      "title": "`wasi-http` p3: forwarded trailers aren't checked against `is_forbidden_header` hook",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jxcf-8qw5-5c33\nFor more information see the GitHub-hosted security advisory.",
+      "title": "`wasi-http`: Guests can add conflicting content lengths to messages",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-r8xh-cgf7-392j\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-19",
       "aliases": [
-        "CVE-2026-121440",
-        "GHSA-jxcf-8qw5-5c33"
+        "CVE-2026-121441",
+        "GHSA-r8xh-cgf7-392j"
       ],
       "related": [],
       "collection": "crates",
@@ -188,7 +188,7 @@
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14823",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14824",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -196,12 +196,11 @@
     "affected": null,
     "versions": {
       "patched": [
+        ">=36.0.19, <37.0.0",
         ">=48.0.7, <49.0.0",
         ">=49.0.4"
       ],
-      "unaffected": [
-        "<46.0.0"
-      ]
+      "unaffected": []
     }
   },
   {
@@ -241,14 +240,14 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0376",
+      "id": "RUSTSEC-2026-0377",
       "package": "wasmtime-wasi-http",
-      "title": "`wasi-http`: Guests can add conflicting content lengths to messages",
-      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-r8xh-cgf7-392j\nFor more information see the GitHub-hosted security advisory.",
+      "title": "`wasi-http` p3: forwarded trailers aren't checked against `is_forbidden_header` hook",
+      "description": "This is an entry in the RustSec database for the Wasmtime security advisory\nlocated at\nhttps://github.com/bytecodealliance/wasmtime/security/advisories/GHSA-jxcf-8qw5-5c33\nFor more information see the GitHub-hosted security advisory.",
       "date": "2026-10-19",
       "aliases": [
-        "CVE-2026-121441",
-        "GHSA-r8xh-cgf7-392j"
+        "CVE-2026-121440",
+        "GHSA-jxcf-8qw5-5c33"
       ],
       "related": [],
       "collection": "crates",
@@ -258,7 +257,7 @@
       "informational": null,
       "references": [],
       "source": null,
-      "url": "https://github.com/bytecodealliance/wasmtime/pull/14824",
+      "url": "https://github.com/bytecodealliance/wasmtime/pull/14823",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -266,11 +265,12 @@
     "affected": null,
     "versions": {
       "patched": [
-        ">=36.0.19, <37.0.0",
         ">=48.0.7, <49.0.0",
         ">=49.0.4"
       ],
-      "unaffected": []
+      "unaffected": [
+        "<46.0.0"
+      ]
     }
   },
   {

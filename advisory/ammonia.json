@@ -1,6 +1,54 @@
 [
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0756",
+      "package": "ammonia",
+      "title": "Panic via deeply nested CSS in the `style` attribute",
+      "description": "Versions of `ammonia` from 4.2.0 and before 4.2.9, when configured with\n`filter_style_properties` and sanitizing an allowed `style` attribute, could\nbe made to panic on untrusted input.\n\nIn 4.2.0, `ammonia` upgraded its `cssparser` dependency to 0.38.0. That\nversion of `cssparser` introduced a new parse-error variant,\n`BasicParseErrorKind::TooManyNestedBlocks`, returned once CSS nesting\nexceeds `cssparser`'s internal nesting limit (75 levels). The match\nstatement in `filter_style_attribute` (`src/style.rs`) did not have an arm\nfor this new error kind and fell through to an `unreachable!()`, which\npanics the current thread whenever it is hit.\n\nAn application that allows the `style` attribute with\n`filter_style_properties` enabled and sanitizes attacker-controlled HTML\ncan be made to panic its sanitization thread/process by supplying a\n`style` attribute value containing more than ~75 nested CSS blocks (for\nexample, deeply nested `:is(...)` / function-style nesting). This is a\ncrash-only (availability) issue: there is no confidentiality or integrity\nimpact, and the default `Builder` configuration (which does not enable\n`filter_style_properties`) is not affected.\n\nDepending on the embedding application's panic strategy and thread model,\nthis may be recoverable (e.g. an isolated worker thread under the default\n`panic = \"unwind\"` profile) or may abort the whole process (under\n`panic = \"abort\"`).\n\nFixed in ammonia 4.2.9.",
+      "date": "2026-12-31",
+      "aliases": [
+        "CVE-2026-163707"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "denial-of-service"
+      ],
+      "keywords": [
+        "dos",
+        "panic",
+        "css",
+        "style-attribute"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:N/A:L",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://www.cve.org/CVERecord?id=CVE-2026-163707",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "ammonia::style::filter_style_attribute": [
+          "<4.2.9"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=4.2.9"
+      ],
+      "unaffected": [
+        "<4.2.0"
+      ]
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0716",
       "package": "ammonia",
       "title": "Incorrect handling of namespaces on `set` tag leads to XSS",

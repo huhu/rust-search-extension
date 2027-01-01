@@ -1,0 +1,39 @@
+[
+  {
+    "advisory": {
+      "id": "RUSTSEC-2027-0001",
+      "package": "paypal-rs",
+      "title": "Unescaped ids let untrusted input change the PayPal endpoint of a request",
+      "description": "Affected versions put ids, such as the order id of `CaptureOrder`, into the url of a request without escaping them. An id\nthat contains `../` or `?` sends the request to a different endpoint of the PayPal API, with the credentials of the\napplication.\n\nApplications are affected if they pass an id to the crate that a user can change. This is common for the order id, which\nPayPal adds to the address that the buyer's browser returns to. In the worst case, a request that was meant to capture an\norder performs another action on the account, such as a refund.\n\nThe flaw was corrected by escaping every id. Applications that cannot upgrade should check that ids from outside consist of\nletters and digits only.",
+      "date": "2027-01-01",
+      "aliases": [
+        "GHSA-gf42-7pv2-hvwf"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [
+        "path-traversal",
+        "url",
+        "payment"
+      ],
+      "cvss": "CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:N/I:H/A:N",
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/edg-l/paypal-rs/commit/70e0e4de7d868ecaeddd7df5f4b43abbfe022ab4",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.5.1"
+      ],
+      "unaffected": []
+    }
+  }
+]

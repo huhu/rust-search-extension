@@ -40,6 +40,117 @@
   },
   {
     "advisory": {
+      "id": "RUSTSEC-2026-0136",
+      "package": "diesel",
+      "title": "Command injection in Diesel's implementation of `COPY FROM`/`COPY TO`",
+      "description": "Diesel allows users to configure various options for PostgreSQL's `COPY FROM` and `COPY TO` statements. These configurations are partially provided as strings or characters. \n\nDiesel did not check if any these user-provided options contain a quote character `'`, which can lead to the injection of additional options in the current `COPY FROM`/`COPY TO` statement. \n\nThis vulnerability affects any user of `COPY FROM`/`COPY TO` that passes user-provided input to any of the affected functions. It can result in modifications of options in the current statement, but it is not possible inject additional statements.\n\n## Mitigation\n\nThe preferred mitigation to the outlined problem is to update to Diesel version 2.3.8 or newer, which includes fixes for the problem.\n\n## Resolution\n\nDiesel now correctly escapes any quotes contained in the provided arguments.",
+      "date": "2026-04-24",
+      "aliases": [
+        "GHSA-m9p2-fxp5-v3fp"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "format-injection"
+      ],
+      "keywords": [],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/diesel-rs/diesel/pull/5042",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "diesel::pg::CopyFromQuery::with_default": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyFromQuery::with_delimiter": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyFromQuery::with_escape": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyFromQuery::with_null": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyFromQuery::with_quote": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyToQuery::with_delimiter": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyToQuery::with_escape": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyToQuery::with_null": [
+          "<2.3.8"
+        ],
+        "diesel::pg::CopyToQuery::with_quote": [
+          "<2.3.8"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=2.3.8"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0134",
+      "package": "diesel",
+      "title": "Unsound access to padding bytes while serializing date/time values using the Mysql backend",
+      "description": "Diesel relies on libmysqlclient for interacting with Mysql compatible databases. This library requires to provide date/time values according to the byte layout of their `MYSQL_TIME` type.\n\nDiesel replicated this type as `#[repr(C)]` struct, populated all the fields of this struct and then casted this value to an array of bytes. As this cast exposes padding bytes contained in this struct, this is undefined behaviour.\n\nThis vulnerability affects any user serializing date/time values using the Mysql backend.\n\n## Mitigation\n\nThe preferred mitigation to the outlined problem is to update to Diesel version 2.3.8 or newer, which includes fixes for the problem.\n\n## Resolution\n\nDiesel now manually serializes the relevant data without accessing the padding bytes.",
+      "date": "2026-04-24",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unsound",
+      "references": [],
+      "source": null,
+      "url": "https://github.com/diesel-rs/diesel/pull/5042",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": {
+      "arch": [],
+      "os": [],
+      "functions": {
+        "diesel::serialize::ToSql<Date,Mysql>": [
+          "<2.3.8"
+        ],
+        "diesel::serialize::ToSql<DateTime,Mysql>": [
+          "<2.3.8"
+        ],
+        "diesel::serialize::ToSql<Time,Mysql>": [
+          "<2.3.8"
+        ],
+        "diesel::serialize::ToSql<Timestamp,Mysql>": [
+          "<2.3.8"
+        ]
+      }
+    },
+    "versions": {
+      "patched": [
+        ">=2.3.8"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
       "id": "RUSTSEC-2026-0135",
       "package": "diesel",
       "title": "Unsound transmute while debug/display printing batch Insert statements in Diesel's SQLite backend",
@@ -103,117 +214,6 @@
       "os": [],
       "functions": {
         "diesel::sqlite::SqliteAggregate": [
-          "<2.3.8"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        ">=2.3.8"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0134",
-      "package": "diesel",
-      "title": "Unsound access to padding bytes while serializing date/time values using the Mysql backend",
-      "description": "Diesel relies on libmysqlclient for interacting with Mysql compatible databases. This library requires to provide date/time values according to the byte layout of their `MYSQL_TIME` type.\n\nDiesel replicated this type as `#[repr(C)]` struct, populated all the fields of this struct and then casted this value to an array of bytes. As this cast exposes padding bytes contained in this struct, this is undefined behaviour.\n\nThis vulnerability affects any user serializing date/time values using the Mysql backend.\n\n## Mitigation\n\nThe preferred mitigation to the outlined problem is to update to Diesel version 2.3.8 or newer, which includes fixes for the problem.\n\n## Resolution\n\nDiesel now manually serializes the relevant data without accessing the padding bytes.",
-      "date": "2026-04-24",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": null,
-      "informational": "unsound",
-      "references": [],
-      "source": null,
-      "url": "https://github.com/diesel-rs/diesel/pull/5042",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "diesel::serialize::ToSql<Date,Mysql>": [
-          "<2.3.8"
-        ],
-        "diesel::serialize::ToSql<DateTime,Mysql>": [
-          "<2.3.8"
-        ],
-        "diesel::serialize::ToSql<Time,Mysql>": [
-          "<2.3.8"
-        ],
-        "diesel::serialize::ToSql<Timestamp,Mysql>": [
-          "<2.3.8"
-        ]
-      }
-    },
-    "versions": {
-      "patched": [
-        ">=2.3.8"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0136",
-      "package": "diesel",
-      "title": "Command injection in Diesel's implementation of `COPY FROM`/`COPY TO`",
-      "description": "Diesel allows users to configure various options for PostgreSQL's `COPY FROM` and `COPY TO` statements. These configurations are partially provided as strings or characters. \n\nDiesel did not check if any these user-provided options contain a quote character `'`, which can lead to the injection of additional options in the current `COPY FROM`/`COPY TO` statement. \n\nThis vulnerability affects any user of `COPY FROM`/`COPY TO` that passes user-provided input to any of the affected functions. It can result in modifications of options in the current statement, but it is not possible inject additional statements.\n\n## Mitigation\n\nThe preferred mitigation to the outlined problem is to update to Diesel version 2.3.8 or newer, which includes fixes for the problem.\n\n## Resolution\n\nDiesel now correctly escapes any quotes contained in the provided arguments.",
-      "date": "2026-04-24",
-      "aliases": [
-        "GHSA-m9p2-fxp5-v3fp"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "format-injection"
-      ],
-      "keywords": [],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/diesel-rs/diesel/pull/5042",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": {
-      "arch": [],
-      "os": [],
-      "functions": {
-        "diesel::pg::CopyFromQuery::with_default": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyFromQuery::with_delimiter": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyFromQuery::with_escape": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyFromQuery::with_null": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyFromQuery::with_quote": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyToQuery::with_delimiter": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyToQuery::with_escape": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyToQuery::with_null": [
-          "<2.3.8"
-        ],
-        "diesel::pg::CopyToQuery::with_quote": [
           "<2.3.8"
         ]
       }

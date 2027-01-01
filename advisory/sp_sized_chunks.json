@@ -1,33 +1,6 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0270",
-      "package": "sp-sized-chunks",
-      "title": "`sp-sized-chunks` is unmaintained",
-      "description": "The `sp-sized-chunks` crate is a fork of `sized-chunks`. Its repository is archived and the crate is no longer maintained. Users should migrate to [`imbl-sized-chunks`](https://crates.io/crates/imbl-sized-chunks), a maintained fork.",
-      "date": "2026-08-11",
-      "aliases": [],
-      "related": [],
-      "collection": "crates",
-      "categories": [],
-      "keywords": [],
-      "cvss": null,
-      "informational": "unmaintained",
-      "references": [],
-      "source": null,
-      "url": null,
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
       "id": "RUSTSEC-2026-0254",
       "package": "sp-sized-chunks",
       "title": "Panic-safety unsoundness in `Chunk` and `InlineArray` (use-after-free / double-free)",
@@ -72,6 +45,33 @@
         ]
       }
     },
+    "versions": {
+      "patched": [],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0270",
+      "package": "sp-sized-chunks",
+      "title": "`sp-sized-chunks` is unmaintained",
+      "description": "The `sp-sized-chunks` crate is a fork of `sized-chunks`. Its repository is archived and the crate is no longer maintained. Users should migrate to [`imbl-sized-chunks`](https://crates.io/crates/imbl-sized-chunks), a maintained fork.",
+      "date": "2026-08-11",
+      "aliases": [],
+      "related": [],
+      "collection": "crates",
+      "categories": [],
+      "keywords": [],
+      "cvss": null,
+      "informational": "unmaintained",
+      "references": [],
+      "source": null,
+      "url": null,
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
     "versions": {
       "patched": [],
       "unaffected": []

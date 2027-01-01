@@ -1,15 +1,15 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2021-0109",
+      "id": "RUSTSEC-2021-0108",
       "package": "ckb",
-      "title": "Process crashes when the cell used as DepGroup is not alive",
-      "description": "It's easy to create a malign transaction which uses the dead cell as the DepGroup in the DepCells. The transaction can crash all the receiving nodes.",
+      "title": "Remote memory exhaustion in ckb",
+      "description": "In the ckb sync protocol, SyncState maintains a HashMap called 'misbehavior' that keeps a score of a peer's violations of the protocol. This HashMap is keyed to PeerIndex (an alias for SessionId), and entries are never removed from it. SessionId is an integer that increases monotonically with every new connection.\n\nA remote attacker can manipulate this HashMap to grow forever, resulting in degraded performance and ultimately a panic on allocation failure or being killed by the OS, depending on the platform.\n\nThis is a critical severity security bug. It could be exploited to create a targeted or network-wide denial of service, to reduce the hash power of the network as part of a 51% attack, and perhaps in other creative ways.",
       "date": "2021-07-25",
       "aliases": [
-        "CVE-2021-45700",
-        "GHSA-45p7-c959-rgcm",
-        "GHSA-cw98-cx2m-9qqg"
+        "CVE-2021-45699",
+        "GHSA-2969-8hh9-57jc",
+        "GHSA-48vq-8jqv-gm6f"
       ],
       "related": [],
       "collection": "crates",
@@ -34,15 +34,15 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2021-0108",
+      "id": "RUSTSEC-2021-0109",
       "package": "ckb",
-      "title": "Remote memory exhaustion in ckb",
-      "description": "In the ckb sync protocol, SyncState maintains a HashMap called 'misbehavior' that keeps a score of a peer's violations of the protocol. This HashMap is keyed to PeerIndex (an alias for SessionId), and entries are never removed from it. SessionId is an integer that increases monotonically with every new connection.\n\nA remote attacker can manipulate this HashMap to grow forever, resulting in degraded performance and ultimately a panic on allocation failure or being killed by the OS, depending on the platform.\n\nThis is a critical severity security bug. It could be exploited to create a targeted or network-wide denial of service, to reduce the hash power of the network as part of a 51% attack, and perhaps in other creative ways.",
+      "title": "Process crashes when the cell used as DepGroup is not alive",
+      "description": "It's easy to create a malign transaction which uses the dead cell as the DepGroup in the DepCells. The transaction can crash all the receiving nodes.",
       "date": "2021-07-25",
       "aliases": [
-        "CVE-2021-45699",
-        "GHSA-2969-8hh9-57jc",
-        "GHSA-48vq-8jqv-gm6f"
+        "CVE-2021-45700",
+        "GHSA-45p7-c959-rgcm",
+        "GHSA-cw98-cx2m-9qqg"
       ],
       "related": [],
       "collection": "crates",

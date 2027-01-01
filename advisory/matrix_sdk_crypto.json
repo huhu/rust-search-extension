@@ -1,13 +1,13 @@
 [
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0699",
+      "id": "RUSTSEC-2026-0701",
       "package": "matrix-sdk-crypto",
-      "title": "Additional unverified keys are allowed in a user identity to act as a master-signing key",
-      "description": "matrix-sdk-crypto before 0.20.1 insufficiently validated cross-signing keys\nduring emoji verification, allowing a malicious homeserver to inject an\nadditional master signing key (MSK) into the user's identity, confusing the\ncrate into trusting the injected MSK. This can be exploited by the homeserver\nto steal E2EE secrets and access message history in encrypted rooms.",
+      "title": "A malicious homeserver can inject its own master signing key during QR verification of own devices",
+      "description": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver is able to inject\nits own master signing key (MSK) during QR verification of own devices and\nconvince the crate to trust it as if it was supplied by the user's existing\ntrusted device. This can be exploited by the homeserver to steal E2EE secrets\nand access message history in encrypted rooms.",
       "date": "2026-12-17",
       "aliases": [
-        "GHSA-88h7-52fr-r3r8"
+        "GHSA-847h-2gmw-xp5h"
       ],
       "related": [],
       "collection": "crates",
@@ -21,46 +21,12 @@
       ],
       "cvss": null,
       "informational": null,
-      "references": [],
+      "references": [
+        "https://github.com/matrix-org/matrix-rust-sdk/commit/7ef5dfcd4c85753d8d0805af0114ef819525ffce",
+        "https://github.com/matrix-org/matrix-rust-sdk/commit/922e9ea6dc03ebcdbf00c857f616f0ea0a621740"
+      ],
       "source": null,
-      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420",
-      "withdrawn": null,
-      "license": "CC0-1.0",
-      "expect-deleted": false
-    },
-    "affected": null,
-    "versions": {
-      "patched": [
-        ">=0.20.1"
-      ],
-      "unaffected": []
-    }
-  },
-  {
-    "advisory": {
-      "id": "RUSTSEC-2026-0700",
-      "package": "matrix-sdk-crypto",
-      "title": "An in-progress emoji (SAS) verification can be replaced with a different one",
-      "description": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver can send crafted\nmessages to confuse the crate into replacing an already started emoji (SAS)\nverification with a different one. This can in certain circumstances be\nexploited by the homeserver to steal E2EE secrets and access message history\nin encrypted rooms.",
-      "date": "2026-12-17",
-      "aliases": [
-        "GHSA-45gv-27rj-p9hg"
-      ],
-      "related": [],
-      "collection": "crates",
-      "categories": [
-        "crypto-failure"
-      ],
-      "keywords": [
-        "matrix",
-        "e2ee",
-        "verification"
-      ],
-      "cvss": null,
-      "informational": null,
-      "references": [],
-      "source": null,
-      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86",
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/1927ee1acfa746c3e82422c92d3f2d65e34c00ec",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
@@ -123,13 +89,13 @@
   },
   {
     "advisory": {
-      "id": "RUSTSEC-2026-0701",
+      "id": "RUSTSEC-2026-0700",
       "package": "matrix-sdk-crypto",
-      "title": "A malicious homeserver can inject its own master signing key during QR verification of own devices",
-      "description": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver is able to inject\nits own master signing key (MSK) during QR verification of own devices and\nconvince the crate to trust it as if it was supplied by the user's existing\ntrusted device. This can be exploited by the homeserver to steal E2EE secrets\nand access message history in encrypted rooms.",
+      "title": "An in-progress emoji (SAS) verification can be replaced with a different one",
+      "description": "In matrix-sdk-crypto before 0.20.1, a malicious homeserver can send crafted\nmessages to confuse the crate into replacing an already started emoji (SAS)\nverification with a different one. This can in certain circumstances be\nexploited by the homeserver to steal E2EE secrets and access message history\nin encrypted rooms.",
       "date": "2026-12-17",
       "aliases": [
-        "GHSA-847h-2gmw-xp5h"
+        "GHSA-45gv-27rj-p9hg"
       ],
       "related": [],
       "collection": "crates",
@@ -143,12 +109,46 @@
       ],
       "cvss": null,
       "informational": null,
-      "references": [
-        "https://github.com/matrix-org/matrix-rust-sdk/commit/7ef5dfcd4c85753d8d0805af0114ef819525ffce",
-        "https://github.com/matrix-org/matrix-rust-sdk/commit/922e9ea6dc03ebcdbf00c857f616f0ea0a621740"
-      ],
+      "references": [],
       "source": null,
-      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/1927ee1acfa746c3e82422c92d3f2d65e34c00ec",
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/e5726c9bed1edcf0f11223383653abf0cf018b86",
+      "withdrawn": null,
+      "license": "CC0-1.0",
+      "expect-deleted": false
+    },
+    "affected": null,
+    "versions": {
+      "patched": [
+        ">=0.20.1"
+      ],
+      "unaffected": []
+    }
+  },
+  {
+    "advisory": {
+      "id": "RUSTSEC-2026-0699",
+      "package": "matrix-sdk-crypto",
+      "title": "Additional unverified keys are allowed in a user identity to act as a master-signing key",
+      "description": "matrix-sdk-crypto before 0.20.1 insufficiently validated cross-signing keys\nduring emoji verification, allowing a malicious homeserver to inject an\nadditional master signing key (MSK) into the user's identity, confusing the\ncrate into trusting the injected MSK. This can be exploited by the homeserver\nto steal E2EE secrets and access message history in encrypted rooms.",
+      "date": "2026-12-17",
+      "aliases": [
+        "GHSA-88h7-52fr-r3r8"
+      ],
+      "related": [],
+      "collection": "crates",
+      "categories": [
+        "crypto-failure"
+      ],
+      "keywords": [
+        "matrix",
+        "e2ee",
+        "verification"
+      ],
+      "cvss": null,
+      "informational": null,
+      "references": [],
+      "source": null,
+      "url": "https://github.com/matrix-org/matrix-rust-sdk/commit/11771510a1ccfe81dd40c3f507eb55a8f7772420",
       "withdrawn": null,
       "license": "CC0-1.0",
       "expect-deleted": false
